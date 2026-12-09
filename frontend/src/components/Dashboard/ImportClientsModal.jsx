@@ -269,7 +269,7 @@ export default function ImportClientsModal({
         aria-modal="true"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white p-5 sm:p-6 sticky top-0 z-10">
+        <div className="bg-emerald-600 text-white p-5 sm:p-6 sticky top-0 z-10">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-xl font-bold">{tr('Importer des clients', 'Import clients')}</h3>
@@ -416,7 +416,7 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
                   type="button"
                   onClick={handleImport}
                   disabled={loading}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 transition disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-white font-semibold bg-emerald-600 hover:opacity-90 transition disabled:opacity-60"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   {tr('Importer', 'Import')}

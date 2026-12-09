@@ -205,7 +205,7 @@ export default function InviteClientModal({
       >
         {!createdInvitation ? (
           <>
-            <div className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white p-5 sm:p-6 sticky top-0 z-10">
+            <div className="bg-emerald-600 text-white p-5 sm:p-6 sticky top-0 z-10">
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="text-xl font-bold">Inviter un client</h3>
@@ -315,7 +315,7 @@ export default function InviteClientModal({
                 <button
                   type="submit"
                   disabled={!isFormValid || loading || limitReached}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 transition disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-white font-semibold bg-emerald-600 hover:opacity-90 transition disabled:opacity-50"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   Generer l'invitation
@@ -391,7 +391,7 @@ export default function InviteClientModal({
                 type="button"
                 onClick={() => sendEmailNow(createdInvitation)}
                 disabled={sendingEmail}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 transition disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-white font-semibold bg-emerald-600 hover:opacity-90 transition disabled:opacity-60"
               >
                 {sendingEmail ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 Envoyer le mail

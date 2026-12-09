@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Loader2, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import AuthFrame from '@/components/Auth/AuthFrame'
 
 const parseAuthErrorFromUrl = (searchParams) => {
   const err = searchParams.get('error') || ''
@@ -14,7 +15,7 @@ export default function AuthCallback() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [status, setStatus] = useState('loading')
-  const [message, setMessage] = useState('Validation de votre connexion...')
+  const [message, setMessage] = useState('Validation de votre connexion…')
 
   const nextPath = useMemo(() => {
     const raw = searchParams.get('next') || '/dashboard'
@@ -54,12 +55,12 @@ export default function AuthCallback() {
         } = await supabase.auth.getSession()
         if (sessionError) throw sessionError
         if (!session?.user) {
-          throw new Error('Session absente apres confirmation/authentification.')
+          throw new Error('Session absente après confirmation ou authentification.')
         }
 
         if (cancelled) return
         setStatus('success')
-        setMessage('Connexion confirmee, redirection en cours...')
+        setMessage('Connexion confirmée, redirection en cours…')
         setTimeout(() => {
           navigate(nextPath, { replace: true })
         }, 450)
@@ -69,7 +70,7 @@ export default function AuthCallback() {
         const raw = String(error?.message || '')
         const lower = raw.toLowerCase()
         if (lower.includes('pkce') || lower.includes('code verifier') || lower.includes('verifier not found')) {
-          setMessage('Connexion interrompue sur mobile. Reessayez Google depuis le meme navigateur/app, sans changer de fenetre.')
+          setMessage('Connexion interrompue sur mobile. Réessayez Google depuis le même navigateur ou la même application, sans changer de fenêtre.')
           return
         }
         setMessage(raw || 'Impossible de finaliser la connexion.')
@@ -84,34 +85,22 @@ export default function AuthCallback() {
   }, [navigate, nextPath, searchParams])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-700 flex items-center justify-center p-4">
-      <div className="surface-glass p-6 sm:p-8 w-full max-w-md text-center">
-        {status === 'loading' ? (
-          <Loader2 className="w-10 h-10 animate-spin text-emerald-600 mx-auto mb-4" />
-        ) : null}
-        {status === 'success' ? (
-          <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-4" />
-        ) : null}
-        {status === 'error' ? (
-          <AlertCircle className="w-10 h-10 text-red-600 mx-auto mb-4" />
-        ) : null}
-        <p
-          className={`font-semibold ${
-            status === 'error' ? 'text-red-700' : status === 'success' ? 'text-emerald-700' : 'text-gray-700'
-          }`}
-        >
-          {message}
-        </p>
-        {status === 'error' ? (
-          <button
-            type="button"
-            onClick={() => navigate('/auth/login', { replace: true })}
-            className="mt-5 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-white font-semibold hover:bg-emerald-700"
-          >
-            Retour a la connexion
-          </button>
-        ) : null}
+    <AuthFrame showLanguage={false}>
+      <div role={status === 'error' ? 'alert' : 'status'} className="flex items-start gap-3">
+        {status === 'loading' ? <Loader2 className="mt-1 h-6 w-6 shrink-0 animate-spin" aria-hidden /> : null}
+        {status === 'success' ? <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-carnet-leaf" aria-hidden /> : null}
+        {status === 'error' ? <AlertCircle className="mt-1 h-6 w-6 shrink-0 text-carnet-stamp" aria-hidden /> : null}
+        <p className={`text-xl font-bold ${status === 'error' ? 'text-carnet-stamp' : ''}`}>{message}</p>
       </div>
-    </div>
+      {status === 'error' ? (
+        <button
+          type="button"
+          onClick={() => navigate('/auth/login', { replace: true })}
+          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-carnet-ink px-6 text-lg font-bold text-carnet-page transition-colors hover:bg-[#0f2440]"
+        >
+          Retour à la connexion
+        </button>
+      ) : null}
+    </AuthFrame>
   )
 }

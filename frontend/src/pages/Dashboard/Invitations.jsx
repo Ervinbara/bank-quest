@@ -490,7 +490,7 @@ export default function Invitations() {
             <button
               onClick={saveTemplate}
               disabled={templateSaving || !planAccess.canSendInvitationEmails}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold hover:opacity-90 transition disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:opacity-90 transition disabled:opacity-60"
             >
               {templateSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {tr('Enregistrer le template', 'Save template')}
@@ -573,7 +573,7 @@ export default function Invitations() {
                   <button
                     onClick={() => regenerate(row)}
                     disabled={regeneratingId === row.id || row.invitation?.legacyMode}
-                    className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold hover:opacity-90 transition disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:opacity-90 transition disabled:opacity-60"
                   >
                     {regeneratingId === row.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
                     {row.invitation?.legacyMode ? tr('Migration requise', 'Migration required') : tr('Regenerer le lien', 'Regenerate link')}
@@ -657,7 +657,7 @@ export default function Invitations() {
                           <button
                             onClick={() => regenerate(row)}
                             disabled={regeneratingId === row.id || row.invitation?.legacyMode}
-                            className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold hover:opacity-90 transition disabled:opacity-60"
+                            className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:opacity-90 transition disabled:opacity-60"
                           >
                             {regeneratingId === row.id ? (
                               <Loader2 className="w-4 h-4 animate-spin" />

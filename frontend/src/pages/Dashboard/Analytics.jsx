@@ -298,7 +298,7 @@ export default function Analytics() {
   if (error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-        <p className="text-red-800 font-semibold mb-3">❌ {error}</p>
+        <p className="text-red-800 font-semibold mb-3">{error}</p>
         <button
           onClick={loadAnalytics}
           className="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition"
@@ -325,7 +325,7 @@ export default function Analytics() {
         <DashboardGuide guide={dashboardGuides.analytics} />
       </div>
 
-      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-700 rounded-xl p-5 sm:p-6 md:p-7 text-white">
+      <div className="bg-slate-950 rounded-xl p-5 sm:p-6 md:p-7 text-white">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold mb-2">{tr('Analytics avancees', 'Advanced analytics')}</h2>
@@ -454,7 +454,7 @@ export default function Analytics() {
                     </div>
                     <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-teal-500 to-emerald-700 rounded-full"
+                        className="h-full bg-teal-500 rounded-full"
                         style={{ width: `${getBarWidth(bucket.count, maxDistributionCount)}%` }}
                       />
                     </div>
@@ -471,7 +471,7 @@ export default function Analytics() {
                   <div key={point.monthKey} className="flex-1 min-w-0">
                     <div className="h-40 flex items-end">
                       <div
-                        className="w-full bg-gradient-to-t from-emerald-700 to-teal-400 rounded-t-md transition-all"
+                        className="w-full bg-emerald-700 rounded-t-md transition-all"
                         style={{ height: `${getBarWidth(point.averageScore, maxEvolutionScore)}%` }}
                         title={`${point.averageScore}/100 (${point.completedCount} quiz)`}
                       />

@@ -13,6 +13,8 @@ import {
 import { getAdvisorQuestionnaires } from '@/services/questionnaireService'
 import { getAdvisorEmailTemplate, sendInvitationEmail } from '@/services/invitationEmailService'
 import { getPlanAccess } from '@/lib/planAccess'
+import CarnetCurve from '@/components/Carnet/CarnetCurve'
+import Stamp from '@/components/Carnet/Stamp'
 import { isValidEmail } from '@/services/authService'
 import {
   AlertCircle,
@@ -100,11 +102,17 @@ const formatDate = (value) => {
   })
 }
 
-const scoreClass = (score) => {
-  if (score >= 75) return 'text-green-600'
-  if (score >= 50) return 'text-orange-600'
-  return 'text-red-600'
+// Le score s'écrit à l'encre : la couleur brique est réservée à la vigilance.
+const scoreClass = () => 'text-slate-900'
+
+const qualificationLabel = (score) => {
+  if (score >= 75) return 'Excellent niveau'
+  if (score >= 50) return 'Bon potentiel'
+  return 'Priorité d’accompagnement'
 }
+
+const shortDate = (value) =>
+  value ? new Date(value).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: '2-digit' }) : ''
 
 export default function ClientDetail() {
   const { advisor } = useAuth()
@@ -225,6 +233,25 @@ export default function ClientDetail() {
 
   const latestScore = typeof latestSession?.score === 'number' ? latestSession.score : typeof client?.score === 'number' ? client.score : null
   const progress = client?.quiz_progress || { sessionCount: sessions.length, bestScore: latestScore, progressDelta: null }
+
+  // Courbe du carnet : les questionnaires remplis, du plus ancien au plus récent (12 derniers).
+  const curvePoints = useMemo(
+    () =>
+      [...sessions]
+        .filter((session) => typeof session.score === 'number')
+        .reverse()
+        .slice(-12)
+        .map((session, index) => ({ label: shortDate(session.completed_at || session.created_at) || `#${index + 1}`, score: session.score })),
+    [sessions]
+  )
+  const vigilanceTopics = useMemo(
+    () =>
+      (latestSession?.question_answers || [])
+        .filter((answer) => answer.points === 1)
+        .map((answer) => answer.concept || answer.prompt)
+        .filter(Boolean),
+    [latestSession]
+  )
 
   const questionnaireTracking = useMemo(() => {
     const map = new Map()
@@ -613,7 +640,7 @@ export default function ClientDetail() {
       {successMessage ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{successMessage}</div> : null}
 
       <div className="bg-white rounded-2xl shadow-lg overflow-hidden min-w-0">
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white p-5 sm:p-6">
+        <div className="bg-emerald-600 text-white p-5 sm:p-6">
           <h3 className="text-2xl font-bold">{client.name}</h3>
           <div className="flex items-start gap-2 text-emerald-100 min-w-0"><Mail className="w-4 h-4 mt-0.5 shrink-0" /><span className="break-all">{client.email}</span></div>
         </div>
@@ -644,19 +671,46 @@ export default function ClientDetail() {
             </div>
           </div>
 
-          <div className="bg-gray-50 rounded-xl p-5">
-            <div className="text-center">
-              <p className="text-sm text-gray-600 mb-1">Score global</p>
-              <p className={`text-5xl font-bold ${latestScore !== null ? scoreClass(latestScore) : 'text-gray-400'}`}>{latestScore !== null ? `${latestScore}/100` : 'N/A'}</p>
+          <div className="grid gap-6 rounded-xl border border-slate-300 bg-white p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+            <div>
+              <p className="text-sm text-slate-600">Score global</p>
+              <div className="mt-1 flex flex-wrap items-end gap-x-4 gap-y-1">
+                <p className="text-[56px] font-black leading-none tabular-nums tracking-[-0.02em] text-slate-900">
+                  {latestScore !== null ? latestScore : '—'}
+                  {latestScore !== null ? <span className="text-2xl font-bold text-slate-600">/100</span> : null}
+                </p>
+                {latestScore !== null ? <p className="pb-1.5 text-xl font-bold">{qualificationLabel(latestScore)}</p> : null}
+              </div>
               {latestSession?.questionnaire_name ? (
-                <p className="text-xs text-gray-600 mt-1">Questionnaire: {latestSession.questionnaire_name}</p>
+                <p className="mt-2 text-sm text-slate-600">Questionnaire : {latestSession.questionnaire_name}</p>
               ) : null}
+              {vigilanceTopics.length > 0 ? (
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Stamp>Vigilance</Stamp>
+                  <p className="text-base">
+                    Réponse la plus basse sur <span className="font-bold">{vigilanceTopics.join(', ')}</span>
+                  </p>
+                </div>
+              ) : null}
+              <dl className="mt-5 border-t-2 border-slate-900 text-base">
+                <div className="flex justify-between gap-3 border-b border-dashed border-slate-300 py-2"><dt className="text-slate-600">Questionnaires remplis</dt><dd className="font-bold tabular-nums">{progress.sessionCount || 0}</dd></div>
+                <div className="flex justify-between gap-3 border-b border-dashed border-slate-300 py-2"><dt className="text-slate-600">Score moyen</dt><dd className="font-bold tabular-nums">{averageScore !== null ? `${averageScore}/100` : '—'}</dd></div>
+                <div className="flex justify-between gap-3 border-b border-dashed border-slate-300 py-2"><dt className="text-slate-600">Meilleur score</dt><dd className="font-bold tabular-nums">{typeof progress.bestScore === 'number' ? `${progress.bestScore}/100` : '—'}</dd></div>
+                <div className="flex justify-between gap-3 border-b border-dashed border-slate-300 py-2"><dt className="text-slate-600">Progression</dt><dd className="font-bold tabular-nums">{typeof progress.progressDelta === 'number' ? `${progress.progressDelta >= 0 ? '+' : ''}${progress.progressDelta} pts` : '—'}</dd></div>
+              </dl>
             </div>
-            <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3">
-              <div className="rounded-lg border bg-white px-3 py-2"><p className="text-xs text-gray-500">Questionnaires completes</p><p className="font-bold">{progress.sessionCount || 0}</p></div>
-              <div className="rounded-lg border bg-white px-3 py-2"><p className="text-xs text-gray-500">Score moyen global</p><p className="font-bold">{averageScore !== null ? `${averageScore}/100` : 'N/A'}</p></div>
-              <div className="rounded-lg border bg-white px-3 py-2"><p className="text-xs text-gray-500">Meilleur score global</p><p className="font-bold">{typeof progress.bestScore === 'number' ? `${progress.bestScore}/100` : 'N/A'}</p></div>
-              <div className="rounded-lg border bg-white px-3 py-2"><p className="text-xs text-gray-500">Progression globale</p><p className={`font-bold ${typeof progress.progressDelta === 'number' ? (progress.progressDelta >= 0 ? 'text-green-700' : 'text-red-700') : ''}`}>{typeof progress.progressDelta === 'number' ? `${progress.progressDelta >= 0 ? '+' : ''}${progress.progressDelta} pts` : 'N/A'}</p></div>
+            <div className="min-w-0">
+              <p className="text-sm text-slate-600">Progression, questionnaire après questionnaire</p>
+              {curvePoints.length > 0 ? (
+                <CarnetCurve
+                  className="mt-2"
+                  title={`Progression du score de ${client.name}`}
+                  points={curvePoints}
+                  bandLabels={{ ready: 'Excellent niveau', potential: 'Bon potentiel', foundations: 'Priorité d’accompagnement' }}
+                />
+              ) : (
+                <p className="mt-3 text-base text-slate-600">La courbe apparaîtra après le premier questionnaire rempli.</p>
+              )}
             </div>
           </div>
 

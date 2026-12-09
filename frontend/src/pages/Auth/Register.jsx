@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
+import AuthFrame from '@/components/Auth/AuthFrame'
 import { isValidEmail, validatePassword } from '@/services/authService'
 
 export default function Register() {
@@ -152,24 +152,16 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-700 flex items-center justify-center p-4">
-      <div className="surface-glass p-5 sm:p-8 w-full max-w-md finance-animate-in">
-        <div className="flex justify-end mb-4">
-          <LanguageSwitcher compact />
-        </div>
-        <div className="text-center mb-8">
-          <div className="text-4xl sm:text-5xl mb-4">FM</div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">{t('auth.registerTitle')}</h1>
-          <p className="text-gray-600">{t('auth.registerSubtitle')}</p>
+    <AuthFrame>
+        <div className="mb-8">
+          <h1 className="text-[34px] font-black leading-tight tracking-[-0.01em] sm:text-[40px]">{t('auth.registerTitle')}</h1>
+          <p className="mt-2 text-xl text-carnet-ink-soft">{t('auth.registerSubtitle')}</p>
         </div>
 
         {alert && (
           <div
-            className={`mb-6 p-4 rounded-lg ${
-              alert.type === 'success'
-                ? 'bg-green-100 text-green-800 border border-green-200'
-                : 'bg-red-100 text-red-800 border border-red-200'
-            }`}
+            role={alert.type === 'error' ? 'alert' : 'status'}
+            className={`mb-6 rounded-lg border-2 px-4 py-3 text-lg ${alert.type === 'success' ? 'border-carnet-leaf bg-carnet-band-soft' : 'border-carnet-stamp font-bold text-carnet-stamp'}`}
           >
             {alert.message}
           </div>
@@ -180,19 +172,19 @@ export default function Register() {
             type="button"
             onClick={handleGoogleSignup}
             disabled={googleLoading}
-            className="w-full bg-white text-gray-700 border-2 border-gray-200 font-semibold py-3 px-6 rounded-lg hover:bg-gray-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border-2 border-carnet-ink bg-white px-6 text-lg font-bold transition-colors hover:bg-carnet-cover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {googleLoading ? `${t('auth.continueWithGoogle')}...` : t('auth.continueWithGoogle')}
           </button>
 
-          <div className="flex items-center gap-3 text-sm text-gray-500">
-            <div className="h-px bg-gray-200 flex-1" />
+          <div className="flex items-center gap-3 text-base text-carnet-ink-soft">
+            <div className="h-px flex-1 bg-carnet-rule" />
             <span>{t('auth.or')}</span>
-            <div className="h-px bg-gray-200 flex-1" />
+            <div className="h-px flex-1 bg-carnet-rule" />
           </div>
 
           <div>
-            <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="name" className="mb-1.5 block text-lg font-bold">
               {t('auth.fullName')}
             </label>
             <input
@@ -201,16 +193,14 @@ export default function Register() {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                errors.name ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
-              placeholder="John Doe"
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${errors.name ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
+              placeholder="Camille Martin"
             />
-            {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
+            {errors.name && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{errors.name}</p>}
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="email" className="mb-1.5 block text-lg font-bold">
               {t('auth.businessEmail')}
             </label>
             <input
@@ -219,16 +209,14 @@ export default function Register() {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${errors.email ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
               placeholder="you@example.com"
             />
-            {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+            {errors.email && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="company" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="company" className="mb-1.5 block text-lg font-bold">
               {t('auth.company')}
             </label>
             <input
@@ -237,16 +225,14 @@ export default function Register() {
               name="company"
               value={formData.company}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                errors.company ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${errors.company ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
               placeholder="FinMate Advisory"
             />
-            {errors.company && <p className="mt-1 text-sm text-red-600">{errors.company}</p>}
+            {errors.company && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{errors.company}</p>}
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="phone" className="mb-1.5 block text-lg font-bold">
               {t('auth.phone')}
             </label>
             <input
@@ -255,13 +241,13 @@ export default function Register() {
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none transition-all"
+              className="min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none border-carnet-rule bg-white focus:border-carnet-ink"
               placeholder="+33 6 12 34 56 78"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="password" className="mb-1.5 block text-lg font-bold">
               {t('auth.password')}
             </label>
             <input
@@ -270,17 +256,15 @@ export default function Register() {
               name="password"
               value={formData.password}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                errors.password ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${errors.password ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
               placeholder="********"
             />
-            {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
-            <p className="mt-1 text-xs text-gray-500">{t('auth.min6')}</p>
+            {errors.password && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{errors.password}</p>}
+            <p className="mt-1.5 text-base text-carnet-ink-soft">{t('auth.min6')}</p>
           </div>
 
           <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="confirmPassword" className="mb-1.5 block text-lg font-bold">
               {t('auth.confirmPassword')}
             </label>
             <input
@@ -289,58 +273,54 @@ export default function Register() {
               name="confirmPassword"
               value={formData.confirmPassword}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                errors.confirmPassword
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${errors.confirmPassword ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
               placeholder="********"
             />
-            {errors.confirmPassword && <p className="mt-1 text-sm text-red-600">{errors.confirmPassword}</p>}
+            {errors.confirmPassword && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{errors.confirmPassword}</p>}
           </div>
 
-          <div className="space-y-3 rounded-lg border border-gray-200 p-4">
-            <label className="flex items-start gap-3 text-sm text-gray-700">
+          <div className="space-y-3 border-y border-dashed border-carnet-rule py-4">
+            <label className="flex items-start gap-3 text-base">
               <input
                 type="checkbox"
                 name="termsAccepted"
                 checked={formData.termsAccepted}
                 onChange={handleChange}
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-1 h-5 w-5 shrink-0 rounded accent-carnet-ink"
               />
               <span>
                 {tr("J'accepte les", 'I accept the')}{' '}
-                <Link to="/terms" className="text-emerald-700 hover:underline font-semibold">
+                <Link to="/terms" className="font-bold underline underline-offset-4">
                   {t('auth.cgu')}
                 </Link>
               </span>
             </label>
-            {errors.termsAccepted && <p className="text-xs text-red-600">{errors.termsAccepted}</p>}
+            {errors.termsAccepted && <p className="text-base font-bold text-carnet-stamp" role="alert">{errors.termsAccepted}</p>}
 
-            <label className="flex items-start gap-3 text-sm text-gray-700">
+            <label className="flex items-start gap-3 text-base">
               <input
                 type="checkbox"
                 name="privacyAccepted"
                 checked={formData.privacyAccepted}
                 onChange={handleChange}
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-1 h-5 w-5 shrink-0 rounded accent-carnet-ink"
               />
               <span>
                 {tr("J'accepte la", 'I accept the')}{' '}
-                <Link to="/privacy" className="text-emerald-700 hover:underline font-semibold">
+                <Link to="/privacy" className="font-bold underline underline-offset-4">
                   {t('auth.privacy')}
                 </Link>
               </span>
             </label>
-            {errors.privacyAccepted && <p className="text-xs text-red-600">{errors.privacyAccepted}</p>}
+            {errors.privacyAccepted && <p className="text-base font-bold text-carnet-stamp" role="alert">{errors.privacyAccepted}</p>}
 
-            <label className="flex items-start gap-3 text-sm text-gray-700">
+            <label className="flex items-start gap-3 text-base">
               <input
                 type="checkbox"
                 name="marketingOptIn"
                 checked={formData.marketingOptIn}
                 onChange={handleChange}
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-1 h-5 w-5 shrink-0 rounded accent-carnet-ink"
               />
               <span>
                 {tr(
@@ -354,29 +334,28 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-all transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-carnet-ink px-6 text-lg font-bold text-carnet-page transition-colors hover:bg-[#0f2440] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? t('auth.creating') : t('auth.createMyAccount')}
           </button>
 
-          <p className="text-xs text-gray-500 text-center mt-4">
+          <p className="mt-4 text-base text-carnet-ink-soft">
             {tr(
-              'Vos consentements sont enregistres et modifiables via le support RGPD.',
+              'Vos consentements sont enregistrés et modifiables via le support RGPD.',
               'Your consents are recorded and can be updated via GDPR support.'
             )}
           </p>
         </form>
 
-        <div className="mt-6 text-center">
-          <p className="text-gray-600">
+        <div className="mt-8 border-t border-carnet-rule pt-6">
+          <p className="text-lg text-carnet-ink-soft">
             {t('auth.hasAccount')}{' '}
-            <Link to="/auth/login" className="font-semibold text-emerald-700 hover:text-emerald-800">
+            <Link to="/auth/login" className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4">
               {t('auth.goLogin')}
             </Link>
           </p>
         </div>
-      </div>
-    </div>
+      </AuthFrame>
   )
 }
 

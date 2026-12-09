@@ -248,6 +248,29 @@ export const logout = async () => {
   if (error) throw error
 }
 
+// Envoie un lien de connexion qui ouvre l'onglet Sécurité, où le mot de passe se change.
+export const requestPasswordReset = async (email) => {
+  const normalizedEmail = normalizeEmail(email)
+  if (!normalizedEmail) throw new Error("L'email est requis")
+
+  const { error } = await runWithNetworkGuard(
+    () =>
+      supabase.auth.resetPasswordForEmail(normalizedEmail, {
+        redirectTo: buildAuthCallbackUrl('/dashboard/settings?tab=security')
+      }),
+    {
+      timeoutMessage: 'Envoi trop lent. Réessayez dans quelques instants.',
+      fallbackMessage: 'Impossible d’envoyer l’email de réinitialisation'
+    }
+  )
+
+  if (error) {
+    throw new Error(normalizeAuthError(error))
+  }
+
+  return { success: true }
+}
+
 export const resendSignupConfirmation = async (email) => {
   const normalizedEmail = normalizeEmail(email)
   if (!normalizedEmail) throw new Error("L'email est requis")

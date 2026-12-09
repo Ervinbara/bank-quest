@@ -48,10 +48,10 @@ export default function ClientDetailModal({ client, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white p-6 rounded-t-2xl">
+        <div className="bg-emerald-600 text-white p-6 rounded-t-2xl">
           <div className="flex justify-between items-start">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-3xl font-bold">
+              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-3xl font-bold">
                 {client.avatar || client.name.charAt(0)}
               </div>
               <div>
@@ -120,7 +120,7 @@ export default function ClientDetailModal({ client, onClose }) {
                     key={strength.id}
                     className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium"
                   >
-                    ✓ {strength.concept}
+                    {strength.concept}
                   </span>
                 ))}
               </div>
@@ -142,7 +142,7 @@ export default function ClientDetailModal({ client, onClose }) {
                     key={weakness.id}
                     className="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-medium"
                   >
-                    ⚠ {weakness.concept}
+                    {weakness.concept}
                   </span>
                 ))}
               </div>
@@ -153,7 +153,7 @@ export default function ClientDetailModal({ client, onClose }) {
           {isCompleted && weaknesses.length > 0 && (
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
               <h3 className="font-bold text-blue-900 mb-2">
-                💡 Recommandations pour le rendez-vous
+                Recommandations pour le rendez-vous
               </h3>
               <ul className="text-sm text-blue-800 space-y-1">
                 {weaknesses.slice(0, 3).map((weakness) => (
@@ -167,7 +167,7 @@ export default function ClientDetailModal({ client, onClose }) {
 
           {/* Actions */}
           <div className="flex gap-3">
-            <button className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-500 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition">
+            <button className="flex-1 bg-emerald-600 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition">
               Télécharger le rapport PDF
             </button>
             <button className="flex-1 border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-50 transition">

@@ -112,7 +112,7 @@ export default function DashboardLayout() {
   }
 
   return (
-    <div className="min-h-screen flex overflow-x-hidden">
+    <div className="min-h-screen flex overflow-x-hidden bg-carnet-cover">
       <Sidebar
         mobileOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
@@ -123,51 +123,51 @@ export default function DashboardLayout() {
       />
 
       <div className="flex-1 flex flex-col">
-        <header className="bg-white/85 backdrop-blur-xl border-b border-slate-100 sticky top-0 z-10">
+        <header className="bg-carnet-cover sticky top-0 z-10">
           <div className="px-3 sm:px-5 py-3 flex justify-between items-center gap-2">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="md:hidden p-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
+                className="md:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg hover:bg-carnet-band-soft transition-colors"
                 aria-label={t('Ouvrir le menu', 'Open menu')}
               >
-                <Menu className="w-4 h-4 text-slate-600" />
+                <Menu className="w-5 h-5 text-slate-900" />
               </button>
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider leading-none mb-0.5 hidden sm:block">
+                <h1 className="page-title text-xl sm:text-2xl truncate">{currentSectionLabel}</h1>
+                <p className="hidden sm:block text-sm text-slate-600 truncate">
                   {advisor?.company || t('dashboardLayout.companyFallback', 'Your firm')}
                 </p>
-                <h1 className="page-title text-base sm:text-xl truncate">{currentSectionLabel}</h1>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               <LanguageSwitcher compact />
               <div className="text-right hidden lg:block">
-                <p className="text-sm font-semibold text-slate-800 leading-snug">
+                <p className="text-sm font-bold text-slate-900 leading-snug">
                   {advisor?.name || t('dashboardLayout.userFallback', 'User')}
                 </p>
-                <p className="text-xs text-slate-400">{advisor?.email}</p>
+                <p className="text-sm text-slate-600">{advisor?.email}</p>
               </div>
 
               <div className="flex items-center gap-1">
                 <Link
                   to="/dashboard/settings"
-                  className="p-2 hover:bg-slate-100 rounded-xl transition-colors"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center hover:bg-carnet-band-soft rounded-lg transition-colors"
                   title={t('common.settings', 'Settings')}
                 >
-                  <User className="w-4 h-4 text-slate-500" />
+                  <User className="w-5 h-5 text-slate-900" />
                 </Link>
                 <button
                   onClick={handleLogout}
                   disabled={loggingOut}
-                  className="p-2 hover:bg-red-50 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center hover:bg-carnet-band-soft rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   title={loggingOut ? t('common.loggingOut', 'Logging out...') : t('common.logout', 'Log out')}
                 >
                   {loggingOut ? (
-                    <Loader2 className="w-4 h-4 text-red-500 animate-spin" />
+                    <Loader2 className="w-5 h-5 text-slate-900 animate-spin" />
                   ) : (
-                    <LogOut className="w-4 h-4 text-red-500" />
+                    <LogOut className="w-5 h-5 text-slate-900" />
                   )}
                 </button>
               </div>
@@ -175,7 +175,7 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 px-3 max-[380px]:px-2.5 py-4 sm:p-6 pb-28 md:pb-6 finance-animate-in">
+        <main className="flex-1 min-w-0 rounded-tl-none bg-carnet-page px-3 max-[380px]:px-2.5 py-4 sm:p-6 pb-28 md:pb-6 md:mr-3 md:mb-3 md:rounded-md">
           <div className="mx-auto w-full max-w-[1440px]">
             <Outlet />
           </div>
@@ -194,7 +194,7 @@ export default function DashboardLayout() {
               key={action.key}
               to={action.to}
               onClick={() => setMobileQuickOpen(false)}
-              className="fm-fab-item inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold text-emerald-800 shadow-lg"
+              className="fm-fab-item inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-carnet-ink bg-white px-4 text-sm font-bold text-carnet-ink shadow-lg"
               style={{
                 opacity: mobileQuickOpen ? 1 : 0,
                 transform: mobileQuickOpen ? 'scale(1) translateY(0)' : 'scale(0.82) translateY(8px)',
@@ -211,7 +211,7 @@ export default function DashboardLayout() {
         <button
           type="button"
           onClick={() => setMobileQuickOpen((prev) => !prev)}
-          className="fm-fab-btn h-12 w-12 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-xl flex items-center justify-center"
+          className="fm-fab-btn h-14 w-14 rounded-full bg-carnet-tab text-carnet-ink shadow-xl flex items-center justify-center"
           style={{ transform: mobileQuickOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
           aria-label={tr('Actions rapides', 'Quick actions')}
         >
@@ -219,7 +219,7 @@ export default function DashboardLayout() {
         </button>
       </div>
 
-      <nav className="fm-mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-emerald-100 bg-white/95 backdrop-blur-xl overflow-hidden pb-[calc(env(safe-area-inset-bottom)+2px)]">
+      <nav className="fm-mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-carnet-cover-line bg-carnet-cover overflow-hidden pb-[calc(env(safe-area-inset-bottom)+2px)]">
         <div className="grid grid-cols-5 gap-0.5 px-1.5 py-1">
           {mobileTabs.map((tab) => {
             const Icon = tab.icon
@@ -229,15 +229,15 @@ export default function DashboardLayout() {
                 key={tab.to}
                 to={tab.to}
                 title={tab.label}
-                className={`fm-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold ${
-                  active ? 'text-emerald-700 bg-emerald-50' : 'text-gray-500'
+                className={`fm-tab flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg ${
+                  active ? 'bg-carnet-page font-bold text-carnet-ink' : 'font-medium text-carnet-ink-soft'
                 }`}
               >
                 <Icon
                   className="w-4 h-4 transition-transform duration-200"
-                  style={{ transform: active ? 'scale(1.15)' : 'scale(1)' }}
+                  aria-hidden
                 />
-                <span className="w-full truncate text-center text-[9px] leading-tight">{tab.shortLabel}</span>
+                <span className="w-full truncate text-center text-xs leading-tight">{tab.shortLabel}</span>
               </Link>
             )
           })}

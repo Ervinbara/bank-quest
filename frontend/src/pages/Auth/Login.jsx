@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
+import AuthFrame from '@/components/Auth/AuthFrame'
 import { isValidEmail } from '@/services/authService'
 
 export default function Login() {
@@ -117,32 +117,24 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-700 flex items-center justify-center p-4">
-      <div className="surface-glass p-5 sm:p-8 w-full max-w-md finance-animate-in">
-        <div className="flex justify-end mb-4">
-          <LanguageSwitcher compact />
-        </div>
+    <AuthFrame>
 
-        <div className="text-center mb-8">
-          <div className="text-4xl sm:text-5xl mb-4">FM</div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">{t('auth.loginTitle')}</h1>
-          <p className="text-gray-600">{t('auth.loginSubtitle')}</p>
+        <div className="mb-8">
+          <h1 className="text-[34px] font-black leading-tight tracking-[-0.01em] sm:text-[40px]">{t('auth.loginTitle')}</h1>
+          <p className="mt-2 text-xl text-carnet-ink-soft">{t('auth.loginSubtitle')}</p>
         </div>
 
         {alert && (
           <div
-            className={`mb-6 p-4 rounded-lg ${
-              alert.type === 'success'
-                ? 'bg-green-100 text-green-800 border border-green-200'
-                : 'bg-red-100 text-red-800 border border-red-200'
-            }`}
+            role={alert.type === 'error' ? 'alert' : 'status'}
+            className={`mb-6 rounded-lg border-2 px-4 py-3 text-lg ${alert.type === 'success' ? 'border-carnet-leaf bg-carnet-band-soft' : 'border-carnet-stamp font-bold text-carnet-stamp'}`}
           >
             {alert.message}
           </div>
         )}
 
         {!alert && checkEmailParam ? (
-          <div className="mb-6 p-4 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
+          <div className="mb-6 rounded-lg border-2 border-carnet-tab bg-carnet-tab-soft px-4 py-3 text-lg" role="status">
             {language === 'fr'
               ? `Confirmez votre email (${checkEmailParam}) pour finaliser le compte, puis connectez-vous.`
               : `Confirm your email (${checkEmailParam}) to complete account setup, then sign in.`}
@@ -154,19 +146,19 @@ export default function Login() {
             type="button"
             onClick={handleGoogleLogin}
             disabled={googleLoading}
-            className="w-full bg-white text-gray-700 border-2 border-gray-200 font-semibold py-3 px-6 rounded-lg hover:bg-gray-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border-2 border-carnet-ink bg-white px-6 text-lg font-bold transition-colors hover:bg-carnet-cover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {googleLoading ? `${t('auth.continueWithGoogle')}...` : t('auth.continueWithGoogle')}
           </button>
 
-          <div className="flex items-center gap-3 text-sm text-gray-500">
-            <div className="h-px bg-gray-200 flex-1" />
+          <div className="flex items-center gap-3 text-base text-carnet-ink-soft">
+            <div className="h-px flex-1 bg-carnet-rule" />
             <span>{t('auth.or')}</span>
-            <div className="h-px bg-gray-200 flex-1" />
+            <div className="h-px flex-1 bg-carnet-rule" />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="email" className="mb-1.5 block text-lg font-bold">
               {t('auth.businessEmail', 'Business email *')}
             </label>
             <input
@@ -175,16 +167,14 @@ export default function Login() {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${errors.email ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
               placeholder="you@example.com"
             />
-            {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+            {errors.email && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="password" className="mb-1.5 block text-lg font-bold">
               {t('auth.password', 'Password *')}
             </label>
             <input
@@ -193,14 +183,10 @@ export default function Login() {
               name="password"
               value={formData.password}
               onChange={handleChange}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                errors.password
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${errors.password ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
               placeholder="********"
             />
-            {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
+            {errors.password && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{errors.password}</p>}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -210,11 +196,11 @@ export default function Login() {
                 name="remember"
                 checked={formData.remember}
                 onChange={handleChange}
-                className="w-4 h-4 text-emerald-700 border-gray-300 rounded focus:ring-emerald-500"
+                className="h-5 w-5 rounded accent-carnet-ink"
               />
-              <span className="text-sm text-gray-700">{t('auth.remember')}</span>
+              <span className="text-base">{t('auth.remember')}</span>
             </label>
-            <Link to="/auth/forgot-password" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+            <Link to="/auth/forgot-password" className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4">
               {t('auth.forgot')}
             </Link>
           </div>
@@ -223,7 +209,7 @@ export default function Login() {
             type="button"
             onClick={handleResendConfirmation}
             disabled={resendLoading}
-            className="w-full border border-emerald-200 text-emerald-700 font-semibold py-2.5 px-6 rounded-lg hover:bg-emerald-50 transition disabled:opacity-50"
+            className="inline-flex min-h-11 items-center self-start text-base font-bold underline underline-offset-4 disabled:opacity-50"
           >
             {resendLoading
               ? language === 'fr'
@@ -237,32 +223,31 @@ export default function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-all transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-carnet-ink px-6 text-lg font-bold text-carnet-page transition-colors hover:bg-[#0f2440] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? t('auth.loadingLogin') : t('auth.loginSubmit')}
           </button>
         </form>
 
-        <div className="mt-6 text-center">
-          <p className="text-gray-600">
+        <div className="mt-8 border-t border-carnet-rule pt-6">
+          <p className="text-lg text-carnet-ink-soft">
             {t('auth.noAccount')}{' '}
-            <Link to="/auth/register" className="font-semibold text-emerald-700 hover:text-emerald-800">
+            <Link to="/auth/register" className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4">
               {t('auth.createAccount')}
             </Link>
           </p>
-          <p className="text-xs text-gray-500 mt-3">
-            <Link to="/privacy" className="text-emerald-700 hover:underline">
+          <p className="mt-2 text-base text-carnet-ink-soft">
+            <Link to="/privacy" className="font-bold underline underline-offset-4">
               {t('auth.privacy')}
             </Link>{' '}
             ·{' '}
-            <Link to="/terms" className="text-emerald-700 hover:underline">
+            <Link to="/terms" className="font-bold underline underline-offset-4">
               {t('auth.cgu')}
             </Link>
           </p>
         </div>
 
-      </div>
-    </div>
+      </AuthFrame>
   )
 }
 

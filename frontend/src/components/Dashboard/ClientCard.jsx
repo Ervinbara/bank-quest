@@ -34,7 +34,7 @@ export default function ClientCard({ client, onClick, footerAction }) {
       {/* ── En-tête : avatar + nom + badge statut ── */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 shrink-0 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-full flex items-center justify-center text-white text-base font-bold shadow-sm">
+          <div className="w-11 h-11 shrink-0 bg-emerald-500 rounded-full flex items-center justify-center text-white text-base font-bold shadow-sm">
             {client.avatar || initials}
           </div>
           <div className="min-w-0">

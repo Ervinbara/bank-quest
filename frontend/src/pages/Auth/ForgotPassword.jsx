@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/contexts/LanguageContext'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
-import { isValidEmail } from '@/services/authService'
+import AuthFrame from '@/components/Auth/AuthFrame'
+import { isValidEmail, requestPasswordReset } from '@/services/authService'
 
 export default function ForgotPassword() {
   const { t, language } = useLanguage()
@@ -25,50 +25,48 @@ export default function ForgotPassword() {
     setLoading(true)
     setError('')
 
-    setTimeout(() => {
+    try {
+      await requestPasswordReset(email)
       setSuccess(true)
+    } catch (err) {
+      setError(err.message)
+    } finally {
       setLoading(false)
-    }, 1500)
+    }
   }
 
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-700 flex items-center justify-center p-4">
-        <div className="surface-glass p-8 w-full max-w-md finance-animate-in text-center">
-          <div className="flex justify-end mb-4">
-            <LanguageSwitcher />
-          </div>
-          <div className="text-6xl mb-6">OK</div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-4">{t('auth.resetSent')}</h1>
-          <p className="text-gray-600 mb-8">
-            {t('auth.resetMessage')} <strong>{email}</strong>.
-          </p>
-          <Link
-            to="/auth/login"
-            className="inline-block bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold py-3 px-8 rounded-lg hover:opacity-90 transition-all"
-          >
-            {t('auth.backToLogin')}
-          </Link>
-        </div>
-      </div>
+      <AuthFrame>
+        <h1 className="text-[34px] font-black leading-tight tracking-[-0.01em] sm:text-[40px]">{t('auth.resetSent')}</h1>
+        <p className="mt-3 text-xl text-carnet-ink-soft">
+          {t('auth.resetMessage')} <strong className="text-carnet-ink">{email}</strong>.
+        </p>
+        <p className="mt-3 text-lg text-carnet-ink-soft">
+          {language === 'fr'
+            ? 'Le lien vous connecte et ouvre vos paramètres de sécurité pour choisir un nouveau mot de passe.'
+            : 'The link signs you in and opens your security settings to choose a new password.'}
+        </p>
+        <Link
+          to="/auth/login"
+          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-[10px] bg-carnet-ink px-6 text-lg font-bold text-carnet-page transition-colors hover:bg-[#0f2440]"
+        >
+          {t('auth.backToLogin')}
+        </Link>
+      </AuthFrame>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-700 flex items-center justify-center p-4">
-      <div className="surface-glass p-8 w-full max-w-md finance-animate-in">
-        <div className="flex justify-end mb-4">
-          <LanguageSwitcher />
-        </div>
-        <div className="text-center mb-8">
-          <div className="text-5xl mb-4">FM</div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">{t('auth.forgotTitle')}</h1>
-          <p className="text-gray-600">{t('auth.forgotSubtitle')}</p>
+    <AuthFrame>
+        <div className="mb-8">
+          <h1 className="text-[34px] font-black leading-tight tracking-[-0.01em] sm:text-[40px]">{t('auth.forgotTitle')}</h1>
+          <p className="mt-2 text-xl text-carnet-ink-soft">{t('auth.forgotSubtitle')}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="email" className="mb-1.5 block text-lg font-bold">
               {t('auth.businessEmail')}
             </label>
             <input
@@ -79,30 +77,27 @@ export default function ForgotPassword() {
                 setEmail(e.target.value)
                 setError('')
               }}
-              className={`w-full px-4 py-3 border-2 rounded-lg transition-all ${
-                error ? 'border-red-500 focus:border-red-500' : 'border-gray-200 focus:border-emerald-500'
-              } focus:outline-none`}
+              className={`min-h-12 w-full rounded-[10px] border-2 px-4 text-lg transition-colors focus:outline-none ${error ? 'border-carnet-stamp' : 'border-carnet-rule bg-white focus:border-carnet-ink'}`}
               placeholder="you@example.com"
             />
-            {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+            {error && <p className="mt-1.5 text-base font-bold text-carnet-stamp" role="alert">{error}</p>}
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold py-3 px-6 rounded-lg hover:opacity-90 transition-all transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-carnet-ink px-6 text-lg font-bold text-carnet-page transition-colors hover:bg-[#0f2440] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? t('auth.sending') : t('auth.sendReset')}
           </button>
         </form>
 
-        <div className="mt-6 text-center">
-          <Link to="/auth/login" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+        <div className="mt-6">
+          <Link to="/auth/login" className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4">
             {t('auth.backToLogin')}
           </Link>
         </div>
-      </div>
-    </div>
+    </AuthFrame>
   )
 }
 

@@ -39,7 +39,10 @@ export default function Settings() {
   const { user, advisor, updateProfile, refreshAdvisor } = useAuth()
   const { tr, language } = useLanguage()
   const [searchParams, setSearchParams] = useSearchParams()
-  const [activeTab, setActiveTab] = useState('profile')
+  const [activeTab, setActiveTab] = useState(() => {
+    const requested = searchParams.get('tab')
+    return ['profile', 'security', 'billing'].includes(requested) ? requested : 'profile'
+  })
   const [loading, setLoading] = useState(false)
   const [checkoutLoadingPlan, setCheckoutLoadingPlan] = useState(null)
   const [portalLoading, setPortalLoading] = useState(false)
@@ -638,7 +641,7 @@ export default function Settings() {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-500 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50"
+              className="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
               {loading ? tr('Enregistrement...', 'Saving...') : tr('Enregistrer les modifications', 'Save changes')}
@@ -792,7 +795,7 @@ export default function Settings() {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-500 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50"
+              className="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lock className="w-5 h-5" />}
               {loading ? tr('Modification...', 'Updating...') : tr('Changer le mot de passe', 'Change password')}
@@ -992,7 +995,7 @@ export default function Settings() {
             <div>
               <h3 className="text-xl font-bold text-gray-800 mb-4">{tr('Formule actuelle', 'Current plan')}</h3>
 
-              <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-xl p-6 mb-6">
+              <div className="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-6 mb-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h4 className="text-2xl font-bold text-gray-800 capitalize">{planTitle}</h4>

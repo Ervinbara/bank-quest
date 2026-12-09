@@ -86,7 +86,7 @@ export default function Admin() {
   if (error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-        <p className="text-red-800 font-semibold mb-3">❌ {error}</p>
+        <p className="text-red-800 font-semibold mb-3">{error}</p>
         <button
           onClick={loadOverview}
           className="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition"

@@ -267,7 +267,7 @@ export default function Clients() {
   if (error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-        <p className="text-red-800 font-semibold mb-3">❌ {error}</p>
+        <p className="text-red-800 font-semibold mb-3">{error}</p>
         <button
           onClick={loadClients}
           className="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition"
@@ -316,7 +316,7 @@ export default function Clients() {
           <button
             onClick={() => setInviteModalOpen(true)}
             disabled={clientLimitReached}
-            className="flex w-full sm:w-auto justify-center items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-500 text-white px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition"
+            className="flex w-full sm:w-auto justify-center items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition"
           >
             <UserPlus className="w-4 h-4" />
             {tr('Ajouter / Inviter un client', 'Add / Invite a client')}
@@ -435,7 +435,7 @@ export default function Clients() {
                     onClick={() => setActiveStatusFilter(filter.key)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       activeStatusFilter === filter.key
-                        ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm'
+                        ? 'bg-emerald-600 text-white shadow-sm'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -488,7 +488,7 @@ export default function Clients() {
             <button
               onClick={() => setInviteModalOpen(true)}
               disabled={clientLimitReached}
-              className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition"
+              className="bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition"
             >
               {tr('Inviter mon premier client', 'Invite my first client')}
             </button>

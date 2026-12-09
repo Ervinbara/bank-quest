@@ -166,7 +166,7 @@ Chaque client de l'adhérent a son carnet : une couverture en carton céladon, d
 
 Le système est plat, imprimé, sobre. La profondeur vient de l'emboîtement des matières (fond vert profond, couverture céladon, pages claires), pas des ombres. La densité est celle d'un document de travail lisible : corps de texte à 18-22 px, filets encre de 2 px pour ouvrir chaque registre, rangées séparées par des tirets. Les couleurs vives sont rares et chacune a un seul emploi : l'ocre signale l'onglet et le point actif, la brique signale la vigilance et rien d'autre.
 
-Périmètre actuel : les pages publiques (accueil `/`, démonstration `/demo`, bannière cookies). Le tableau de bord conseiller, les pages d'authentification et le questionnaire client utilisent encore l'ancien style émeraude (`index.css` : `.btn-primary` en dégradé, `.surface-glass`, `--fm-*`) ; ils sont prévus pour une refonte ultérieure dans ce système et ne doivent pas servir de référence.
+Périmètre actuel : tout le produit. Les pages publiques (accueil, démo, bannière cookies), le questionnaire client et les pages de compte utilisent directement les jetons `carnet-*`. Le tableau de bord conseiller passe par une autre voie : dans `tailwind.config.js`, les palettes Tailwind par défaut (`gray`, `slate`, `emerald`, `teal`, `red`, `amber`…) sont redéfinies sur les teintes du carnet, `font-sans` est Alegreya Sans, les ombres de carte sont remplacées par un filet et les dégradés sont retirés. Pour un nouvel écran, utiliser les jetons `carnet-*` ; les classes Tailwind par défaut ne servent qu'à garder l'existant cohérent.
 
 **Key Characteristics:**
 - Trois matières emboîtées : fond vert profond, couverture céladon arrondie, pages claires presque carrées.
@@ -327,5 +327,5 @@ Un seul moment : à l'ouverture, la page de droite se pose (`carnet-settle`, rot
 - **Don't** utiliser d'emoji, d'icônes décoratives ni de surtitres (« kickers ») au-dessus des titres.
 - **Don't** passer la page en crème ni ajouter des pastels hors palette.
 - **Don't** ajouter un second mouvement d'entrée ; la page qui se pose reste le seul.
-- **Don't** utiliser l'ancien style émeraude (`.btn-primary` en dégradé, `.surface-glass`, `--fm-*`) sur une surface carnet.
+- **Don't** réintroduire de dégradé, d'effet de verre ou de couleur hors palette dans le tableau de bord : les palettes Tailwind redéfinies sont la seule source de couleur.
 - **Don't** charger ou appeler une graisse d'Alegreya Sans autre que 400, 500, 700, 900.

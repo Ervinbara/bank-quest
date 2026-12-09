@@ -1,22 +1,42 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { Loader2, CheckCircle2, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react'
 import { clientQuizQuestions } from '@/data/clientQuizQuestions'
 import { getQuizClient, getQuizClientByToken, submitClientQuizResult } from '@/services/clientService'
 import { buildInsights } from '@/lib/quizInsights'
 
-const getScoreTheme = (score) => {
-  if (score >= 75) return { color: 'text-green-600', label: 'Excellent niveau' }
-  if (score >= 50) return { color: 'text-amber-600', label: 'Bon potentiel' }
-  return { color: 'text-red-600', label: 'Priorite d accompagnement' }
+const getScoreLabel = (score) => {
+  if (score >= 75) return 'Excellent niveau'
+  if (score >= 50) return 'Bon potentiel'
+  return 'Priorité d’accompagnement'
+}
+
+// Les thèmes sont stockés sans accents : on les affiche correctement au client.
+const CONCEPT_LABELS = {
+  'Epargne de precaution': 'Épargne de précaution',
+  'Bases de l investissement': 'Bases de l’investissement',
+  'Preparation retraite': 'Préparation de la retraite',
+  Fiscalite: 'Fiscalité'
+}
+const conceptLabel = (concept) => CONCEPT_LABELS[concept] || concept
+
+function QuizFrame({ children, wide = false }) {
+  return (
+    <div className="carnet min-h-screen bg-carnet-deep p-2 font-carnet text-carnet-ink sm:p-5">
+      <div className={`mx-auto rounded-[20px] bg-carnet-cover p-2 sm:p-4 ${wide ? 'max-w-3xl' : 'max-w-2xl'}`}>
+        <p className="px-3 pb-3 pt-2 text-xl font-black sm:px-4">FinMate</p>
+        <main className="rounded-md bg-carnet-page px-5 py-8 sm:px-10 sm:py-10">{children}</main>
+      </div>
+    </div>
+  )
 }
 
 const getProgressStorageKey = (clientId, token) => `finmate-quiz-progress:${clientId}:${token}`
 
 const getAccessErrorMessage = (err) => {
   const message = String(err?.message || '').toLowerCase()
-  if (message.includes('expire')) return "Ce lien d'invitation a expire. Contactez votre conseiller."
-  if (message.includes('revoque')) return "Ce lien d'invitation n'est plus actif. Contactez votre conseiller."
+  if (message.includes('expire')) return 'Ce lien d’invitation a expiré. Contactez votre conseiller.'
+  if (message.includes('revoque')) return 'Ce lien d’invitation n’est plus actif. Contactez votre conseiller.'
   return 'Lien invalide ou client introuvable'
 }
 
@@ -26,22 +46,22 @@ const buildRecommendations = (score, weaknesses) => {
   if (score < 50) {
     suggestions.push('Prioriser un rendez-vous pour construire un plan financier de base.')
   } else if (score < 75) {
-    suggestions.push('Consolider les acquis avec un plan d action sur 3 mois.')
+    suggestions.push('Consolider les acquis avec un plan d’action sur 3 mois.')
   } else {
-    suggestions.push('Optimiser les leviers avances avec une strategie patrimoniale ciblee.')
+    suggestions.push('Optimiser les leviers avancés avec une stratégie patrimoniale ciblée.')
   }
 
   if (weaknesses.includes('Epargne de precaution')) {
-    suggestions.push("Mettre en place une epargne automatique jusqu'a 3 mois de depenses.")
+    suggestions.push('Mettre en place une épargne automatique jusqu’à 3 mois de dépenses.')
   }
   if (weaknesses.includes('Gestion des dettes')) {
     suggestions.push('Structurer un plan de reduction des dettes prioritaires.')
   }
   if (weaknesses.includes('Fiscalite')) {
-    suggestions.push("Identifier 1 a 2 leviers d'optimisation fiscale adaptes au profil.")
+    suggestions.push('Identifier un ou deux leviers d’optimisation fiscale adaptés au profil.')
   }
   if (weaknesses.includes('Preparation retraite')) {
-    suggestions.push('Definir un objectif retraite et une projection de versements.')
+    suggestions.push('Définir un objectif retraite et une projection de versements.')
   }
 
   return suggestions.slice(0, 4)
@@ -185,12 +205,6 @@ export default function ClientQuiz() {
     localStorage.setItem(storageKey, payload)
   }, [answers, currentIndex, started, resolvedClientId, resolvedToken, completedResult])
 
-  const scorePreview = useMemo(() => {
-    const total = Object.values(answers).reduce((sum, value) => sum + value, 0)
-    const max = totalQuestions * 5
-    return max > 0 ? Math.round((total / max) * 100) : 0
-  }, [answers, totalQuestions])
-
   const selectAnswer = (points) => {
     if (!currentQuestion) return
     setAnswers((prev) => ({
@@ -254,7 +268,7 @@ export default function ClientQuiz() {
       })
     } catch (err) {
       console.error('Erreur soumission quiz:', err)
-      setError(err.message || "Impossible d'enregistrer le quiz, veuillez réessayer")
+      setError(err.message || 'Impossible d’enregistrer vos réponses, veuillez réessayer.')
     } finally {
       setSaving(false)
     }
@@ -262,227 +276,203 @@ export default function ClientQuiz() {
 
   if (loadingClient) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-600 to-blue-700 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl p-8 text-center shadow-xl max-w-md w-full">
-          <Loader2 className="w-10 h-10 animate-spin mx-auto text-indigo-600 mb-4" />
-          <p className="text-gray-700 font-medium">Verification de votre invitation...</p>
+      <QuizFrame>
+        <div className="flex items-center gap-3 text-xl" role="status">
+          <Loader2 className="h-6 w-6 animate-spin" aria-hidden />
+          Vérification de votre invitation…
         </div>
-      </div>
+      </QuizFrame>
     )
   }
 
   if (error && !client) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-600 to-blue-700 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl p-8 text-center shadow-xl max-w-md w-full">
-          <AlertTriangle className="w-10 h-10 mx-auto text-red-500 mb-4" />
-          <h1 className="text-xl font-bold text-gray-900 mb-2">Acces impossible</h1>
-          <p className="text-gray-600">{error}</p>
-        </div>
-      </div>
+      <QuizFrame>
+        <h1 className="text-[32px] font-black leading-tight tracking-[-0.01em]">Accès impossible</h1>
+        <p className="mt-3 text-xl text-carnet-ink-soft">{error}</p>
+      </QuizFrame>
     )
   }
 
   if (completedResult) {
-    const theme = getScoreTheme(completedResult.score)
-
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-600 to-teal-700 py-8 px-4">
-        <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
-          <div className="p-8 text-center bg-gradient-to-r from-emerald-500 to-teal-600 text-white">
-            <CheckCircle2 className="w-14 h-14 mx-auto mb-4" />
-            <h1 className="text-3xl font-bold mb-2">Quiz termine</h1>
-            <p>Merci {client?.name}, vos resultats ont bien ete enregistres.</p>
+      <QuizFrame wide>
+        <h1 className="text-[34px] font-black leading-tight tracking-[-0.01em] sm:text-[40px]">Merci {client?.name}, c’est enregistré.</h1>
+        <p className="mt-3 text-xl text-carnet-ink-soft">Votre conseiller recevra ces informations pour préparer votre prochain rendez-vous.</p>
+
+        <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-2 border-t-2 border-carnet-ink pt-6">
+          <p className="text-[64px] font-black leading-none tabular-nums tracking-[-0.02em]">
+            {completedResult.score}
+            <span className="text-[28px] font-bold text-carnet-ink-soft">/100</span>
+          </p>
+          <p className="pb-2 text-2xl font-bold">{getScoreLabel(completedResult.score)}</p>
+        </div>
+
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          <div>
+            <h2 className="text-xl font-black">Vos points forts</h2>
+            <ul className="mt-2 border-t border-carnet-rule">
+              {completedResult.strengths.map((item) => (
+                <li key={item} className="border-b border-dashed border-carnet-rule py-2.5 text-lg">{conceptLabel(item)}</li>
+              ))}
+            </ul>
           </div>
-
-          <div className="p-8 space-y-6">
-            <div className="bg-gray-50 rounded-2xl p-6 text-center">
-              <p className="text-sm text-gray-600 mb-2">Score global</p>
-              <p className={`text-5xl font-bold ${theme.color}`}>{completedResult.score}/100</p>
-              <p className="text-sm text-gray-600 mt-2">{theme.label}</p>
-            </div>
-
-            {completedResult.strengths.length > 0 || completedResult.weaknesses.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-green-200 bg-green-50 p-4">
-                  <h3 className="font-bold text-green-900 mb-2">Points forts</h3>
-                  <ul className="space-y-1 text-sm text-green-800">
-                    {completedResult.strengths.map((item) => (
-                      <li key={item}>- {item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
-                  <h3 className="font-bold text-rose-900 mb-2">Points a renforcer</h3>
-                  <ul className="space-y-1 text-sm text-rose-800">
-                    {completedResult.weaknesses.map((item) => (
-                      <li key={item}>- {item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ) : null}
-
-            {completedResult.recommendations?.length > 0 ? (
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
-                <h3 className="font-bold text-indigo-900 mb-2">Prochaines actions recommandees</h3>
-                <ul className="space-y-1 text-sm text-indigo-800">
-                  {completedResult.recommendations.map((item) => (
-                    <li key={item}>- {item}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            <p className="text-sm text-gray-600 text-center">
-              Votre conseiller recevra ces informations pour preparer un accompagnement personnalise.
-            </p>
+          <div>
+            <h2 className="text-xl font-black">À renforcer</h2>
+            <ul className="mt-2 border-t border-carnet-rule">
+              {completedResult.weaknesses.map((item) => (
+                <li key={item} className="border-b border-dashed border-carnet-rule py-2.5 text-lg">{conceptLabel(item)}</li>
+              ))}
+            </ul>
           </div>
         </div>
-      </div>
+
+        {completedResult.recommendations?.length > 0 ? (
+          <>
+            <h2 className="mt-8 text-xl font-black">Pistes pour le rendez-vous</h2>
+            <ul className="mt-2 border-t border-carnet-rule">
+              {completedResult.recommendations.map((item) => (
+                <li key={item} className="border-b border-dashed border-carnet-rule py-2.5 text-lg leading-snug">{item}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+      </QuizFrame>
     )
   }
 
   if (!started) {
+    const previousDate = client?.completed_at ? new Date(client.completed_at).toLocaleDateString('fr-FR') : null
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-600 to-blue-700 py-8 px-4">
-        <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-3">Bienvenue {client?.name}</h1>
-          <p className="text-gray-700 mb-6">
-            Ce quiz rapide permet d'evaluer vos connaissances financieres pour adapter votre prochain rendez-vous.
-          </p>
+      <QuizFrame>
+        <h1 className="text-[34px] font-black leading-tight tracking-[-0.01em] sm:text-[40px]">Bonjour {client?.name}</h1>
+        <p className="mt-3 text-xl leading-relaxed text-carnet-ink-soft">
+          Ce questionnaire aide votre conseiller à préparer votre prochain rendez-vous. Il n’y a pas de bonne ou de mauvaise réponse.
+        </p>
 
-          <div className="space-y-3 mb-6">
-            <div className="rounded-lg bg-gray-50 border border-gray-200 p-4">
-              <p className="font-semibold text-gray-800">Duree estimee: 5 minutes</p>
-            </div>
-            <div className="rounded-lg bg-gray-50 border border-gray-200 p-4">
-              <p className="font-semibold text-gray-800">{totalQuestions} questions</p>
-            </div>
-            <div className="rounded-lg bg-gray-50 border border-gray-200 p-4">
-              <p className="font-semibold text-gray-800">{questionnaireName}</p>
-            </div>
-            <div className="rounded-lg bg-gray-50 border border-gray-200 p-4">
-              <p className="font-semibold text-gray-800">Aucune bonne ou mauvaise reponse absolue</p>
-            </div>
-            {client?.quiz_status === 'completed' && typeof client?.score === 'number' ? (
-              <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
-                <p className="font-semibold text-emerald-900">
-                  Dernier résultat enregistré: {client.score}/100
-                  {client.completed_at ? ` (${new Date(client.completed_at).toLocaleDateString('fr-FR')})` : ''}
-                </p>
-                <p className="text-sm text-emerald-800 mt-1">
-                  Vous pouvez refaire ce questionnaire pour mesurer votre progression.
-                </p>
-              </div>
-            ) : null}
+        <dl className="mt-7 border-t-2 border-carnet-ink text-lg">
+          <div className="flex justify-between gap-4 border-b border-dashed border-carnet-rule py-3">
+            <dt className="text-carnet-ink-soft">Questionnaire</dt>
+            <dd className="text-right font-bold">{questionnaireName}</dd>
           </div>
+          <div className="flex justify-between gap-4 border-b border-dashed border-carnet-rule py-3">
+            <dt className="text-carnet-ink-soft">Questions</dt>
+            <dd className="font-bold">{totalQuestions}</dd>
+          </div>
+          <div className="flex justify-between gap-4 border-b border-dashed border-carnet-rule py-3">
+            <dt className="text-carnet-ink-soft">Durée</dt>
+            <dd className="font-bold">environ 5 minutes</dd>
+          </div>
+          {client?.quiz_status === 'completed' && typeof client?.score === 'number' ? (
+            <div className="flex justify-between gap-4 border-b border-dashed border-carnet-rule py-3">
+              <dt className="text-carnet-ink-soft">Dernier résultat</dt>
+              <dd className="text-right font-bold">
+                {client.score}/100{previousDate ? ` · ${previousDate}` : ''}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+        {client?.quiz_status === 'completed' ? (
+          <p className="mt-3 text-lg text-carnet-ink-soft">Vous pouvez répondre à nouveau pour mesurer votre progression.</p>
+        ) : null}
 
-          <p className="text-xs text-gray-500 mb-4">Invitation verifiee.</p>
-
-          <div className="space-y-3">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <button
+            type="button"
+            onClick={() => setStarted(true)}
+            className="inline-flex min-h-14 items-center justify-center gap-3 rounded-[10px] bg-carnet-ink px-7 text-[21px] font-bold text-carnet-page transition-colors hover:bg-[#0f2440]"
+          >
+            {resumeAvailable ? 'Reprendre' : 'Commencer'}
+            <ArrowRight className="h-5 w-5" aria-hidden />
+          </button>
+          {resumeAvailable ? (
             <button
-              onClick={() => setStarted(true)}
-              className="w-full bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold py-3 rounded-xl hover:opacity-90 transition"
+              type="button"
+              onClick={() => {
+                if (resolvedClientId && resolvedToken) {
+                  localStorage.removeItem(getProgressStorageKey(resolvedClientId, resolvedToken))
+                }
+                setAnswers({})
+                setCurrentIndex(0)
+                setStarted(true)
+                setResumeAvailable(false)
+              }}
+              className="inline-flex min-h-11 items-center self-start text-xl font-bold underline decoration-2 underline-offset-[6px] sm:self-auto"
             >
-              {resumeAvailable ? 'Reprendre le quiz' : 'Commencer le quiz'}
+              Recommencer depuis le début
             </button>
-            {resumeAvailable ? (
-              <button
-                onClick={() => {
-                  if (resolvedClientId && resolvedToken) {
-                    localStorage.removeItem(getProgressStorageKey(resolvedClientId, resolvedToken))
-                  }
-                  setAnswers({})
-                  setCurrentIndex(0)
-                  setStarted(true)
-                  setResumeAvailable(false)
-                }}
-                className="w-full border border-gray-300 text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition"
-              >
-                Recommencer de zero
-              </button>
-            ) : null}
-          </div>
+          ) : null}
         </div>
-      </div>
+      </QuizFrame>
     )
   }
 
+  const isLast = currentIndex === totalQuestions - 1
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 to-blue-700 py-8 px-4">
-      <div className="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
-        <div className="mb-6">
-          <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
-            <span>
-              Question {currentIndex + 1}/{totalQuestions}
-            </span>
-            <span>{progress}% complete</span>
-          </div>
-          <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-indigo-600 to-blue-500" style={{ width: `${progress}%` }} />
-          </div>
-        </div>
+    <QuizFrame>
+      <div className="flex items-center justify-between text-lg text-carnet-ink-soft">
+        <span>
+          Question {currentIndex + 1} sur {totalQuestions}
+        </span>
+        <span className="tabular-nums">{progress} %</span>
+      </div>
+      <div className="mt-2 h-1.5 rounded-full bg-carnet-band-soft" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="Progression">
+        <div className="h-full rounded-full bg-carnet-leaf transition-[width] duration-300" style={{ width: `${progress}%` }} />
+      </div>
 
-        <div className="mb-6">
-          <p className="text-sm uppercase tracking-wide text-indigo-700 font-semibold mb-2">{currentQuestion.concept}</p>
-          <h2 className="text-2xl font-bold text-gray-900">{currentQuestion.prompt}</h2>
-        </div>
+      <p className="mt-8 text-lg text-carnet-ink-soft">{conceptLabel(currentQuestion.concept)}</p>
+      <h1 id="question-courante" className="mt-1 text-[28px] font-black leading-tight tracking-[-0.01em] sm:text-[32px]">
+        {currentQuestion.prompt}
+      </h1>
 
-        <div className="space-y-3 mb-8">
-          {currentQuestion.options.map((option) => {
-            const isSelected = answers[currentQuestion.id] === option.points
-            return (
+      <ul className="mt-6 space-y-2.5" aria-labelledby="question-courante">
+        {currentQuestion.options.map((option) => {
+          const isSelected = answers[currentQuestion.id] === option.points
+          return (
+            <li key={option.label}>
               <button
-                key={option.label}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => selectAnswer(option.points)}
-                className={`w-full text-left border rounded-xl px-4 py-3 font-medium transition ${
-                  isSelected
-                    ? 'border-indigo-600 bg-indigo-50 text-indigo-900'
-                    : 'border-gray-300 hover:border-indigo-400 hover:bg-gray-50'
+                className={`min-h-14 w-full rounded-xl border-2 px-5 text-left text-xl transition-colors ${
+                  isSelected ? 'border-carnet-ink bg-carnet-cover font-bold' : 'border-carnet-grid bg-white hover:border-carnet-ink'
                 }`}
               >
                 {option.label}
               </button>
-            )
-          })}
-        </div>
+            </li>
+          )
+        })}
+      </ul>
 
-        {error ? (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 mb-4">{error}</div>
-        ) : null}
+      {error ? (
+        <p className="mt-5 rounded-lg border-2 border-carnet-stamp px-4 py-3 text-lg font-bold text-carnet-stamp" role="alert">
+          {error}
+        </p>
+      ) : null}
 
-        <div className="flex items-center justify-between gap-3">
-          <button
-            onClick={goPrevious}
-            disabled={currentIndex === 0 || saving}
-            className="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition disabled:opacity-50"
-          >
-            Precedent
-          </button>
-
-          <div className="text-sm text-gray-600">Score provisoire: {scorePreview}/100</div>
-
-          {currentIndex < totalQuestions - 1 ? (
-            <button
-              onClick={goNext}
-              disabled={!answers[currentQuestion.id] || saving}
-              className="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
-            >
-              Suivant
-            </button>
-          ) : (
-            <button
-              onClick={submitQuiz}
-              disabled={answeredCount !== totalQuestions || saving}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition disabled:opacity-50"
-            >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-              Terminer
-            </button>
-          )}
-        </div>
+      <div className="mt-8 flex items-center justify-between gap-3 border-t border-carnet-rule pt-6">
+        <button
+          type="button"
+          onClick={goPrevious}
+          disabled={currentIndex === 0 || saving}
+          className="inline-flex min-h-12 items-center gap-2 rounded-[10px] px-3 text-lg font-bold disabled:opacity-40"
+        >
+          <ArrowLeft className="h-5 w-5" aria-hidden />
+          Précédent
+        </button>
+        <button
+          type="button"
+          onClick={isLast ? submitQuiz : goNext}
+          disabled={(isLast ? answeredCount !== totalQuestions : !answers[currentQuestion.id]) || saving}
+          className="inline-flex min-h-12 items-center gap-2 rounded-[10px] bg-carnet-ink px-6 text-lg font-bold text-carnet-page transition-colors hover:bg-[#0f2440] disabled:opacity-40"
+        >
+          {saving ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : null}
+          {isLast ? 'Envoyer mes réponses' : 'Suivant'}
+          {!isLast && !saving ? <ArrowRight className="h-5 w-5" aria-hidden /> : null}
+        </button>
       </div>
-    </div>
+    </QuizFrame>
   )
 }

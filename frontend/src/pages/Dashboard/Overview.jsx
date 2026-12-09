@@ -462,7 +462,7 @@ export default function Overview() {
   if (error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-        <p className="text-red-800 font-semibold mb-2">❌ {error}</p>
+        <p className="text-red-800 font-semibold mb-2">{error}</p>
         <button
           onClick={loadStats}
           className="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition"
@@ -479,7 +479,7 @@ export default function Overview() {
         <DashboardGuide guide={dashboardGuides.overview} />
       </div>
 
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-500 rounded-xl p-6 sm:p-8 text-white">
+      <div className="bg-emerald-600 rounded-xl p-6 sm:p-8 text-white">
         <h2 className="text-2xl sm:text-3xl font-bold mb-2">
           {tr('Bonjour', 'Hello')} {advisor?.name?.split(' ')[0]} !
         </h2>
@@ -510,7 +510,7 @@ export default function Overview() {
 
         <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden mb-4">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400"
+            className="h-full bg-indigo-500"
             style={{ width: `${funnelMetrics?.rates?.fullFunnel ?? 0}%` }}
           />
         </div>
@@ -574,7 +574,7 @@ export default function Overview() {
       )}
 
       {gamificationEnabled ? (
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-900 rounded-xl p-4 sm:p-6 text-white shadow-lg overflow-hidden">
+      <div className="bg-slate-900 rounded-xl p-4 sm:p-6 text-white shadow-lg overflow-hidden">
         <div className="mb-3 flex justify-start">
           <button
             onClick={() => void setGamificationVisibility(false)}
@@ -600,7 +600,7 @@ export default function Overview() {
               {tr('Progression onboarding', 'Onboarding progress')}: {onboardingCompletedCount}/3 ({onboardingProgress}%)
             </p>
             <div className="w-full max-w-xl h-2 rounded-full bg-slate-700 overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-emerald-400 to-cyan-300" style={{ width: `${onboardingProgress}%` }} />
+              <div className="h-full bg-emerald-400" style={{ width: `${onboardingProgress}%` }} />
             </div>
           </div>
 
@@ -612,7 +612,7 @@ export default function Overview() {
             </p>
             <p className="text-sm text-slate-200 mt-1">{gamification.totalXp} XP - {gamification.tierLabel}</p>
             <div className="mt-2 h-2 rounded-full bg-slate-700 overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-amber-300 to-emerald-300" style={{ width: `${gamification.levelProgress}%` }} />
+              <div className="h-full bg-amber-300" style={{ width: `${gamification.levelProgress}%` }} />
             </div>
             <p className="text-xs text-slate-300 mt-1">
               {tr('Prochain niveau', 'Next level')}: {gamification.currentLevelXp}/{gamification.nextLevelAt} XP
