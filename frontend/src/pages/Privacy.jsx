@@ -1,46 +1,23 @@
 import { Link } from 'react-router-dom'
-import { ShieldCheck } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import ReadingPage from '@/components/Layout/ReadingPage'
 
 export default function Privacy() {
   const { tr } = useLanguage()
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/" className="font-bold text-slate-900">
-            FM <span className="text-emerald-700">FinMate</span>
-          </Link>
-          <Link to="/" className="text-sm font-medium text-emerald-700 hover:underline">
-            {tr('Retour accueil', 'Back home')}
-          </Link>
-        </div>
-      </header>
+    <ReadingPage title={tr('Politique de confidentialité', 'Privacy Policy')} updated={tr('Dernière mise à jour : 2 mars 2026', 'Last updated: March 2, 2026')}>
 
-      <main className="max-w-4xl mx-auto px-4 py-10">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10">
-          <div className="flex items-center gap-3 mb-6">
-            <ShieldCheck className="w-7 h-7 text-emerald-700" />
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              {tr('Politique de confidentialite', 'Privacy Policy')}
-            </h1>
-          </div>
-
-          <p className="text-sm text-slate-500 mb-8">
-            {tr('Derniere mise a jour : 2 mars 2026', 'Last updated: March 2, 2026')}
-          </p>
-
-          <section className="space-y-6 text-slate-700 leading-relaxed">
+          <section className="space-y-8">
             <p>
               {tr(
-                'FinMate est un service SaaS de qualification client pour conseillers financiers. Cette politique detaille le traitement de vos donnees personnelles au sens du RGPD.',
+                'FinMate est un service SaaS de qualification client pour conseillers financiers. Cette politique détaille le traitement de vos données personnelles au sens du RGPD.',
                 'FinMate is a SaaS client qualification platform for financial advisors. This policy details personal data processing under GDPR.'
               )}
             </p>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
+              <h2 className="mb-2 text-2xl font-black">
                 {tr('1. Responsable du traitement', '1. Data controller')}
               </h2>
               <p>
@@ -52,55 +29,55 @@ export default function Privacy() {
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
-                {tr('2. Donnees traitees', '2. Processed data')}
+              <h2 className="mb-2 text-2xl font-black">
+                {tr('2. Données traitées', '2. Processed data')}
               </h2>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>{tr('Compte conseiller: nom, email, societe, telephone.', 'Advisor account: name, email, company, phone.')}</li>
-                <li>{tr('Donnees clients saisies dans FinMate.', 'Client data entered in FinMate.')}</li>
-                <li>{tr('Resultats de quiz, scoring et suivi commercial.', 'Quiz results, scoring and sales follow-up.')}</li>
-                <li>{tr('Donnees techniques de securite (logs, diagnostics).', 'Technical security data (logs, diagnostics).')}</li>
-                <li>{tr('Donnees de facturation Stripe (references, statut).', 'Stripe billing data (references, status).')}</li>
+              <ul className="list-disc space-y-1.5 pl-5 marker:text-carnet-leaf">
+                <li>{tr('Compte conseiller: nom, email, société, téléphone.', 'Advisor account: name, email, company, phone.')}</li>
+                <li>{tr('Données clients saisies dans FinMate.', 'Client data entered in FinMate.')}</li>
+                <li>{tr('Résultats de quiz, scoring et suivi commercial.', 'Quiz results, scoring and sales follow-up.')}</li>
+                <li>{tr('Données techniques de sécurité (logs, diagnostics).', 'Technical security data (logs, diagnostics).')}</li>
+                <li>{tr('Données de facturation Stripe (références, statut).', 'Stripe billing data (references, status).')}</li>
               </ul>
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
-                {tr('3. Finalites et bases legales', '3. Purposes and legal bases')}
+              <h2 className="mb-2 text-2xl font-black">
+                {tr('3. Finalités et bases légales', '3. Purposes and legal bases')}
               </h2>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>{tr('Execution du contrat: acces a la plateforme et gestion des comptes.', 'Contract performance: platform access and account management.')}</li>
-                <li>{tr('Interet legitime: securite, prevention de fraude, amelioration du service.', 'Legitimate interest: security, fraud prevention, service improvement.')}</li>
-                <li>{tr('Obligation legale: conservation des donnees liees a la facturation.', 'Legal obligation: retention of billing-related records.')}</li>
+              <ul className="list-disc space-y-1.5 pl-5 marker:text-carnet-leaf">
+                <li>{tr('Exécution du contrat: accès à la plateforme et gestion des comptes.', 'Contract performance: platform access and account management.')}</li>
+                <li>{tr('Intérêt légitime: sécurité, prévention de fraude, amélioration du service.', 'Legitimate interest: security, fraud prevention, service improvement.')}</li>
+                <li>{tr('Obligation légale: conservation des données liées à la facturation.', 'Legal obligation: retention of billing-related records.')}</li>
                 <li>{tr('Consentement: communications marketing optionnelles.', 'Consent: optional marketing communications.')}</li>
               </ul>
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
+              <h2 className="mb-2 text-2xl font-black">
                 {tr('4. Sous-traitants', '4. Processors')}
               </h2>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>{tr('Supabase: base de donnees, authentification, fonctions serveur.', 'Supabase: database, authentication, server functions.')}</li>
+              <ul className="list-disc space-y-1.5 pl-5 marker:text-carnet-leaf">
+                <li>{tr('Supabase: base de données, authentification, fonctions serveur.', 'Supabase: database, authentication, server functions.')}</li>
                 <li>{tr('Stripe: gestion des paiements et abonnements.', 'Stripe: payment and subscription management.')}</li>
                 <li>{tr('Fournisseurs email transactionnel (Mailjet/Brevo selon configuration).', 'Transactional email providers (Mailjet/Brevo depending on configuration).')}</li>
-                <li>{tr('Vercel: hebergement de l application web.', 'Vercel: web application hosting.')}</li>
+                <li>{tr('Vercel: hébergement de l’application web.', 'Vercel: web application hosting.')}</li>
               </ul>
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
+              <h2 className="mb-2 text-2xl font-black">
                 {tr('5. Durees de conservation', '5. Retention periods')}
               </h2>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>{tr('Donnees de compte: pendant la duree du compte actif.', 'Account data: while account is active.')}</li>
-                <li>{tr('Donnees clients et quiz: jusqu a suppression du compte ou demande explicite.', 'Client and quiz data: until account deletion or explicit request.')}</li>
-                <li>{tr('Donnees de facturation: selon obligations fiscales et comptables applicables.', 'Billing data: according to applicable tax/accounting obligations.')}</li>
+              <ul className="list-disc space-y-1.5 pl-5 marker:text-carnet-leaf">
+                <li>{tr('Données de compte: pendant la durée du compte actif.', 'Account data: while account is active.')}</li>
+                <li>{tr('Données clients et quiz: jusqu’à suppression du compte ou demande explicite.', 'Client and quiz data: until account deletion or explicit request.')}</li>
+                <li>{tr('Données de facturation: selon obligations fiscales et comptables applicables.', 'Billing data: according to applicable tax/accounting obligations.')}</li>
               </ul>
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
+              <h2 className="mb-2 text-2xl font-black">
                 {tr('6. Vos droits RGPD', '6. Your GDPR rights')}
               </h2>
               <p>
@@ -110,38 +87,36 @@ export default function Privacy() {
                 )}
               </p>
               <p className="mt-2">
-                <Link to="/account-deletion" className="text-emerald-700 hover:underline font-semibold">
+                <Link to="/account-deletion" className="font-bold underline decoration-2 underline-offset-4">
                   {tr('Procedure de suppression de compte', 'Account deletion procedure')}
                 </Link>
               </p>
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
-                {tr('7. Securite', '7. Security')}
+              <h2 className="mb-2 text-2xl font-black">
+                {tr('7. Sécurité', '7. Security')}
               </h2>
               <p>
                 {tr(
-                  'FinMate applique des controles techniques (authentification, cloisonnement des donnees, journalisation) pour proteger vos informations.',
+                  'FinMate applique des controles techniques (authentification, cloisonnement des données, journalisation) pour proteger vos informations.',
                   'FinMate applies technical safeguards (authentication, data isolation, logging) to protect your information.'
                 )}
               </p>
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 mb-2">
+              <h2 className="mb-2 text-2xl font-black">
                 {tr('8. Contact support', '8. Support contact')}
               </h2>
               <p>
                 {tr(
-                  'Pour toute demande de confidentialite, suppression ou support technique: bankquest.pro@gmail.com',
+                  'Pour toute demande de confidentialité, suppression ou support technique: bankquest.pro@gmail.com',
                   'For any privacy request, deletion request, or technical support: bankquest.pro@gmail.com'
                 )}
               </p>
             </div>
           </section>
-        </div>
-      </main>
-    </div>
+    </ReadingPage>
   )
 }

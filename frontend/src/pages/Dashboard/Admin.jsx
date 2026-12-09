@@ -191,7 +191,7 @@ export default function Admin() {
               type="text"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder={tr('Nom, email ou societe...', 'Name, email, or company...')}
+              placeholder={tr('Nom, email ou société...', 'Name, email, or company...')}
               className="w-full rounded-lg border border-gray-300 pl-9 pr-3 py-2 focus:outline-none focus:border-emerald-500"
             />
           </div>
@@ -202,7 +202,7 @@ export default function Admin() {
             <thead>
               <tr className="text-left text-gray-600 border-b border-gray-200">
                 <th className="py-2 pr-4">{tr('Conseiller', 'Advisor')}</th>
-                <th className="py-2 pr-4">{tr('Societe', 'Company')}</th>
+                <th className="py-2 pr-4">{tr('Société', 'Company')}</th>
                 <th className="py-2 pr-4">{tr('Plan', 'Plan')}</th>
                 <th className="py-2 pr-4">{tr('Abonnement', 'Subscription')}</th>
                 <th className="py-2 pr-4">{tr('Clients', 'Clients')}</th>
@@ -268,7 +268,7 @@ export default function Admin() {
             itemsPerPage: tr('Par page', 'Per page'),
             showing: tr('Affichage', 'Showing'),
             of: tr('sur', 'of'),
-            prev: tr('Precedent', 'Previous'),
+            prev: tr('Précédent', 'Previous'),
             next: tr('Suivant', 'Next'),
             page: tr('Page', 'Page')
           }}

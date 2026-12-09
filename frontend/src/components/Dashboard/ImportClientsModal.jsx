@@ -166,7 +166,7 @@ export default function ImportClientsModal({
       }
 
       if (parsedHeaders.length === 0 || parsedRows.length === 0) {
-        throw new Error(tr('Aucune donnee exploitable dans le fichier', 'No usable data found in file'))
+        throw new Error(tr('Aucune donnée exploitable dans le fichier', 'No usable data found in file'))
       }
 
       setHeaders(parsedHeaders)
@@ -230,7 +230,7 @@ export default function ImportClientsModal({
       return
     }
     if (!mapping.name || !mapping.email) {
-      setError(tr('Selectionnez les colonnes nom et email', 'Select name and email columns'))
+      setError(tr('Sélectionnez les colonnes nom et email', 'Select name and email columns'))
       return
     }
 
@@ -245,7 +245,7 @@ export default function ImportClientsModal({
       setStep('result')
       if (typeof onImported === 'function') onImported(result)
     } catch (err) {
-      setError(err.message || tr("Echec de l'import", 'Import failed'))
+      setError(err.message || tr("Échec de l'import", 'Import failed'))
     } finally {
       setLoading(false)
     }
@@ -296,7 +296,7 @@ export default function ImportClientsModal({
             </div>
           ) : (
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-              {tr(`Plan ${planAccess.label}: clients illimites.`, `Plan ${planAccess.label}: unlimited clients.`)}
+              {tr(`Plan ${planAccess.label}: clients illimités.`, `Plan ${planAccess.label}: unlimited clients.`)}
             </div>
           )}
 
@@ -304,14 +304,14 @@ export default function ImportClientsModal({
             <div className="space-y-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-3">
                 <p className="font-semibold text-slate-900">
-                  {tr('Normes a respecter pour l import', 'Import rules to follow')}
+                  {tr('Normes a respecter pour l’import', 'Import rules to follow')}
                 </p>
                 <div className="space-y-1">
                   <p>1. {tr('Formats acceptes: .csv, .xlsx, .xls', 'Accepted formats: .csv, .xlsx, .xls')}</p>
                   <p>2. {tr('Colonnes minimales obligatoires: name, email', 'Minimum required columns: name, email')}</p>
                   <p>3. {tr('Email valide obligatoire (ex: client@domaine.fr)', 'Valid email required (ex: client@domain.com)')}</p>
                   <p>4. {tr('1 ligne = 1 client', '1 row = 1 client')}</p>
-                  <p>5. {tr('Les doublons email sont ignores', 'Duplicate emails are skipped')}</p>
+                  <p>5. {tr('Les doublons email sont ignorés', 'Duplicate emails are skipped')}</p>
                 </div>
                 <div className="rounded-lg border border-slate-200 bg-white p-3">
                   <p className="text-xs font-semibold text-slate-600 mb-2">
@@ -325,7 +325,7 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
                 </div>
                 <p className="text-xs text-slate-500">
                   {tr(
-                    'Note: a ce stade, seul le nom et l email sont importes automatiquement.',
+                    'Note: à ce stade, seul le nom et l’email sont importés automatiquement.',
                     'Note: at this stage, only name and email are imported automatically.'
                   )}
                 </p>
@@ -333,7 +333,7 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
 
               <label className="block border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-emerald-500 transition cursor-pointer">
                 <Upload className="w-10 h-10 text-gray-400 mx-auto mb-3" />
-                <p className="font-semibold text-gray-700">{tr('Selectionner un fichier', 'Select a file')}</p>
+                <p className="font-semibold text-gray-700">{tr('Sélectionner un fichier', 'Select a file')}</p>
                 <p className="text-sm text-gray-500 mt-1">CSV / XLSX</p>
                 <input
                   type="file"
@@ -360,7 +360,7 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
                     onChange={(event) => setMapping((prev) => ({ ...prev, name: event.target.value }))}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-emerald-500"
                   >
-                    <option value="">{tr('Selectionner...', 'Select...')}</option>
+                    <option value="">{tr('Sélectionner...', 'Select...')}</option>
                     {headers.map((header) => (
                       <option key={header} value={header}>
                         {header}
@@ -375,7 +375,7 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
                     onChange={(event) => setMapping((prev) => ({ ...prev, email: event.target.value }))}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-emerald-500"
                   >
-                    <option value="">{tr('Selectionner...', 'Select...')}</option>
+                    <option value="">{tr('Sélectionner...', 'Select...')}</option>
                     {headers.map((header) => (
                       <option key={header} value={header}>
                         {header}
@@ -398,8 +398,8 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
               </div>
 
               <div className="rounded-lg border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900">
-                <p>{tr('Lignes detectees', 'Detected rows')}: {mappedStats.total}</p>
-                <p>{tr('Lignes valides uniques', 'Valid unique rows')}: {mappedStats.validUnique}</p>
+                <p>{tr('Lignes détectées', 'Detected rows')}: {mappedStats.total}</p>
+                <p>{tr('Lignes validés uniques', 'Valid unique rows')}: {mappedStats.validUnique}</p>
                 <p>{tr('Lignes invalides', 'Invalid rows')}: {mappedStats.invalid}</p>
                 <p>{tr('Doublons dans le fichier', 'Duplicates in file')}: {mappedStats.duplicatesInFile}</p>
               </div>
@@ -430,19 +430,19 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-6 h-6 text-green-600 mt-0.5" />
                 <div>
-                  <h4 className="font-bold text-gray-900">{tr('Import termine', 'Import complete')}</h4>
+                  <h4 className="font-bold text-gray-900">{tr('Import terminé', 'Import complete')}</h4>
                   <p className="text-sm text-gray-600">
-                    {tr('Resume des operations effectuees', 'Summary of completed operations')}
+                    {tr('Résumé des opérations effectuées', 'Summary of completed operations')}
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div className="rounded-lg border border-green-200 bg-green-50 p-3">
-                  {tr('Crees', 'Created')}: <span className="font-bold">{importResult?.created ?? 0}</span>
+                  {tr('Créés', 'Created')}: <span className="font-bold">{importResult?.created ?? 0}</span>
                 </div>
                 <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
-                  {tr('Doublons existants ignores', 'Existing duplicates skipped')}:{' '}
+                  {tr('Doublons existants ignorés', 'Existing duplicates skipped')}:{' '}
                   <span className="font-bold">{importResult?.skippedExisting ?? 0}</span>
                 </div>
                 <div className="rounded-lg border border-red-200 bg-red-50 p-3">
@@ -459,7 +459,7 @@ Sofia Bernard,sofia.bernard.test@exemple.fr
                 <div className="inline-flex items-center gap-2 text-xs text-gray-500">
                   <AlertTriangle className="w-4 h-4" />
                   {tr(
-                    "Vous pouvez relancer un import avec le meme fichier, les clients deja existants seront ignores.",
+                    "Vous pouvez relancer un import avec le même fichier : les clients déjà existants seront ignorés.",
                     'You can re-run import with the same file; existing clients will be skipped.'
                   )}
                 </div>

@@ -294,10 +294,10 @@ export default function Invitations() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">{tr('Liens invitations', 'Invitation links')}</h2>
+          <h2 className="text-2xl font-bold text-gray-800">{tr('Liens d’invitation', 'Invitation links')}</h2>
           <p className="text-gray-600">
             {language === 'fr'
-              ? `${filteredRows.length} invitation${filteredRows.length > 1 ? 's' : ''} affichee${filteredRows.length > 1 ? 's' : ''}`
+              ? `${filteredRows.length} invitation${filteredRows.length > 1 ? 's' : ''} affichée${filteredRows.length > 1 ? 's' : ''}`
               : `${filteredRows.length} invitation${filteredRows.length > 1 ? 's' : ''} shown`}
           </p>
         </div>
@@ -374,7 +374,7 @@ export default function Invitations() {
                 className="w-full rounded-lg border border-gray-300 px-3 py-2 bg-white"
               >
                 <option value="pending">{tr('Quiz en attente', 'Pending quiz')}</option>
-                <option value="completed">{tr('Quiz completes', 'Completed quiz')}</option>
+                <option value="completed">{tr('Quiz complétés', 'Completed quiz')}</option>
                 <option value="all">{tr('Tous les quiz', 'All quiz statuses')}</option>
               </select>
               <select
@@ -401,7 +401,7 @@ export default function Invitations() {
               <span className="rounded-full bg-white px-2 py-1 text-xs text-slate-700 border border-slate-200">
                 {tr('Quiz', 'Quiz')}:{' '}
                 {quizFilter === 'completed'
-                  ? tr('Completes', 'Completed')
+                  ? tr('Complétés', 'Completed')
                   : tr('Tous', 'All')}
               </span>
             ) : null}
@@ -422,7 +422,7 @@ export default function Invitations() {
               }}
               className="ml-auto rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
-              {tr('Reinitialiser', 'Reset')}
+              {tr('Réinitialiser', 'Reset')}
             </button>
           </div>
         ) : null}
@@ -444,7 +444,7 @@ export default function Invitations() {
         <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
           {emailQuota.monthlyLimit === null
             ? tr(
-                `Quota email invitation: illimite (${planAccess.label}).`,
+                `Quota email invitation: illimité (${planAccess.label}).`,
                 `Invitation email quota: unlimited (${planAccess.label}).`
               )
             : tr(
@@ -510,7 +510,7 @@ export default function Invitations() {
       {filteredRows.length === 0 ? (
         <div className="bg-white rounded-xl shadow-md p-10 text-center">
           <Link2 className="w-14 h-14 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-xl font-bold text-gray-800 mb-2">{tr('Aucun resultat', 'No results')}</h3>
+          <h3 className="text-xl font-bold text-gray-800 mb-2">{tr('Aucun résultat', 'No results')}</h3>
           <p className="text-gray-600">{tr('Ajustez vos filtres ou ajoutez de nouveaux clients.', 'Adjust your filters or add new clients.')}</p>
         </div>
       ) : (
@@ -531,7 +531,7 @@ export default function Invitations() {
                 <div className="text-sm">
                   <p className="text-gray-500">{tr('Lien', 'Link')}</p>
                   <p className="text-gray-800 break-all">
-                    {row.invitation?.inviteUrl || tr('Lien non genere', 'Link not generated')}
+                    {row.invitation?.inviteUrl || tr('Lien non généré', 'Link not generated')}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs text-gray-600">
@@ -576,7 +576,7 @@ export default function Invitations() {
                     className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:opacity-90 transition disabled:opacity-60"
                   >
                     {regeneratingId === row.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
-                    {row.invitation?.legacyMode ? tr('Migration requise', 'Migration required') : tr('Regenerer le lien', 'Regenerate link')}
+                    {row.invitation?.legacyMode ? tr('Migration requise', 'Migration required') : tr('Régénérer le lien', 'Regenerate link')}
                   </button>
                   <button
                     onClick={() => deleteInvitation(row)}
@@ -612,7 +612,7 @@ export default function Invitations() {
                         <p className="text-gray-500">{row.email}</p>
                       </td>
                       <td className="px-4 py-3 max-w-md">
-                        <p className="truncate text-gray-700">{row.invitation?.inviteUrl || tr('Lien non genere', 'Link not generated')}</p>
+                        <p className="truncate text-gray-700">{row.invitation?.inviteUrl || tr('Lien non généré', 'Link not generated')}</p>
                         {row.invitation?.legacyMode ? (
                           <p className="text-xs text-amber-700 mt-1">
                             {tr('Mode compatibilite actif: migration Supabase requise pour une regeneration unique.', 'Compatibility mode enabled: Supabase migration required for unique regeneration.')}
@@ -664,7 +664,7 @@ export default function Invitations() {
                             ) : (
                               <RefreshCw className="w-4 h-4" />
                             )}
-                            {row.invitation?.legacyMode ? tr('Migration requise', 'Migration required') : tr('Regenerer', 'Regenerate')}
+                            {row.invitation?.legacyMode ? tr('Migration requise', 'Migration required') : tr('Régénérer', 'Regenerate')}
                           </button>
                           <button
                             onClick={() => deleteInvitation(row)}
@@ -697,7 +697,7 @@ export default function Invitations() {
               itemsPerPage: tr('Par page', 'Per page'),
               showing: tr('Affichage', 'Showing'),
               of: tr('sur', 'of'),
-              prev: tr('Precedent', 'Previous'),
+              prev: tr('Précédent', 'Previous'),
               next: tr('Suivant', 'Next'),
               page: tr('Page', 'Page')
             }}

@@ -66,7 +66,7 @@ export default function DashboardGuide({ guide }) {
               <div>
                 <h3 className="text-xl font-bold text-gray-900">{pick(guide.title, language)}</h3>
                 <p className="text-sm text-gray-600">
-                  {tr('Etape', 'Step')} {index + 1}/{slides.length}
+                  {tr('Étape', 'Step')} {index + 1}/{slides.length}
                 </p>
               </div>
               <button
@@ -115,7 +115,7 @@ export default function DashboardGuide({ guide }) {
                   className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-40"
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  {tr('Precedent', 'Previous')}
+                  {tr('Précédent', 'Previous')}
                 </button>
                 <button
                   type="button"

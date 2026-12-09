@@ -26,7 +26,7 @@ import {
 } from 'lucide-react'
 
 const FOLLOWUP_LABELS = {
-  a_contacter: 'A contacter',
+  a_contacter: 'À contacter',
   rdv_planifie: 'RDV planifié',
   en_cours: 'En cours',
   clos: 'Clos'
@@ -55,7 +55,7 @@ const buildCsv = (rows) => {
     'QuizStatus',
     'FollowupStatus',
     'Score',
-    'Priorite',
+    'Priorité',
     'NiveauPriorite',
     'DernierContact',
     'DateCreation',
@@ -121,7 +121,7 @@ export default function Analytics() {
       setAnalytics(data)
     } catch (err) {
       console.error('Erreur chargement analytics:', err)
-      setError(tr('Impossible de charger les statistiques avancees', 'Unable to load advanced analytics'))
+      setError(tr('Impossible de charger les statistiques avancées', 'Unable to load advanced analytics'))
     } finally {
       setLoading(false)
     }
@@ -160,7 +160,7 @@ export default function Analytics() {
       setPriorityLoadedOnce(true)
     } catch (err) {
       console.error('Erreur chargement priorites:', err)
-      setError(tr('Impossible de charger les priorites', 'Unable to load priorities'))
+      setError(tr('Impossible de charger les priorités', 'Unable to load priorities'))
     } finally {
       setPriorityLoading(false)
     }
@@ -278,7 +278,7 @@ export default function Analytics() {
         setAnalytics(previousAnalytics)
       }
       void loadPriorityRows()
-      setError(tr('Impossible de mettre a jour le suivi', 'Unable to update follow-up'))
+      setError(tr('Impossible de mettre à jour le suivi', 'Unable to update follow-up'))
     } finally {
       setUpdatingPriorityClientId(null)
     }
@@ -328,7 +328,7 @@ export default function Analytics() {
       <div className="bg-slate-950 rounded-xl p-5 sm:p-6 md:p-7 text-white">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-2">{tr('Analytics avancees', 'Advanced analytics')}</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-2">{tr('Analytics avancées', 'Advanced analytics')}</h2>
             <p className="text-indigo-100">{tr('Pilotage commercial et priorisation des relances.', 'Sales tracking and follow-up prioritization.')}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
@@ -353,30 +353,32 @@ export default function Analytics() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6">
         <StatsCard title={tr('Total clients', 'Total clients')} value={analytics?.summary?.totalClients ?? 0} icon={Users} color="blue" />
-        <StatsCard title={tr('Quiz completes', 'Completed quizzes')} value={analytics?.summary?.completed ?? 0} icon={CheckCircle} color="green" />
+        <StatsCard title={tr('Quiz complétés', 'Completed quizzes')} value={analytics?.summary?.completed ?? 0} icon={CheckCircle} color="green" />
         <StatsCard title={tr('En attente', 'Pending')} value={analytics?.summary?.pending ?? 0} icon={Clock3} color="orange" />
         <StatsCard title={tr('Score moyen', 'Average score')} value={`${analytics?.summary?.avgScore ?? 0}/100`} icon={TrendingUp} color="purple" />
         <StatsCard title={tr('Sessions quiz', 'Quiz sessions')} value={progress.totalSessions} icon={Target} color="teal" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-          <p className="text-xs uppercase tracking-wide text-emerald-800 font-semibold">Progression moyenne</p>
-          <p className="text-2xl font-bold text-emerald-700 mt-1">
+        <div className="rounded-xl border border-gray-200 bg-white p-4">
+          <p className="text-sm font-semibold text-gray-700">{tr('Progression moyenne', 'Average progress')}</p>
+          <p className="mt-1 text-2xl font-bold text-gray-900">
             {progress.avgDelta >= 0 ? '+' : ''}
             {progress.avgDelta} pts
           </p>
-          <p className="text-xs text-emerald-800 mt-1">{progress.trackedClients} client(s) compares</p>
+          <p className="mt-1 text-sm text-gray-600">
+            {tr(`${progress.trackedClients} client(s) comparé(s)`, `${progress.trackedClients} client(s) compared`)}
+          </p>
         </div>
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-          <p className="text-xs uppercase tracking-wide text-blue-800 font-semibold">Clients en progression</p>
-          <p className="text-2xl font-bold text-blue-700 mt-1">{progress.improvedClients}</p>
-          <p className="text-xs text-blue-800 mt-1">delta positif entre premier et dernier quiz</p>
+        <div className="rounded-xl border border-gray-200 bg-white p-4">
+          <p className="text-sm font-semibold text-gray-700">{tr('Clients en progression', 'Improving clients')}</p>
+          <p className="mt-1 text-2xl font-bold text-green-700">{progress.improvedClients}</p>
+          <p className="mt-1 text-sm text-gray-600">{tr('Score en hausse entre le premier et le dernier questionnaire', 'Score up between first and latest questionnaire')}</p>
         </div>
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
-          <p className="text-xs uppercase tracking-wide text-rose-800 font-semibold">Clients en recul</p>
-          <p className="text-2xl font-bold text-rose-700 mt-1">{progress.regressedClients}</p>
-          <p className="text-xs text-rose-800 mt-1">delta negatif entre premier et dernier quiz</p>
+        <div className={`rounded-xl border p-4 ${progress.regressedClients ? 'border-rose-200 bg-rose-50' : 'border-gray-200 bg-white'}`}>
+          <p className="text-sm font-semibold text-gray-700">{tr('Clients en recul', 'Declining clients')}</p>
+          <p className={`mt-1 text-2xl font-bold ${progress.regressedClients ? 'text-rose-700' : 'text-gray-900'}`}>{progress.regressedClients}</p>
+          <p className="mt-1 text-sm text-gray-600">{tr('Score en baisse entre le premier et le dernier questionnaire', 'Score down between first and latest questionnaire')}</p>
         </div>
       </div>
 
@@ -394,11 +396,11 @@ export default function Analytics() {
               <h4 className="text-lg font-bold text-gray-800 mb-4">{tr('Pipeline conseiller', 'Advisor pipeline')}</h4>
               <div className="space-y-3">
                 <div className="flex justify-between rounded-lg bg-gray-50 px-4 py-3">
-                  <span>Invites</span>
+                  <span>Invités</span>
                   <strong>{pipeline.invited}</strong>
                 </div>
                 <div className="flex justify-between rounded-lg bg-gray-50 px-4 py-3">
-                  <span>Quiz completes</span>
+                  <span>Quiz complétés</span>
                   <strong>{pipeline.completed}</strong>
                 </div>
                 <div className="flex justify-between rounded-lg bg-gray-50 px-4 py-3">
@@ -419,7 +421,7 @@ export default function Analytics() {
                   <p className="text-2xl font-bold text-green-700">{segmentation.chaud}</p>
                 </div>
                 <div className="rounded-lg bg-amber-50 border border-amber-200 p-4 text-center">
-                  <p className="text-sm text-amber-800 font-semibold">Tiede</p>
+                  <p className="text-sm text-amber-800 font-semibold">Tiède</p>
                   <p className="text-2xl font-bold text-amber-700">{segmentation.tiede}</p>
                 </div>
                 <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 text-center">
@@ -437,13 +439,13 @@ export default function Analytics() {
           onClick={() => setPanelOpen((prev) => ({ ...prev, distribution: !prev.distribution }))}
           className="w-full flex items-center justify-between mb-4"
         >
-          <h3 className="text-xl font-bold text-gray-800">{tr('Repartition et evolution', 'Distribution and evolution')}</h3>
+          <h3 className="text-xl font-bold text-gray-800">{tr('Répartition et évolution', 'Distribution and evolution')}</h3>
           <ChevronDown className={`w-5 h-5 text-gray-500 fm-chevron ${panelOpen.distribution ? 'fm-chevron-open' : ''}`} />
         </button>
         {panelOpen.distribution ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
-              <h4 className="text-lg font-bold text-gray-800 mb-1">Repartition des scores</h4>
+              <h4 className="text-lg font-bold text-gray-800 mb-1">Répartition des scores</h4>
               <p className="text-sm text-gray-500 mb-5">Nombre de clients par tranche</p>
               <div className="space-y-4">
                 {analytics.scoreDistribution.map((bucket) => (
@@ -464,7 +466,7 @@ export default function Analytics() {
             </div>
 
             <div>
-              <h4 className="text-lg font-bold text-gray-800 mb-1">Evolution mensuelle</h4>
+              <h4 className="text-lg font-bold text-gray-800 mb-1">Évolution mensuelle</h4>
               <p className="text-sm text-gray-500 mb-5">Score moyen des 6 derniers mois</p>
               <div className="h-52 flex items-end gap-3">
                 {analytics.monthlyEvolution.map((point) => (
@@ -478,7 +480,7 @@ export default function Analytics() {
                     </div>
                     <div className="mt-2 text-center">
                       <p className="text-xs font-semibold text-gray-700 truncate">{point.label}</p>
-                      <p className="text-[11px] text-gray-500">{point.averageScore}/100</p>
+                      <p className="text-xs text-gray-500">{point.averageScore}/100</p>
                     </div>
                   </div>
                 ))}
@@ -494,7 +496,7 @@ export default function Analytics() {
           className="w-full flex items-center justify-between mb-4"
         >
           <div className="flex items-center gap-2">
-            <h3 className="text-xl font-bold text-gray-800">{tr('Priorites de relance', 'Follow-up priorities')}</h3>
+            <h3 className="text-xl font-bold text-gray-800">{tr('Priorités de relance', 'Follow-up priorities')}</h3>
             <Target className="w-5 h-5 text-emerald-700" />
           </div>
           <ChevronDown className={`w-5 h-5 text-gray-500 fm-chevron ${panelOpen.priorities ? 'fm-chevron-open' : ''}`} />
@@ -517,7 +519,7 @@ export default function Analytics() {
                 className="rounded-lg border border-gray-300 px-3 py-2 bg-white"
               >
                 <option value="all">{tr('Tous suivis', 'All follow-ups')}</option>
-                <option value="a_contacter">{tr('A contacter', 'To contact')}</option>
+                <option value="a_contacter">{tr('À contacter', 'To contact')}</option>
                 <option value="rdv_planifie">{tr('RDV planifié', 'Meeting scheduled')}</option>
                 <option value="en_cours">{tr('En cours', 'In progress')}</option>
               </select>
@@ -556,7 +558,7 @@ export default function Analytics() {
           {priorityLoading ? (
             <div className="rounded-lg border border-gray-200 p-4 text-center text-sm text-gray-600">
               <Loader2 className="w-4 h-4 animate-spin mx-auto mb-2" />
-              {tr('Chargement des priorites...', 'Loading priorities...')}
+              {tr('Chargement des priorités...', 'Loading priorities...')}
             </div>
           ) : priorityRows.length === 0 ? (
             <p className="text-sm text-gray-500">{tr('Aucun client a prioriser pour le moment.', 'No clients to prioritize for now.')}</p>
@@ -591,19 +593,19 @@ export default function Analytics() {
                       type="button"
                       disabled={updatingPriorityClientId === row.id}
                       onClick={() => void setPriorityFollowup(row.id, 'a_contacter')}
-                      className={`px-2 py-1 rounded-md text-[11px] font-semibold transition disabled:opacity-60 ${
+                      className={`px-2 py-1 rounded-md text-xs font-semibold transition disabled:opacity-60 ${
                         normalizeFollowupStatus(row.followupStatus) === 'a_contacter'
                           ? 'bg-blue-600 text-white ring-2 ring-blue-200 shadow-sm'
                           : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
                       }`}
                     >
-                      {tr('A contacter', 'To contact')}
+                      {tr('À contacter', 'To contact')}
                     </button>
                     <button
                       type="button"
                       disabled={updatingPriorityClientId === row.id}
                       onClick={() => void setPriorityFollowup(row.id, 'rdv_planifie')}
-                      className={`px-2 py-1 rounded-md text-[11px] font-semibold transition disabled:opacity-60 ${
+                      className={`px-2 py-1 rounded-md text-xs font-semibold transition disabled:opacity-60 ${
                         normalizeFollowupStatus(row.followupStatus) === 'rdv_planifie'
                           ? 'bg-purple-600 text-white ring-2 ring-purple-200 shadow-sm'
                           : 'bg-purple-50 text-purple-700 hover:bg-purple-100'
@@ -615,7 +617,7 @@ export default function Analytics() {
                       type="button"
                       disabled={updatingPriorityClientId === row.id}
                       onClick={() => void setPriorityFollowup(row.id, 'clos')}
-                      className={`px-2 py-1 rounded-md text-[11px] font-semibold transition disabled:opacity-60 ${
+                      className={`px-2 py-1 rounded-md text-xs font-semibold transition disabled:opacity-60 ${
                         normalizeFollowupStatus(row.followupStatus) === 'clos'
                           ? 'bg-emerald-600 text-white ring-2 ring-emerald-200 shadow-sm'
                           : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
@@ -649,7 +651,7 @@ export default function Analytics() {
                 itemsPerPage: tr('Par page', 'Per page'),
                 showing: tr('Affichage', 'Showing'),
                 of: tr('sur', 'of'),
-                prev: tr('Precedent', 'Previous'),
+                prev: tr('Précédent', 'Previous'),
                 next: tr('Suivant', 'Next'),
                 page: tr('Page', 'Page')
               }}

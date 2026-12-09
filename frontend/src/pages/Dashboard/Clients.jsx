@@ -20,7 +20,7 @@ export default function Clients() {
   const [searchParams, setSearchParams] = useSearchParams()
   const STATUS_FILTERS = [
     { key: 'all', label: tr('Tous', 'All') },
-    { key: 'completed', label: tr('Quiz completes', 'Completed quizzes') },
+    { key: 'completed', label: tr('Quiz complétés', 'Completed quizzes') },
     { key: 'pending', label: tr('Quiz en attente', 'Pending quizzes') }
   ]
 
@@ -33,7 +33,7 @@ export default function Clients() {
   ]
 
   const FOLLOWUP_LABELS = {
-    a_contacter: tr('A contacter', 'To contact'),
+    a_contacter: tr('À contacter', 'To contact'),
     rdv_planifie: tr('RDV planifié', 'Meeting scheduled'),
     en_cours: tr('En cours', 'In progress'),
     clos: tr('Clos', 'Closed')
@@ -227,7 +227,7 @@ export default function Clients() {
           )
         )
       }
-      setInfoMessage(tr('Suivi client mis a jour', 'Client follow-up updated'))
+      setInfoMessage(tr('Suivi client mis à jour', 'Client follow-up updated'))
       setTimeout(() => setInfoMessage(''), 1800)
     } catch (err) {
       console.error('Erreur mise a jour suivi client:', err)
@@ -243,7 +243,7 @@ export default function Clients() {
           [previousStatus]: Number(prev[previousStatus] || 0) + 1
         }))
       }
-      setError(tr('Impossible de mettre a jour le suivi', 'Unable to update follow-up'))
+      setError(tr('Impossible de mettre à jour le suivi', 'Unable to update follow-up'))
     } finally {
       setUpdatingFollowupByClient((prev) => ({ ...prev, [clientId]: false }))
     }
@@ -295,7 +295,7 @@ export default function Clients() {
           </p>
           <p className="text-sm font-semibold text-emerald-700 mt-1">
             {remainingClientSlots === null
-              ? tr(`Quota clients: illimite (${planAccess.label})`, `Client quota: unlimited (${planAccess.label})`)
+              ? tr(`Quota clients: illimité (${planAccess.label})`, `Client quota: unlimited (${planAccess.label})`)
               : tr(
                   `Quota clients: ${stats.all}/${planAccess.maxClients} (${remainingClientSlots} restant${remainingClientSlots > 1 ? 's' : ''})`,
                   `Client quota: ${stats.all}/${planAccess.maxClients} (${remainingClientSlots} left)`
@@ -328,17 +328,17 @@ export default function Clients() {
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900">
           {remainingClientSlots === null
             ? tr(
-                `Plan ${planAccess.label}: clients illimites. Envoi d'email ${planAccess.canSendInvitationEmails ? 'active' : 'desactive'}.`,
+                `Plan ${planAccess.label}: clients illimités. Envoi d'email ${planAccess.canSendInvitationEmails ? 'active' : 'désactivé'}.`,
                 `Plan ${planAccess.label}: unlimited clients. Invitation email ${planAccess.canSendInvitationEmails ? 'enabled' : 'disabled'}.`
               )
             : tr(
-                `Plan ${planAccess.label}: ${remainingClientSlots} client(s) restant(s) sur ${planAccess.maxClients}. ${clientLimitReached ? 'Passez a un plan payant pour ajouter plus de clients.' : ''}`,
+                `Plan ${planAccess.label}: ${remainingClientSlots} client(s) restant(s) sur ${planAccess.maxClients}. ${clientLimitReached ? 'Passez à un plan payant pour ajouter plus de clients.' : ''}`,
                 `Plan ${planAccess.label}: ${remainingClientSlots} client slot(s) left of ${planAccess.maxClients}. ${clientLimitReached ? 'Upgrade to add more clients.' : ''}`
               )}
         </div>
         <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-xs text-slate-500">
           {tr(
-            'Limites: Gratuit 5 | Solo 50 | Pro 200 | Cabinet/Test illimite.',
+            'Limites: Gratuit 5 | Solo 50 | Pro 200 | Cabinet/Test illimité.',
             'Limits: Free 5 | Solo 50 | Pro 200 | Cabinet/Test unlimited.'
           )}
         </div>
@@ -350,7 +350,7 @@ export default function Clients() {
               <p className="stat-mini-value">{stats.all}</p>
             </div>
             <div className="stat-mini">
-              <p className="stat-mini-label">{tr('Completes', 'Completed')}</p>
+              <p className="stat-mini-label">{tr('Complétés', 'Completed')}</p>
               <p className="stat-mini-value text-emerald-700">{stats.completed}</p>
             </div>
             <div className="stat-mini">
@@ -358,14 +358,14 @@ export default function Clients() {
               <p className="stat-mini-value text-sky-700">{stats.pending}</p>
             </div>
             <div className="stat-mini">
-              <p className="stat-mini-label">{tr('A contacter', 'To contact')}</p>
+              <p className="stat-mini-label">{tr('À contacter', 'To contact')}</p>
               <p className="stat-mini-value text-slate-700">{stats.a_contacter}</p>
             </div>
           </div>
         ) : null}
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">{tr('Recherche', 'Search')}</p>
+          <p className="text-xs font-semibold text-slate-500 mb-2">{tr('Recherche', 'Search')}</p>
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -408,7 +408,7 @@ export default function Clients() {
               }}
               className="ml-auto btn-ghost text-xs py-1 px-2"
             >
-              {tr('Reinitialiser', 'Reset')}
+              {tr('Réinitialiser', 'Reset')}
             </button>
           </div>
         ) : null}
@@ -427,7 +427,7 @@ export default function Clients() {
         {!filtersCollapsed ? (
           <div className="space-y-4">
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">{tr('Filtrer par quiz', 'Filter by quiz')}</p>
+              <p className="text-xs font-semibold text-slate-500 mb-2">{tr('Filtrer par quiz', 'Filter by quiz')}</p>
               <div className="flex flex-wrap gap-2">
                 {STATUS_FILTERS.map((filter) => (
                   <button
@@ -447,7 +447,7 @@ export default function Clients() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">{tr('Filtrer par suivi commercial', 'Filter by sales follow-up')}</p>
+              <p className="text-xs font-semibold text-slate-500 mb-2">{tr('Filtrer par suivi commercial', 'Filter by sales follow-up')}</p>
               <div className="flex flex-wrap gap-2">
                 {FOLLOWUP_FILTERS.map((filter) => (
                   <button
@@ -498,7 +498,7 @@ export default function Clients() {
         <div className="space-y-4">
           {loading ? (
             <div className="rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">
-              {tr('Mise a jour de la liste...', 'Updating list...')}
+              {tr('Mise à jour de la liste...', 'Updating list...')}
             </div>
           ) : null}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -509,11 +509,11 @@ export default function Clients() {
                 footerAction={
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">
+                      <p className="text-xs font-semibold text-slate-500">
                         {tr('Suivi', 'Follow-up')}
                       </p>
                       <span className="badge badge-neutral text-[10px]">
-                        {FOLLOWUP_LABELS[normalizeFollowupStatus(client.followup_status)] || tr('A contacter', 'To contact')}
+                        {FOLLOWUP_LABELS[normalizeFollowupStatus(client.followup_status)] || tr('À contacter', 'To contact')}
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-1">
@@ -531,7 +531,7 @@ export default function Clients() {
                             event.stopPropagation()
                             void setFollowupQuick(client.id, key)
                           }}
-                          className={`py-1.5 rounded-lg text-[11px] font-semibold transition-all disabled:opacity-60 ${
+                          className={`py-1.5 rounded-lg text-xs font-semibold transition-all disabled:opacity-60 ${
                             normalizeFollowupStatus(client.followup_status) === key ? active : inactive
                           }`}
                         >
@@ -565,7 +565,7 @@ export default function Clients() {
               itemsPerPage: tr('Par page', 'Per page'),
               showing: tr('Affichage', 'Showing'),
               of: tr('sur', 'of'),
-              prev: tr('Precedent', 'Previous'),
+              prev: tr('Précédent', 'Previous'),
               next: tr('Suivant', 'Next'),
               page: tr('Page', 'Page')
             }}

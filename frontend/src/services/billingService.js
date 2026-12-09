@@ -30,7 +30,7 @@ const invokeFunction = async (name, body, fallbackError) => {
   } = await supabase.auth.getSession()
 
   if (!session?.access_token) {
-    throw new Error('Session utilisateur invalide. Reconnectez-vous puis reessayez.')
+    throw new Error('Session utilisateur invalide. Reconnectez-vous puis réessayez.')
   }
 
   try {
@@ -63,7 +63,7 @@ const invokeJsonFunction = async (name, body, fallbackError) => {
   } = await supabase.auth.getSession()
 
   if (!session?.access_token) {
-    throw new Error('Session utilisateur invalide. Reconnectez-vous puis reessayez.')
+    throw new Error('Session utilisateur invalide. Reconnectez-vous puis réessayez.')
   }
 
   try {

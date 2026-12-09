@@ -160,9 +160,9 @@ export default function QuestionBank() {
       setNewThemeName('')
       setNewThemeDescription('')
       await loadCatalog()
-      setSuccess(tr('Theme cree', 'Theme created'))
+      setSuccess(tr('Thème créé', 'Theme created'))
     } catch (err) {
-      setError(err.message || tr('Impossible de creer le theme', 'Unable to create theme'))
+      setError(err.message || tr('Impossible de créer le thème', 'Unable to create theme'))
     } finally {
       setSaving(false)
     }
@@ -181,9 +181,9 @@ export default function QuestionBank() {
         description: editingThemeDescription
       })
       await loadCatalog()
-      setSuccess(tr('Theme mis a jour', 'Theme updated'))
+      setSuccess(tr('Thème mis à jour', 'Theme updated'))
     } catch (err) {
-      setError(err.message || tr('Impossible de modifier le theme', 'Unable to update theme'))
+      setError(err.message || tr('Impossible de modifier le thème', 'Unable to update theme'))
     } finally {
       setSaving(false)
     }
@@ -197,9 +197,9 @@ export default function QuestionBank() {
       setSuccess('')
       await deleteAdvisorQuestionBankTheme({ advisorId: advisor.id, themeId: selectedTheme.id })
       await loadCatalog()
-      setSuccess(tr('Theme supprime', 'Theme deleted'))
+      setSuccess(tr('Thème supprimé', 'Theme deleted'))
     } catch (err) {
-      setError(err.message || tr('Impossible de supprimer le theme', 'Unable to delete theme'))
+      setError(err.message || tr('Impossible de supprimer le thème', 'Unable to delete theme'))
     } finally {
       setSaving(false)
     }
@@ -222,7 +222,7 @@ export default function QuestionBank() {
       await loadCatalog()
       setSuccess(tr('Question ajoutee', 'Question added'))
     } catch (err) {
-      setError(err.message || tr('Impossible de creer la question', 'Unable to create question'))
+      setError(err.message || tr('Impossible de créer la question', 'Unable to create question'))
     } finally {
       setSaving(false)
     }
@@ -235,7 +235,7 @@ export default function QuestionBank() {
       setSuccess('')
       await deleteAdvisorQuestionBankQuestion({ advisorId: advisor.id, questionId })
       await loadCatalog()
-      setSuccess(tr('Question supprimee', 'Question deleted'))
+      setSuccess(tr('Question supprimée', 'Question deleted'))
     } catch (err) {
       setError(err.message || tr('Impossible de supprimer la question', 'Unable to delete question'))
     } finally {
@@ -298,7 +298,7 @@ export default function QuestionBank() {
       })
       await loadCatalog()
       cancelEditQuestion()
-      setSuccess(tr('Question modifiee', 'Question updated'))
+      setSuccess(tr('Question modifiée', 'Question updated'))
     } catch (err) {
       setError(err.message || tr('Impossible de modifier la question', 'Unable to update question'))
     } finally {
@@ -344,7 +344,7 @@ export default function QuestionBank() {
         }
       })
       setEditingQuestionLanguage(targetLang)
-      setSuccess(tr('Traduction pre-remplie, enregistrez la question', 'Translation prefilled, save the question'))
+      setSuccess(tr('Traduction pré-remplie, enregistrez la question', 'Translation prefilled, save the question'))
     } catch (err) {
       setError(err.message || tr('Impossible de traduire la question', 'Unable to translate question'))
     } finally {
@@ -368,11 +368,11 @@ export default function QuestionBank() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-2xl font-bold text-gray-800">
-            {tr('Banque de questions (Etape 1)', 'Question bank (Step 1)')}
+            {tr('Banque de questions (Étape 1)', 'Question bank (Step 1)')}
           </h2>
           <p className="text-gray-600">
             {tr(
-              'Creez ici vos themes et questions reutilisables, avant de les assembler en questionnaire.',
+              'Créez ici vos thèmes et questions reutilisables, avant de les assembler en questionnaire.',
               'Create reusable topics and questions here, before assembling questionnaires.'
             )}
           </p>
@@ -384,18 +384,18 @@ export default function QuestionBank() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3">
             <p className="text-sm font-bold text-emerald-900">
-              {tr('Vous etes ici: Etape 1 - Bibliotheque interne', 'You are here: Step 1 - Internal library')}
+              {tr('Vous êtes ici: Étape 1 - Bibliotheque interne', 'You are here: Step 1 - Internal library')}
             </p>
             <p className="text-xs text-emerald-800 mt-1">
               {tr(
-                'Utilisez cette page pour creer et organiser vos questions par theme. Le client ne voit pas cette page.',
+                'Utilisez cette page pour créer et organiser vos questions par thème. Le client ne voit pas cette page.',
                 'Use this page to create and organize questions by topic. Clients do not see this page.'
               )}
             </p>
           </div>
           <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-3">
             <p className="text-sm font-bold text-indigo-900">
-              {tr('Etape 2 ensuite: Formulaire client', 'Step 2 next: Client form')}
+              {tr('Étape 2 ensuite: Formulaire client', 'Step 2 next: Client form')}
             </p>
             <p className="text-xs text-indigo-800 mt-1">
               {tr(
@@ -407,7 +407,7 @@ export default function QuestionBank() {
               to="/dashboard/questionnaires"
               className="mt-2 inline-flex items-center justify-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 transition"
             >
-              {tr('Ouvrir Etape 2', 'Open Step 2')}
+              {tr('Ouvrir Étape 2', 'Open Step 2')}
             </Link>
           </div>
         </div>
@@ -416,10 +416,10 @@ export default function QuestionBank() {
       <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="text-sm text-emerald-900 space-y-1">
-            <p className="font-semibold">{tr('Parcours recommande:', 'Recommended flow:')}</p>
+            <p className="font-semibold">{tr('Parcours recommandé:', 'Recommended flow:')}</p>
             <p>
               {tr(
-                '1) Creez vos themes et questions ici | 2) Ouvrez "Questionnaires" pour construire un formulaire client.',
+                '1) Créez vos thèmes et questions ici | 2) Ouvrez "Questionnaires" pour construire un formulaire client.',
                 '1) Create themes and questions here | 2) Open "Questionnaires" to build a client form.'
               )}
             </p>
@@ -434,7 +434,7 @@ export default function QuestionBank() {
             to="/dashboard/questionnaires"
             className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition"
           >
-            {tr('Aller aux Questionnaires (Etape 2)', 'Go to Questionnaires (Step 2)')}
+            {tr('Aller aux Questionnaires (Étape 2)', 'Go to Questionnaires (Step 2)')}
           </Link>
         </div>
       </div>
@@ -444,14 +444,14 @@ export default function QuestionBank() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="bg-white rounded-xl shadow-md p-4 space-y-4">
-          <h3 className="font-bold text-gray-900">{tr('Themes (bibliotheque interne)', 'Topics (internal library)')}</h3>
+          <h3 className="font-bold text-gray-900">{tr('Thèmes (bibliotheque interne)', 'Topics (internal library)')}</h3>
           <div className="relative">
             <Search className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={themeSearchTerm}
               onChange={(event) => setThemeSearchTerm(event.target.value)}
-              placeholder={tr('Rechercher un theme...', 'Search a theme...')}
+              placeholder={tr('Rechercher un thème...', 'Search a theme...')}
               className="w-full rounded-lg border border-gray-300 pl-9 pr-3 py-2 focus:outline-none focus:border-emerald-500"
             />
           </div>
@@ -484,7 +484,7 @@ export default function QuestionBank() {
               itemsPerPage: tr('Par page', 'Per page'),
               showing: tr('Affichage', 'Showing'),
               of: tr('sur', 'of'),
-              prev: tr('Precedent', 'Previous'),
+              prev: tr('Précédent', 'Previous'),
               next: tr('Suivant', 'Next'),
               page: tr('Page', 'Page')
             }}
@@ -495,7 +495,7 @@ export default function QuestionBank() {
               onClick={() => setPanelOpen((prev) => ({ ...prev, newTheme: !prev.newTheme }))}
               className="w-full flex items-center justify-between text-sm font-semibold text-gray-800"
             >
-              {tr('Nouveau theme', 'New theme')}
+              {tr('Nouveau thème', 'New theme')}
               {panelOpen.newTheme ? <ChevronUp className="w-4 h-4 text-gray-600" /> : <ChevronDown className="w-4 h-4 text-gray-600" />}
             </button>
             {panelOpen.newTheme ? (
@@ -520,7 +520,7 @@ export default function QuestionBank() {
                   className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition disabled:opacity-60"
                 >
                   <Plus className="w-4 h-4" />
-                   {tr('Creer le theme', 'Create theme')}
+                   {tr('Créer le thème', 'Create theme')}
                 </button>
               </>
             ) : null}
@@ -529,7 +529,7 @@ export default function QuestionBank() {
 
         <div className="xl:col-span-2 bg-white rounded-xl shadow-md p-6 space-y-4">
           {!selectedTheme ? (
-             <p className="text-gray-600">{tr('Selectionnez un theme pour voir ses questions.', 'Select a theme to view its questions.')}</p>
+             <p className="text-gray-600">{tr('Sélectionnez un thème pour voir ses questions.', 'Select a theme to view its questions.')}</p>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -554,7 +554,7 @@ export default function QuestionBank() {
                   className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition disabled:opacity-60"
                 >
                   <Save className="w-4 h-4" />
-                   {tr('Enregistrer le theme', 'Save theme')}
+                   {tr('Enregistrer le thème', 'Save theme')}
                 </button>
                 <button
                   onClick={removeTheme}
@@ -562,7 +562,7 @@ export default function QuestionBank() {
                   className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-red-300 text-red-700 font-semibold hover:bg-red-50 transition disabled:opacity-60"
                 >
                   <Trash2 className="w-4 h-4" />
-                   {tr('Supprimer le theme', 'Delete theme')}
+                   {tr('Supprimer le thème', 'Delete theme')}
                 </button>
               </div>
 
@@ -571,7 +571,7 @@ export default function QuestionBank() {
                   onClick={() => setPanelOpen((prev) => ({ ...prev, addQuestion: !prev.addQuestion }))}
                   className="w-full flex items-center justify-between text-sm font-semibold text-gray-800"
                 >
-                  {tr('Ajouter une question a ce theme', 'Add a question to this theme')}
+                  {tr('Ajouter une question à ce thème', 'Add a question to this theme')}
                   {panelOpen.addQuestion ? <ChevronUp className="w-4 h-4 text-gray-600" /> : <ChevronDown className="w-4 h-4 text-gray-600" />}
                 </button>
                 {panelOpen.addQuestion ? (
@@ -599,7 +599,7 @@ export default function QuestionBank() {
                        {tr('Ajouter la question', 'Add question')}
                     </button>
                     <p className="text-xs text-gray-500">
-                      {tr('Astuce: creez en FR puis utilisez FR -> EN pour ajouter la version anglaise.', 'Tip: create in FR then use FR -> EN to add the English version.')}
+                      {tr('Astuce: créez en FR puis utilisez FR -> EN pour ajouter la version anglaise.', 'Tip: create in FR then use FR -> EN to add the English version.')}
                     </p>
                   </>
                 ) : null}
@@ -610,7 +610,7 @@ export default function QuestionBank() {
                   onClick={() => setPanelOpen((prev) => ({ ...prev, themeQuestions: !prev.themeQuestions }))}
                   className="flex items-center gap-2 font-semibold text-gray-900"
                 >
-                  <span>{tr('Questions du theme', 'Theme questions')} ({filteredThemeQuestions.length})</span>
+                  <span>{tr('Questions du thème', 'Theme questions')} ({filteredThemeQuestions.length})</span>
                   {panelOpen.themeQuestions ? <ChevronUp className="w-4 h-4 text-gray-600" /> : <ChevronDown className="w-4 h-4 text-gray-600" />}
                 </button>
                 <div className="relative">
@@ -624,9 +624,9 @@ export default function QuestionBank() {
                   />
                 </div>
                 {!panelOpen.themeQuestions ? null : (selectedTheme.questions || []).length === 0 ? (
-                   <p className="text-sm text-gray-600">{tr('Aucune question dans ce theme.', 'No questions in this theme.')}</p>
+                   <p className="text-sm text-gray-600">{tr('Aucune question dans ce thème.', 'No questions in this theme.')}</p>
                 ) : filteredThemeQuestions.length === 0 ? (
-                  <p className="text-sm text-gray-600">{tr('Aucune question ne correspond a la recherche.', 'No questions match your search.')}</p>
+                  <p className="text-sm text-gray-600">{tr('Aucune question ne correspond à la recherche.', 'No questions match your search.')}</p>
                 ) : (
                   <div className="space-y-4">
                     <div className="space-y-2">
@@ -778,7 +778,7 @@ export default function QuestionBank() {
                         itemsPerPage: tr('Par page', 'Per page'),
                         showing: tr('Affichage', 'Showing'),
                         of: tr('sur', 'of'),
-                        prev: tr('Precedent', 'Previous'),
+                        prev: tr('Précédent', 'Previous'),
                         next: tr('Suivant', 'Next'),
                         page: tr('Page', 'Page')
                       }}

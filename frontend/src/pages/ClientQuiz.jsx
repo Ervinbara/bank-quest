@@ -34,7 +34,8 @@ function QuizFrame({ children, wide = false }) {
 const getProgressStorageKey = (clientId, token) => `finmate-quiz-progress:${clientId}:${token}`
 
 const getAccessErrorMessage = (err) => {
-  const message = String(err?.message || '').toLowerCase()
+  // Sans accents : les messages du service peuvent être écrits « révoqué » ou « revoque ».
+  const message = String(err?.message || '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
   if (message.includes('expire')) return 'Ce lien d’invitation a expiré. Contactez votre conseiller.'
   if (message.includes('revoque')) return 'Ce lien d’invitation n’est plus actif. Contactez votre conseiller.'
   return 'Lien invalide ou client introuvable'

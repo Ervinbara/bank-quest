@@ -199,9 +199,9 @@ export default function Questionnaires() {
       })
       setTemplateName('')
       await loadAll()
-      setSuccess(tr('Questionnaire cree depuis template', 'Questionnaire created from template'))
+      setSuccess(tr('Questionnaire créé depuis template', 'Questionnaire created from template'))
     } catch (err) {
-      setError(err.message || tr('Impossible de creer le questionnaire', 'Unable to create questionnaire'))
+      setError(err.message || tr('Impossible de créer le questionnaire', 'Unable to create questionnaire'))
     } finally {
       setSaving(false)
     }
@@ -219,9 +219,9 @@ export default function Questionnaires() {
       })
       setCustomName('')
       await loadAll()
-      setSuccess(tr('Questionnaire vide cree', 'Empty questionnaire created'))
+      setSuccess(tr('Questionnaire vide créé', 'Empty questionnaire created'))
     } catch (err) {
-      setError(err.message || tr('Impossible de creer le questionnaire', 'Unable to create questionnaire'))
+      setError(err.message || tr('Impossible de créer le questionnaire', 'Unable to create questionnaire'))
     } finally {
       setSaving(false)
     }
@@ -313,7 +313,7 @@ export default function Questionnaires() {
   const removeTemplate = async (key) => {
     if (!key) return
     const confirmed = window.confirm(
-      tr('Supprimer ce template personnalise ?', 'Delete this custom template?')
+      tr('Supprimer ce template personnalisé ?', 'Delete this custom template?')
     )
     if (!confirmed) return
     try {
@@ -329,7 +329,7 @@ export default function Questionnaires() {
         setTemplateKey(first?.key || '')
       }
       await loadAll()
-      setSuccess(tr('Template supprime', 'Template deleted'))
+      setSuccess(tr('Template supprimé', 'Template deleted'))
     } catch (err) {
       setError(err.message || tr('Impossible de supprimer le template', 'Unable to delete template'))
     } finally {
@@ -421,9 +421,9 @@ export default function Questionnaires() {
       setSuccess('')
       await setAdvisorDefaultQuestionnaire({ advisorId: advisor.id, questionnaireId })
       await loadAll()
-      setSuccess(tr('Questionnaire par defaut mis a jour', 'Default questionnaire updated'))
+      setSuccess(tr('Questionnaire par défaut mis à jour', 'Default questionnaire updated'))
     } catch (err) {
-      setError(err.message || tr('Impossible de definir le questionnaire par defaut', 'Unable to set default questionnaire'))
+      setError(err.message || tr('Impossible de definir le questionnaire par défaut', 'Unable to set default questionnaire'))
     } finally {
       setSaving(false)
     }
@@ -436,7 +436,7 @@ export default function Questionnaires() {
       setSuccess('')
       await deleteAdvisorQuestionnaire({ advisorId: advisor.id, questionnaireId })
       await loadAll()
-      setSuccess(tr('Questionnaire supprime', 'Questionnaire deleted'))
+      setSuccess(tr('Questionnaire supprimé', 'Questionnaire deleted'))
     } catch (err) {
       setError(err.message || tr('Impossible de supprimer le questionnaire', 'Unable to delete questionnaire'))
     } finally {
@@ -460,11 +460,11 @@ export default function Questionnaires() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-2xl font-bold text-gray-800">
-            {tr('Questionnaires (Etape 2)', 'Questionnaires (Step 2)')}
+            {tr('Questionnaires (Étape 2)', 'Questionnaires (Step 2)')}
           </h2>
           <p className="text-gray-600">
             {tr(
-              'Assemblez ici vos questionnaires a partir de votre banque de questions.',
+              'Assemblez ici vos questionnaires à partir de votre banque de questions.',
               'Assemble your questionnaires here from your question bank.'
             )}
           </p>
@@ -476,22 +476,22 @@ export default function Questionnaires() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-3">
             <p className="text-sm font-bold text-indigo-900">
-              {tr('Vous etes ici: Etape 2 - Formulaire client', 'You are here: Step 2 - Client form')}
+              {tr('Vous êtes ici: Étape 2 - Formulaire client', 'You are here: Step 2 - Client form')}
             </p>
             <p className="text-xs text-indigo-800 mt-1">
               {tr(
-                'Cette page sert a assembler le questionnaire final qui sera envoye au client.',
+                'Cette page sert a assembler le questionnaire final qui sera envoyé au client.',
                 'This page is used to assemble the final questionnaire that will be sent to clients.'
               )}
             </p>
           </div>
           <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3">
             <p className="text-sm font-bold text-emerald-900">
-              {tr('Etape 1 si necessaire: Banque de questions', 'Step 1 if needed: Question bank')}
+              {tr('Étape 1 si nécessaire: Banque de questions', 'Step 1 if needed: Question bank')}
             </p>
             <p className="text-xs text-emerald-800 mt-1">
               {tr(
-                'S il manque des questions, retournez dans la banque pour en ajouter par theme.',
+                'S’il manque des questions, retournez dans la banque pour en ajouter par thème.',
                 'If questions are missing, go back to the bank to add them by topic.'
               )}
             </p>
@@ -499,7 +499,7 @@ export default function Questionnaires() {
               to="/dashboard/question-bank"
               className="mt-2 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition"
             >
-              {tr('Ouvrir Etape 1', 'Open Step 1')}
+              {tr('Ouvrir Étape 1', 'Open Step 1')}
             </Link>
           </div>
         </div>
@@ -509,17 +509,17 @@ export default function Questionnaires() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="text-sm text-indigo-900 space-y-1">
             <p className="font-semibold">
-              {tr('Parcours recommande:', 'Recommended flow:')}
+              {tr('Parcours recommandé:', 'Recommended flow:')}
             </p>
             <p>
               {tr(
-                '1) Preparez vos questions dans "Banque de questions" | 2) Assemblez votre questionnaire ici | 3) Definissez un questionnaire par defaut.',
+                '1) Preparez vos questions dans "Banque de questions" | 2) Assemblez votre questionnaire ici | 3) Definissez un questionnaire par défaut.',
                 '1) Prepare questions in "Question bank" | 2) Assemble your questionnaire here | 3) Set one as default.'
               )}
             </p>
             <p>
               {tr(
-                'Le theme sert a classer les questions. Sans questionnaire par defaut, le premier cree est utilise.',
+                'Le thème sert a classer les questions. Sans questionnaire par défaut, le premier créé est utilise.',
                 'Topic is only for classification. Without a default questionnaire, the first created one is used.'
               )}
             </p>
@@ -528,7 +528,7 @@ export default function Questionnaires() {
             to="/dashboard/question-bank"
             className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
           >
-            {tr('Aller a la Banque (Etape 1)', 'Go to Question bank (Step 1)')}
+            {tr('Aller à la Banque (Étape 1)', 'Go to Question bank (Step 1)')}
           </Link>
         </div>
       </div>
@@ -581,7 +581,7 @@ export default function Questionnaires() {
               itemsPerPage: tr('Par page', 'Per page'),
               showing: tr('Affichage', 'Showing'),
               of: tr('sur', 'of'),
-              prev: tr('Precedent', 'Previous'),
+              prev: tr('Précédent', 'Previous'),
               next: tr('Suivant', 'Next'),
               page: tr('Page', 'Page')
             }}
@@ -592,7 +592,7 @@ export default function Questionnaires() {
               onClick={() => setPanelOpen((prev) => ({ ...prev, template: !prev.template }))}
               className="w-full flex items-center justify-between text-sm font-semibold text-gray-800"
             >
-              {tr('Creer depuis un template', 'Create from template')}
+              {tr('Créer depuis un template', 'Create from template')}
               {panelOpen.template ? <ChevronUp className="w-4 h-4 text-gray-600" /> : <ChevronDown className="w-4 h-4 text-gray-600" />}
             </button>
             {panelOpen.template ? (
@@ -615,7 +615,7 @@ export default function Questionnaires() {
                   type="text"
                   value={templateName}
                   onChange={(event) => setTemplateName(event.target.value)}
-                  placeholder={tr('Nom personnalise (optionnel)', 'Custom name (optional)')}
+                  placeholder={tr('Nom personnalisé (optionnel)', 'Custom name (optional)')}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg"
                 />
                 <button
@@ -629,7 +629,7 @@ export default function Questionnaires() {
 
                 <div className="border-t pt-3 space-y-2">
                   <p className="text-xs font-semibold text-gray-700">
-                    {tr('Creer un template depuis le questionnaire selectionne', 'Create a template from selected questionnaire')}
+                    {tr('Créer un template depuis le questionnaire sélectionné', 'Create a template from selected questionnaire')}
                   </p>
                   <input
                     type="text"
@@ -657,10 +657,10 @@ export default function Questionnaires() {
 
                 <div className="border-t pt-3 space-y-2">
                   <p className="text-xs font-semibold text-gray-700">
-                    {tr('Templates personnalises', 'Custom templates')}
+                    {tr('Templates personnalisés', 'Custom templates')}
                   </p>
                   {(customTemplates || []).length === 0 ? (
-                    <p className="text-xs text-gray-500">{tr('Aucun template personnalise.', 'No custom templates yet.')}</p>
+                    <p className="text-xs text-gray-500">{tr('Aucun template personnalisé.', 'No custom templates yet.')}</p>
                   ) : (
                     (customTemplates || []).map((template) => (
                       <div key={template.key} className="flex items-center justify-between gap-2 rounded-lg border border-gray-200 px-2 py-1.5">
@@ -689,7 +689,7 @@ export default function Questionnaires() {
               onClick={() => setPanelOpen((prev) => ({ ...prev, custom: !prev.custom }))}
               className="w-full flex items-center justify-between text-sm font-semibold text-gray-800"
             >
-              {tr('Creer un questionnaire vide', 'Create an empty questionnaire')}
+              {tr('Créer un questionnaire vide', 'Create an empty questionnaire')}
               {panelOpen.custom ? <ChevronUp className="w-4 h-4 text-gray-600" /> : <ChevronDown className="w-4 h-4 text-gray-600" />}
             </button>
             {panelOpen.custom ? (
@@ -707,7 +707,7 @@ export default function Questionnaires() {
                   className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition disabled:opacity-60"
                 >
                   <Plus className="w-4 h-4" />
-                  {tr('Creer vide', 'Create empty')}
+                  {tr('Créer vide', 'Create empty')}
                 </button>
               </>
             ) : null}
@@ -716,7 +716,7 @@ export default function Questionnaires() {
 
         <div className="xl:col-span-2 bg-white rounded-xl shadow-md p-6 space-y-4">
           {!draft || !selectedQuestionnaire ? (
-              <p className="text-gray-600">{tr('Selectionnez un questionnaire pour le modifier.', 'Select a questionnaire to edit.')}</p>
+              <p className="text-gray-600">{tr('Sélectionnez un questionnaire pour le modifier.', 'Select a questionnaire to edit.')}</p>
           ) : (
             <>
               <div className="flex items-start justify-between gap-3">
@@ -742,7 +742,7 @@ export default function Questionnaires() {
                     className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-amber-300 text-amber-700 font-semibold hover:bg-amber-50 transition disabled:opacity-60"
                   >
                     <Star className="w-4 h-4" />
-                     {tr('Par defaut', 'Set default')}
+                     {tr('Par défaut', 'Set default')}
                   </button>
                   <button
                     onClick={() => removeQuestionnaire(selectedQuestionnaire.id)}
@@ -760,7 +760,7 @@ export default function Questionnaires() {
                   onClick={() => setPanelOpen((prev) => ({ ...prev, bank: !prev.bank }))}
                   className="w-full flex items-center justify-between text-sm font-semibold text-gray-800"
                 >
-                  {tr('Banque de questions par theme', 'Question bank by topic')}
+                  {tr('Banque de questions par thème', 'Question bank by topic')}
                   {panelOpen.bank ? <ChevronUp className="w-4 h-4 text-gray-600" /> : <ChevronDown className="w-4 h-4 text-gray-600" />}
                 </button>
                 {panelOpen.bank ? (
@@ -871,7 +871,7 @@ export default function Questionnaires() {
                         </div>
                         <div className="mt-2 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                             <label className="text-sm text-gray-600">{tr('Theme', 'Topic')}</label>
+                             <label className="text-sm text-gray-600">{tr('Thème', 'Topic')}</label>
                             <select
                               value={question.theme || 'general'}
                               onChange={(event) => updateQuestionField(index, 'theme', event.target.value)}

@@ -772,7 +772,7 @@ export const updateClient = async ({ clientId, advisorId, name, email, avatar })
     .maybeSingle()
 
   if (duplicateError) throw duplicateError
-  if (duplicate) throw new Error('Un autre client utilise deja cet email')
+  if (duplicate) throw new Error('Un autre client utilise déjà cet email')
 
   const { error } = await supabase
     .from('clients')
@@ -1469,7 +1469,7 @@ export const getQuizClient = async (clientId, token) => {
   if (!invitation) throw new Error("Lien d'invitation invalide")
 
   if (invitation.revoked_at) {
-    throw new Error("Lien d'invitation revoque")
+    throw new Error("Lien d'invitation révoqué")
   }
 
   if (invitation.expires_at && new Date(invitation.expires_at).getTime() < Date.now()) {
@@ -1528,7 +1528,7 @@ export const getQuizClientByToken = async (token) => {
       }
 
       if (!invitation) throw new Error("Lien d'invitation invalide")
-      if (invitation.revoked_at) throw new Error("Lien d'invitation revoque")
+      if (invitation.revoked_at) throw new Error("Lien d'invitation révoqué")
       if (invitation.expires_at && new Date(invitation.expires_at).getTime() < Date.now()) {
         throw new Error("Lien d'invitation expire")
       }
@@ -1556,7 +1556,7 @@ export const getQuizClientByToken = async (token) => {
       }
     },
     {
-      timeoutMessage: "Verification du lien d'invitation trop lente",
+      timeoutMessage: "Vérification du lien d'invitation trop lente",
       fallbackMessage: "Impossible d'ouvrir ce lien d'invitation"
     }
   )
@@ -1600,7 +1600,7 @@ export const submitClientQuizResult = async ({
     },
     {
       timeoutMs: 20000,
-      timeoutMessage: 'Enregistrement du quiz trop lent, reessayez',
+      timeoutMessage: 'Enregistrement du quiz trop lent, réessayez',
       fallbackMessage: "Impossible d'enregistrer le quiz pour le moment"
     }
   )

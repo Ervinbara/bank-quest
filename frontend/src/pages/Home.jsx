@@ -2,6 +2,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Header from '@/components/Layout/Header'
+import { LegalLinks } from '@/components/Layout/SiteFooter'
 import CarnetCurve from '@/components/Carnet/CarnetCurve'
 import Stamp from '@/components/Carnet/Stamp'
 import useDemoMeetings from '@/components/Carnet/useDemoMeetings'
@@ -273,13 +274,7 @@ export default function Home() {
             {tr('Voir la fiche exemple', 'See the sample record')}
           </Link>
         </div>
-        <nav className="mt-16 flex flex-wrap gap-x-6 gap-y-1 border-t border-[#5b8577] pt-6 text-lg text-[#d7e7df]" aria-label={tr('Liens légaux', 'Legal links')}>
-          <span className="mr-auto inline-flex min-h-11 items-center font-black text-carnet-page">FinMate</span>
-          <Link to="/privacy" className="inline-flex min-h-11 items-center hover:underline underline-offset-4">{tr('Confidentialité', 'Privacy')}</Link>
-          <Link to="/terms" className="inline-flex min-h-11 items-center hover:underline underline-offset-4">{tr('Conditions d’utilisation', 'Terms of use')}</Link>
-          <Link to="/support" className="inline-flex min-h-11 items-center hover:underline underline-offset-4">Support</Link>
-          <Link to="/account-deletion" className="inline-flex min-h-11 items-center hover:underline underline-offset-4">{tr('Suppression de compte', 'Account deletion')}</Link>
-        </nav>
+        <LegalLinks className="mt-16" />
       </footer>
     </div>
   )

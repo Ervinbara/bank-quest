@@ -19,7 +19,7 @@ const normalizeAuthError = (error) => {
 
   if (!rawMessage) return 'Une erreur de connexion est survenue'
   if (message.includes('email not confirmed') || message.includes('email_not_confirmed')) {
-    return 'Email non confirme. Verifiez votre boite mail ou renvoyez un email de confirmation.'
+    return 'Email non confirme. Vérifiez votre boite mail ou renvoyez un email de confirmation.'
   }
   if (message.includes('invalid login credentials')) {
     return 'Identifiants invalides'
@@ -28,7 +28,7 @@ const normalizeAuthError = (error) => {
     return 'Session invalide. Reconnectez-vous.'
   }
   if (message.includes('user already registered')) {
-    return 'Un compte existe deja avec cet email'
+    return 'Un compte existe déjà avec cet email'
   }
 
   return rawMessage
@@ -110,7 +110,7 @@ export const login = async (email, password) => {
           password
         }),
       {
-        timeoutMessage: 'Connexion trop lente. Reessayez.',
+        timeoutMessage: 'Connexion trop lente. Réessayez.',
         fallbackMessage: 'Connexion impossible pour le moment'
       }
     )
@@ -157,15 +157,15 @@ export const loginWithGoogle = async () => {
           }
         }),
       {
-        timeoutMessage: 'Google OAuth met trop de temps a demarrer',
-        fallbackMessage: "Impossible de demarrer l'authentification Google"
+        timeoutMessage: 'Google OAuth met trop de temps a démarrer',
+        fallbackMessage: "Impossible de démarrer l'authentification Google"
       }
     )
 
     if (error) throw error
 
     if (!data?.url) {
-      throw new Error("Impossible de demarrer l'authentification Google. Verifiez la configuration OAuth.")
+      throw new Error("Impossible de démarrer l'authentification Google. Vérifiez la configuration OAuth.")
     }
 
     window.location.assign(data.url)
@@ -179,7 +179,7 @@ export const loginWithGoogle = async () => {
 export const register = async (userData) => {
   try {
     if (!userData?.consents?.termsAccepted || !userData?.consents?.privacyAccepted) {
-      throw new Error('Veuillez accepter les conditions et la politique de confidentialite')
+      throw new Error('Veuillez accepter les conditions et la politique de confidentialité')
     }
 
     const normalizedEmail = normalizeEmail(userData.email)
@@ -198,7 +198,7 @@ export const register = async (userData) => {
           }
         }),
       {
-        timeoutMessage: "Inscription trop lente. Verifiez la connexion puis reessayez.",
+        timeoutMessage: "Inscription trop lente. Vérifiez la connexion puis réessayez.",
         fallbackMessage: 'Inscription indisponible pour le moment'
       }
     )
@@ -242,7 +242,7 @@ export const register = async (userData) => {
 // Deconnexion
 export const logout = async () => {
   const { error } = await runWithNetworkGuard(() => supabase.auth.signOut(), {
-    timeoutMessage: 'Deconnexion trop lente',
+    timeoutMessage: 'Déconnexion trop lente',
     fallbackMessage: 'Impossible de se deconnecter pour le moment'
   })
   if (error) throw error
@@ -285,7 +285,7 @@ export const resendSignupConfirmation = async (email) => {
         }
       }),
     {
-      timeoutMessage: "Renvoi de confirmation trop lent. Reessayez d'ici quelques instants.",
+      timeoutMessage: "Renvoi de confirmation trop lent. Réessayez d'ici quelques instants.",
       fallbackMessage: "Impossible de renvoyer l'email de confirmation"
     }
   )
@@ -368,7 +368,7 @@ export const getSession = async () => {
     error
   } = await runWithNetworkGuard(() => supabase.auth.getSession(), {
     timeoutMessage: 'Chargement de session trop lent',
-    fallbackMessage: 'Impossible de verifier la session'
+    fallbackMessage: 'Impossible de vérifier la session'
   })
   if (error) throw error
   return session

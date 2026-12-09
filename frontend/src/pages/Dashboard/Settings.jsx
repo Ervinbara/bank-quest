@@ -20,8 +20,8 @@ import { Save, Loader2, Check, AlertCircle, Lock, ShieldCheck } from 'lucide-rea
 const PLAN_DETAILS = {
   solo: { price: '19.99 EUR/mois', limit: '50 clients + 100 emails/mois', icon: 'S' },
   pro: { price: '49.99 EUR/mois', limit: '200 clients + 500 emails/mois', icon: 'P' },
-  cabinet: { price: '99.99 EUR/mois', limit: 'Clients illimites + 2000 emails/mois', icon: 'C' },
-  test: { price: '1 EUR/mois', limit: 'Plan interne (emails illimites)', icon: 'T' }
+  cabinet: { price: '99.99 EUR/mois', limit: 'Clients illimités + 2000 emails/mois', icon: 'C' },
+  test: { price: '1 EUR/mois', limit: 'Plan interne (emails illimités)', icon: 'T' }
 }
 
 const ACTIVE_SUBSCRIPTION_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid', 'incomplete'])
@@ -140,7 +140,7 @@ export default function Settings() {
         try {
           await syncStripeSubscription()
           await refreshAdvisor()
-          setMessage({ type: 'success', text: tr('Paiement confirme. Formule mise a jour.', 'Payment confirmed. Plan updated.') })
+          setMessage({ type: 'success', text: tr('Paiement confirme. Formule mise à jour.', 'Payment confirmed. Plan updated.') })
         } catch {
           await refreshAdvisor()
           setMessage({
@@ -208,7 +208,7 @@ export default function Settings() {
 
     const password = window.prompt(
       tr(
-        'Pour des raisons de securite, saisissez votre mot de passe pour confirmer cette action.',
+        'Pour des raisons de sécurité, saisissez votre mot de passe pour confirmer cette action.',
         'For security reasons, enter your password to confirm this action.'
       )
     )
@@ -245,7 +245,7 @@ export default function Settings() {
   const validateProfile = () => {
     const newErrors = {}
     if (!profileData.name.trim()) newErrors.name = 'Le nom est requis'
-    if (!profileData.company.trim()) newErrors.company = 'La societe est requise'
+    if (!profileData.company.trim()) newErrors.company = 'La société est requise'
     return newErrors
   }
 
@@ -291,11 +291,11 @@ export default function Settings() {
         category: 'account',
         metadata: { fields: ['name', 'company', 'phone'] }
       })
-      setMessage({ type: 'success', text: tr('Profil mis a jour avec succes.', 'Profile updated successfully.') })
+      setMessage({ type: 'success', text: tr('Profil mis à jour avec succès.', 'Profile updated successfully.') })
       setTimeout(() => setMessage(null), 3000)
     } catch (error) {
       console.error('Erreur mise a jour profil:', error)
-      setMessage({ type: 'error', text: tr('Erreur lors de la mise a jour', 'Update failed') })
+      setMessage({ type: 'error', text: tr('Erreur lors de la mise à jour', 'Update failed') })
     } finally {
       setLoading(false)
     }
@@ -332,7 +332,7 @@ export default function Settings() {
         category: 'security'
       })
 
-      setMessage({ type: 'success', text: tr('Mot de passe modifie avec succes.', 'Password updated successfully.') })
+      setMessage({ type: 'success', text: tr('Mot de passe modifié avec succès.', 'Password updated successfully.') })
       setSecurityData({
         currentPassword: '',
         newPassword: '',
@@ -364,7 +364,7 @@ export default function Settings() {
     if (!hasStripeCustomer) {
       setMessage({
         type: 'error',
-        text: tr('Aucun compte Stripe associe. Souscrivez d abord a un plan.', 'No Stripe customer linked yet. Subscribe to a plan first.')
+        text: tr('Aucun compte Stripe associé. Souscrivez d’abord à un plan.', 'No Stripe customer linked yet. Subscribe to a plan first.')
       })
       return
     }
@@ -478,7 +478,7 @@ export default function Settings() {
     } catch (error) {
       setMessage({
         type: 'error',
-        text: error?.message || tr('Mise a jour des consentements impossible', 'Unable to update consent preferences')
+        text: error?.message || tr('Mise à jour des consentements impossible', 'Unable to update consent preferences')
       })
     } finally {
       setConsentLoading(false)
@@ -497,7 +497,7 @@ export default function Settings() {
       })
       setMessage({
         type: 'success',
-        text: tr('Export termine. Le fichier JSON a ete telecharge.', 'Export completed. JSON file has been downloaded.')
+        text: tr('Export terminé. Le fichier JSON a été téléchargé.', 'Export completed. JSON file has been downloaded.')
       })
     } catch (error) {
       setMessage({
@@ -512,7 +512,7 @@ export default function Settings() {
   const handleAccountDeletion = async () => {
     const confirmed = window.confirm(
       tr(
-        'Cette action supprimera definitivement votre compte et toutes vos donnees. Confirmer ?',
+        'Cette action supprimera définitivement votre compte et toutes vos données. Confirmer ?',
         'This action will permanently delete your account and all data. Confirm?'
       )
     )
@@ -549,7 +549,7 @@ export default function Settings() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-2xl font-bold text-gray-800 mb-2">{tr('Paramètres', 'Settings')}</h2>
-          <p className="text-gray-600">{tr('Gerez votre compte et vos preferences', 'Manage your account and preferences')}</p>
+          <p className="text-gray-600">{tr('Gérez votre compte et vos preferences', 'Manage your account and preferences')}</p>
         </div>
         <DashboardGuide guide={dashboardGuides.settings} />
       </div>
@@ -660,7 +660,7 @@ export default function Settings() {
               />
               <span>
                 {tr(
-                  'Afficher la gamification (missions, niveaux, badges) sur le tableau de bord. Interet: visualiser la progression et renforcer la regularite.',
+                  'Afficher la gamification (missions, niveaux, badges) sur le tableau de bord. Intérêt: visualiser la progression et renforcer la regularite.',
                   'Show gamification (missions, levels, badges) on the dashboard. Benefit: visualize progress and improve consistency.'
                 )}
               </span>
@@ -675,7 +675,7 @@ export default function Settings() {
               />
               <span>
                 {tr(
-                  'Activer les alertes intelligentes (sans reponse et score en baisse). Interet: prioriser les relances urgentes et eviter les opportunites perdues.',
+                  'Activer les alertes intelligentes (sans réponse et score en baisse). Intérêt: prioriser les relances urgentes et eviter les opportunites perdues.',
                   'Enable smart alerts (no response and score drop). Benefit: prioritize urgent follow-ups and avoid missed opportunities.'
                 )}
               </span>
@@ -690,14 +690,14 @@ export default function Settings() {
               />
               <span>
                 {tr(
-                  'Afficher l instrumentation produit (inscription -> 1er client -> 1er questionnaire). Interet: identifier les blocages du parcours et orienter les evolutions.',
+                  'Afficher l’instrumentation produit (inscription -> 1er client -> 1er questionnaire). Intérêt: identifier les blocages du parcours et orienter les evolutions.',
                   'Show product instrumentation (sign up -> first client -> first questionnaire). Benefit: detect journey blockers and prioritize improvements.'
                 )}
               </span>
             </label>
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
-                {tr('Delai alerte sans reponse (jours)', 'No-response alert delay (days)')}
+                {tr('Délai alerte sans réponse (jours)', 'No-response alert delay (days)')}
               </label>
               <input
                 type="number"
@@ -830,7 +830,7 @@ export default function Settings() {
                   />
                   <span>
                     {tr(
-                      "Autoriser les cookies analytiques pour ameliorer l'application.",
+                      "Autoriser les cookies analytiques pour améliorer l'application.",
                       'Allow analytics cookies to improve the app.'
                     )}
                   </span>
@@ -845,7 +845,7 @@ export default function Settings() {
                   />
                   <span>
                     {tr(
-                      'Activer le parcours ludique (missions, niveaux, badges) sur le tableau de bord. Interet: visualiser la progression et maintenir la motivation.',
+                      'Activer le parcours ludique (missions, niveaux, badges) sur le tableau de bord. Intérêt: visualiser la progression et maintenir la motivation.',
                       'Enable playful journey (missions, levels, badges) on the dashboard. Benefit: track progress and keep motivation high.'
                     )}
                   </span>
@@ -860,7 +860,7 @@ export default function Settings() {
                   />
                   <span>
                     {tr(
-                      'Activer les alertes intelligentes (sans reponse et score en baisse). Interet: agir plus vite sur les clients a risque.',
+                      'Activer les alertes intelligentes (sans réponse et score en baisse). Intérêt: agir plus vite sur les clients a risque.',
                       'Enable smart alerts (no response and score drop). Benefit: act faster on at-risk clients.'
                     )}
                   </span>
@@ -875,14 +875,14 @@ export default function Settings() {
                   />
                   <span>
                     {tr(
-                      'Afficher l instrumentation produit (inscription -> 1er client -> 1er questionnaire). Interet: mesurer le funnel et prioriser les chantiers produit.',
+                      'Afficher l’instrumentation produit (inscription -> 1er client -> 1er questionnaire). Intérêt: mesurer le funnel et prioriser les chantiers produit.',
                       'Show product instrumentation (sign up -> first client -> first questionnaire). Benefit: measure funnel conversion and prioritize product work.'
                     )}
                   </span>
                 </label>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    {tr('Delai alerte sans reponse (jours)', 'No-response alert delay (days)')}
+                    {tr('Délai alerte sans réponse (jours)', 'No-response alert delay (days)')}
                   </label>
                   <input
                     type="number"
@@ -911,7 +911,7 @@ export default function Settings() {
               </div>
 
               <div className="rounded-xl border border-slate-200 p-4 space-y-3">
-                <h3 className="text-xl font-bold text-gray-800">{tr('Securite avancee', 'Advanced security')}</h3>
+                <h3 className="text-xl font-bold text-gray-800">{tr('Sécurité avancée', 'Advanced security')}</h3>
                 <div className="text-sm text-gray-700 space-y-1">
                   <p>
                     {tr('Re-authentification recente', 'Recent re-authentication')}:{' '}
@@ -922,7 +922,7 @@ export default function Settings() {
                     </span>
                   </p>
                   <p>
-                    {tr('Facteurs MFA verifies', 'Verified MFA factors')}:{' '}
+                    {tr('Facteurs MFA vérifiés', 'Verified MFA factors')}:{' '}
                     <span className="font-semibold">
                       {mfaLoading ? tr('Chargement...', 'Loading...') : securityOverview.mfaVerifiedCount}
                     </span>
@@ -934,15 +934,15 @@ export default function Settings() {
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   <ShieldCheck className="w-4 h-4" />
-                  {tr('Rafraichir securite', 'Refresh security')}
+                  {tr('Rafraîchir sécurité', 'Refresh security')}
                 </button>
               </div>
 
               <div className="rounded-xl border border-slate-200 p-4 space-y-4">
-                <h3 className="text-xl font-bold text-gray-800">{tr('RGPD et donnees personnelles', 'GDPR and personal data')}</h3>
+                <h3 className="text-xl font-bold text-gray-800">{tr('RGPD et données personnelles', 'GDPR and personal data')}</h3>
                 <p className="text-sm text-gray-600">
                   {tr(
-                    'Actions sensibles: une re-authentification peut etre demandee.',
+                    'Actions sensibles: une re-authentification peut être demandee.',
                     'Sensitive actions: re-authentication may be required.'
                   )}
                 </p>
@@ -953,7 +953,7 @@ export default function Settings() {
                     disabled={exportLoading || deleteLoading}
                     className="px-4 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100 disabled:opacity-60"
                   >
-                    {exportLoading ? tr('Export en cours...', 'Exporting...') : tr('Exporter mes donnees (JSON)', 'Export my data (JSON)')}
+                    {exportLoading ? tr('Export en cours...', 'Exporting...') : tr('Exporter mes données (JSON)', 'Export my data (JSON)')}
                   </button>
                   <button
                     type="button"
@@ -969,7 +969,7 @@ export default function Settings() {
               <div className="rounded-xl border border-slate-200 p-4">
                 <h3 className="text-lg font-bold text-gray-800 mb-3">{tr('Journal des actions recentes', 'Recent activity log')}</h3>
                 {auditLogs.length === 0 ? (
-                  <p className="text-sm text-gray-500">{tr('Aucun evenement recent.', 'No recent events.')}</p>
+                  <p className="text-sm text-gray-500">{tr('Aucun événement recent.', 'No recent events.')}</p>
                 ) : (
                   <ul className="space-y-2">
                     {auditLogs.map((event) => (
@@ -1006,7 +1006,7 @@ export default function Settings() {
                       </p>
                     ) : (
                       <p className="text-gray-600">
-                        {tr('Demarrez sans abonnement puis activez un plan a tout moment.', 'Start without a subscription and activate a plan anytime.')}
+                        {tr('Demarrez sans abonnement puis activez un plan à tout moment.', 'Start without a subscription and activate a plan anytime.')}
                       </p>
                     )}
                   </div>
@@ -1020,29 +1020,29 @@ export default function Settings() {
                   </span>
                   {advisor?.cancel_at_period_end ? (
                     <span className="px-2 py-1 rounded-full text-xs font-semibold text-amber-700 bg-amber-100">
-                      {tr('Resiliation programmee fin de periode', 'Cancellation scheduled at period end')}
+                      {tr('Resiliation programmee fin de période', 'Cancellation scheduled at period end')}
                     </span>
                   ) : null}
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-2 text-sm text-gray-700">
                   <p>{tr('Souscrit le', 'Subscribed on')}: <span className="font-semibold">{subscriptionStartedAt || tr('Non renseigne', 'Not available')}</span></p>
-                  <p>{tr('Periode en cours depuis', 'Current period starts')}: <span className="font-semibold">{currentPeriodStart || tr('Non renseigne', 'Not available')}</span></p>
-                  <p>{tr('Prochaine echeance', 'Next billing date')}: <span className="font-semibold">{currentPeriodEnd || tr('Aucune', 'None')}</span></p>
-                  <p>{tr('Fin d abonnement', 'Subscription end')}: <span className="font-semibold">{subscriptionEndedAt || tr('Non terminee', 'Not ended')}</span></p>
+                  <p>{tr('Période en cours depuis', 'Current period starts')}: <span className="font-semibold">{currentPeriodStart || tr('Non renseigne', 'Not available')}</span></p>
+                  <p>{tr('Prochaine échéance', 'Next billing date')}: <span className="font-semibold">{currentPeriodEnd || tr('Aucune', 'None')}</span></p>
+                  <p>{tr('Fin d’abonnement', 'Subscription end')}: <span className="font-semibold">{subscriptionEndedAt || tr('Non terminée', 'Not ended')}</span></p>
                   <p>{tr('Resiliation demandee pour', 'Cancellation date')}: <span className="font-semibold">{cancelAt || tr('Aucune', 'None')}</span></p>
-                  <p>{tr('Resilie le', 'Canceled on')}: <span className="font-semibold">{canceledAt || tr('Non', 'No')}</span></p>
+                  <p>{tr('Résilié le', 'Canceled on')}: <span className="font-semibold">{canceledAt || tr('Non', 'No')}</span></p>
                 </div>
 
                 <div className="mt-4 rounded-lg border border-emerald-200 bg-white/80 px-4 py-3 text-sm text-gray-700">
                   <p className="font-semibold text-gray-900 mb-1">{tr('Droits inclus dans votre plan', 'Rights included in your plan')}</p>
                   <p>
                     {planAccess.maxClients === null
-                      ? tr('Clients: illimites', 'Clients: unlimited')
-                      : tr(`Clients: jusqu a ${planAccess.maxClients}`, `Clients: up to ${planAccess.maxClients}`)}
+                      ? tr('Clients: illimités', 'Clients: unlimited')
+                      : tr(`Clients: jusqu’à ${planAccess.maxClients}`, `Clients: up to ${planAccess.maxClients}`)}
                   </p>
                   <p>
-                    {tr('Envoi email invitation', 'Invitation email sending')}: {planAccess.canSendInvitationEmails ? tr('Autorise', 'Allowed') : tr('Non inclus', 'Not included')}
+                    {tr('Envoi email invitation', 'Invitation email sending')}: {planAccess.canSendInvitationEmails ? tr('Autorisé', 'Allowed') : tr('Non inclus', 'Not included')}
                   </p>
                 </div>
 
@@ -1060,11 +1060,11 @@ export default function Settings() {
                   <p className="font-semibold text-slate-900 mb-2">
                     {tr('Limites par plan', 'Limits by plan')}
                   </p>
-                  <p>{tr('Gratuit (none): 5 clients, pas d envoi email invitation.', 'Free (none): 5 clients, no invitation email sending.')}</p>
+                  <p>{tr('Gratuit (none): 5 clients, pas d’envoi email invitation.', 'Free (none): 5 clients, no invitation email sending.')}</p>
                   <p>{tr('Solo: 50 clients, 100 emails invitation/mois.', 'Solo: 50 clients, 100 invitation emails/month.')}</p>
                   <p>{tr('Pro: 200 clients, 500 emails invitation/mois.', 'Pro: 200 clients, 500 invitation emails/month.')}</p>
-                  <p>{tr('Cabinet: clients illimites, 2000 emails invitation/mois.', 'Cabinet: unlimited clients, 2000 invitation emails/month.')}</p>
-                  <p>{tr('Test: clients et emails illimites (compte admin test).', 'Test: unlimited clients and emails (test admin account).')}</p>
+                  <p>{tr('Cabinet: clients illimités, 2000 emails invitation/mois.', 'Cabinet: unlimited clients, 2000 invitation emails/month.')}</p>
+                  <p>{tr('Test: clients et emails illimités (compte admin test).', 'Test: unlimited clients and emails (test admin account).')}</p>
                 </div>
 
                 {canUseTestPlan ? (
@@ -1111,7 +1111,7 @@ export default function Settings() {
                     >
                       <h5 className="font-bold text-lg mb-1 capitalize">{plan === 'none' ? 'Gratuit' : plan}</h5>
                       <p className="text-2xl font-bold text-gray-800 mb-2">{PLAN_DETAILS[plan]?.price || tr('0 EUR/mois', '0 EUR/month')}</p>
-                      <p className="text-sm text-gray-600 mb-4">{PLAN_DETAILS[plan]?.limit || tr('Jusqu a 5 clients, sans envoi email', 'Up to 5 clients, no invitation email')}</p>
+                      <p className="text-sm text-gray-600 mb-4">{PLAN_DETAILS[plan]?.limit || tr('Jusqu’à 5 clients, sans envoi email', 'Up to 5 clients, no invitation email')}</p>
 
                       {!(hasActiveSubscription && currentPlan === plan) ? (
                         <button
@@ -1131,7 +1131,7 @@ export default function Settings() {
                               ? tr('Activer ce plan (mode test)', 'Activate this plan (test mode)')
                               : hasActiveSubscription
                               ? tr('Basculer vers ce plan', 'Switch to this plan')
-                              : tr('Souscrire a ce plan', 'Subscribe to this plan')}
+                              : tr('Souscrire à ce plan', 'Subscribe to this plan')}
                         </button>
                       ) : (
                         <div className="w-full py-2 text-center text-sm font-semibold text-emerald-700 bg-emerald-100 rounded-lg">
@@ -1149,11 +1149,11 @@ export default function Settings() {
                   onClick={openCustomerPortal}
                   className="text-red-600 hover:text-red-700 font-semibold text-sm disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  {portalLoading ? tr('Ouverture du portail...', 'Opening portal...') : tr('Gerer mon abonnement (Stripe)', 'Manage my subscription (Stripe)')}
+                  {portalLoading ? tr('Ouverture du portail...', 'Opening portal...') : tr('Gérer mon abonnement (Stripe)', 'Manage my subscription (Stripe)')}
                 </button>
                 {!hasStripeCustomer ? (
                   <p className="mt-2 text-xs text-gray-500">
-                    {tr('Le portail Stripe sera disponible apres une premiere souscription.', 'Stripe portal becomes available after your first subscription.')}
+                    {tr('Le portail Stripe sera disponible après une première souscription.', 'Stripe portal becomes available after your first subscription.')}
                   </p>
                 ) : null}
               </div>

@@ -45,7 +45,7 @@ const FOLLOWUP_OPTIONS = [
 ]
 
 const FOLLOWUP_LABELS = {
-  a_contacter: 'A contacter',
+  a_contacter: 'À contacter',
   rdv_planifie: 'RDV planifié',
   en_cours: 'En cours',
   clos: 'Clos'
@@ -165,7 +165,7 @@ export default function ClientDetail() {
         advisorNotes: data?.advisor_notes || ''
       })
     } catch (err) {
-      setError(err.message || 'Impossible de charger le detail du client')
+      setError(err.message || 'Impossible de charger le détail du client')
     } finally {
       setLoading(false)
     }
@@ -404,8 +404,8 @@ export default function ClientDetail() {
         id: `created-${client.id}`,
         type: 'created',
         createdAt: client.created_at,
-        title: 'Client cree',
-        detail: `${client.name || 'Client'} a ete ajoute au portefeuille.`
+        title: 'Client créé',
+        detail: `${client.name || 'Client'} a été ajoute au portefeuille.`
       })
     }
 
@@ -416,7 +416,7 @@ export default function ClientDetail() {
         id: `invite-${link.id || link.token || index}`,
         type: 'invitation',
         createdAt,
-        title: 'Invitation envoyee',
+        title: 'Invitation envoyée',
         detail: `${link.questionnaireName || 'Questionnaire standard'}${link.expiresAt ? ` (expire le ${formatDate(link.expiresAt)})` : ''}`
       })
     })
@@ -429,7 +429,7 @@ export default function ClientDetail() {
         id: `quiz-${session.id}`,
         type: 'quiz',
         createdAt,
-        title: `Questionnaire complete - ${session.questionnaire_name || 'Questionnaire standard'}`,
+        title: `Questionnaire complété - ${session.questionnaire_name || 'Questionnaire standard'}`,
         detail:
           typeof session.score === 'number'
             ? `Score ${session.score}/100${typeof delta === 'number' ? ` (${delta >= 0 ? '+' : ''}${delta} pts)` : ''}`
@@ -445,8 +445,8 @@ export default function ClientDetail() {
         id: `followup-${event.id}`,
         type: 'followup',
         createdAt: event.created_at,
-        title: statusLabel ? `Suivi mis a jour - ${statusLabel}` : 'Suivi mis a jour',
-        detail: note ? (note.length > 140 ? `${note.slice(0, 140)}...` : note) : 'Mise a jour du suivi client.'
+        title: statusLabel ? `Suivi mis à jour - ${statusLabel}` : 'Suivi mis à jour',
+        detail: note ? (note.length > 140 ? `${note.slice(0, 140)}...` : note) : 'Mise à jour du suivi client.'
       })
     })
 
@@ -496,7 +496,7 @@ export default function ClientDetail() {
       setSuccessMessage('Fiche client enregistrée')
       setTimeout(() => setSuccessMessage(''), 2200)
     } catch (err) {
-      setError(err.message || 'Impossible de mettre a jour le client')
+      setError(err.message || 'Impossible de mettre à jour le client')
     } finally {
       setSaving(false)
     }
@@ -530,7 +530,7 @@ export default function ClientDetail() {
       setSuccessMessage(markContacted ? 'Contact enregistré' : 'Suivi client enregistré')
       setTimeout(() => setSuccessMessage(''), 2200)
     } catch (err) {
-      setError(err.message || 'Impossible de mettre a jour le suivi')
+      setError(err.message || 'Impossible de mettre à jour le suivi')
     } finally {
       setUpdatingFollowup(false)
     }
@@ -538,7 +538,7 @@ export default function ClientDetail() {
 
   const handleDelete = async () => {
     if (!client?.id || !advisor?.id) return
-    if (!window.confirm(`Supprimer definitivement le client "${client.name}" ?`)) return
+    if (!window.confirm(`Supprimer définitivement le client "${client.name}" ?`)) return
     try {
       setDeleting(true)
       await deleteClient({ clientId: client.id, advisorId: advisor.id })
@@ -562,7 +562,7 @@ export default function ClientDetail() {
       })
       setInvitationLinks((prev) => [generated, ...(prev || []).filter((x) => x.token !== generated.token)])
     } catch (err) {
-      setInvitationError(err.message || 'Impossible de generer le lien')
+      setInvitationError(err.message || 'Impossible de générer le lien')
     } finally {
       setInvitationActionLoading(false)
     }
@@ -628,7 +628,7 @@ export default function ClientDetail() {
         <div className="min-w-0">
           <Link to="/dashboard/clients" className="inline-flex items-center gap-2 text-sm text-emerald-700 font-semibold hover:text-emerald-900 mb-2"><ArrowLeft className="w-4 h-4" />Retour aux clients</Link>
           <h2 className="text-2xl font-bold text-gray-800">{client.name}</h2>
-          <p className="text-gray-600">Fiche detail client</p>
+          <p className="text-gray-600">Fiche détail client</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full sm:w-auto">
           <button onClick={() => setEditing((x) => !x)} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50"><Pencil className="w-4 h-4" />{editing ? 'Annuler' : 'Modifier'}</button>
@@ -718,7 +718,7 @@ export default function ClientDetail() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
               <div className="flex items-start gap-2 min-w-0">
                 <History className="w-5 h-5 text-slate-700" />
-                <h4 className="font-bold">Timeline client (RDV, questionnaires, notes, evolution score)</h4>
+                <h4 className="font-bold">Timeline client (RDV, questionnaires, notes, évolution score)</h4>
               </div>
               <button
                 type="button"
@@ -730,7 +730,7 @@ export default function ClientDetail() {
               </button>
             </div>
             {!isTimelineCollapsed && timelineEvents.length === 0 ? (
-              <p className="text-sm text-gray-600">Aucun evenement disponible pour le moment.</p>
+              <p className="text-sm text-gray-600">Aucun événement disponible pour le moment.</p>
             ) : null}
             {!isTimelineCollapsed ? (
               <div className="space-y-2">
@@ -767,7 +767,7 @@ export default function ClientDetail() {
           </div>
 
           <div className="bg-white border rounded-xl p-4">
-            <h4 className="font-bold mb-3">Synthese par questionnaire</h4>
+            <h4 className="font-bold mb-3">Synthèse par questionnaire</h4>
             {questionnaireTracking.length === 0 ? <p className="text-sm text-gray-600">Aucun tracking disponible pour le moment.</p> : questionnaireTracking.map((item) => (
               <div key={item.name} className="rounded-lg border bg-gray-50 px-3 py-2 grid grid-cols-1 md:grid-cols-6 gap-2 mb-2">
                 <p className="font-semibold">{item.name}</p>
@@ -797,7 +797,7 @@ export default function ClientDetail() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <select value={selectedQuestionnaireId} onChange={(e) => setSelectedQuestionnaireId(e.target.value)} className="md:col-span-2 px-3 py-2 rounded-lg border bg-white">
                 {questionnaires.length === 0 ? <option value="">Questionnaire standard</option> : null}
-                {questionnaires.map((q) => <option key={q.id} value={q.id}>{q.name}{q.is_default ? ' (Par defaut)' : ''}</option>)}
+                {questionnaires.map((q) => <option key={q.id} value={q.id}>{q.name}{q.is_default ? ' (Par défaut)' : ''}</option>)}
               </select>
               <button onClick={() => void handleGenerateInvitation()} disabled={invitationActionLoading} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold">{invitationActionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Link2 className="w-4 h-4" />}Generer un lien</button>
             </div>
@@ -833,10 +833,10 @@ export default function ClientDetail() {
           <div className="bg-white border rounded-xl p-4">
             <div className="flex items-center gap-2 mb-3">
               <TrendingUp className="w-5 h-5 text-emerald-700" />
-              <h4 className="font-bold">Comparaison avant/apres par questionnaire</h4>
+              <h4 className="font-bold">Comparaison avant/après par questionnaire</h4>
             </div>
             {questionnaireThemeProgress.length === 0 ? (
-              <p className="text-sm text-gray-600">Aucune progression par theme disponible pour le moment.</p>
+              <p className="text-sm text-gray-600">Aucune progression par thème disponible pour le moment.</p>
             ) : (
               <div className="space-y-3">
                 {questionnaireThemeProgress.map((item) => (
@@ -899,8 +899,8 @@ export default function ClientDetail() {
           </div>
 
           <div className="bg-white border rounded-xl p-4">
-            <h4 className="font-bold mb-3">Reponses du questionnaire selectionne</h4>
-            {!selectedSession ? <p className="text-sm text-gray-600">Aucune tentative selectionnee.</p> : (
+            <h4 className="font-bold mb-3">Réponses du questionnaire sélectionné</h4>
+            {!selectedSession ? <p className="text-sm text-gray-600">Aucune tentative sélectionnée.</p> : (
               <>
                 <div className="rounded-lg border bg-gray-50 px-3 py-2 mb-3">
                   <p className="font-semibold">{selectedSession.questionnaire_name || 'Questionnaire standard'}</p>
@@ -913,14 +913,14 @@ export default function ClientDetail() {
                         <p className="font-semibold text-sm">{index + 1}. {answer.prompt || answer.concept || 'Question'}</p>
                         <p className="text-xs text-gray-600 mt-1">{answer.concept || 'General'}</p>
                         <div className="mt-2 flex items-center justify-between text-sm">
-                          <span>{answer.answerLabel || 'Reponse non disponible'}</span>
+                          <span>{answer.answerLabel || 'Réponse non disponible'}</span>
                           <span className="font-semibold text-indigo-700">{typeof answer.points === 'number' ? `${answer.points}/5` : 'N/A'}</span>
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-gray-600">Le detail question par question n est pas disponible pour cette tentative (ancienne version).</p>
+                  <p className="text-sm text-gray-600">Le détail question par question n’est pas disponible pour cette tentative (ancienne version).</p>
                 )}
               </>
             )}

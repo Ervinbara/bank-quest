@@ -29,7 +29,7 @@ const getAuthenticatedSession = async () => {
     data: { session }
   } = await supabase.auth.getSession()
   if (!session?.access_token) {
-    throw new Error('Session utilisateur invalide. Reconnectez-vous puis reessayez.')
+    throw new Error('Session utilisateur invalide. Reconnectez-vous puis réessayez.')
   }
   return session
 }

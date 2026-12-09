@@ -1,66 +1,51 @@
 import { Link } from 'react-router-dom'
-import { LifeBuoy } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import ReadingPage from '@/components/Layout/ReadingPage'
+
+const SUPPORT_EMAIL = 'bankquest.pro@gmail.com'
 
 export default function Support() {
   const { tr } = useLanguage()
+  const linkClass = 'inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4'
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/" className="font-bold text-slate-900">
-            FM <span className="text-emerald-700">FinMate</span>
-          </Link>
-          <Link to="/" className="text-sm font-medium text-emerald-700 hover:underline">
-            {tr('Retour accueil', 'Back home')}
-          </Link>
+    <ReadingPage title={tr('Support FinMate', 'FinMate support')}>
+      <p>
+        {tr(
+          'Une question sur votre compte, la facturation, la sécurité ou vos données personnelles ? Écrivez-nous, nous répondons par e-mail.',
+          'A question about your account, billing, security or personal data? Write to us, we reply by email.'
+        )}
+      </p>
+
+      <dl className="mt-8 border-t border-carnet-rule">
+        <div className="flex flex-col gap-1 border-b border-dashed border-carnet-rule py-4 sm:flex-row sm:justify-between">
+          <dt className="text-carnet-ink-soft">{tr('Contact', 'Contact')}</dt>
+          <dd>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
+              {SUPPORT_EMAIL}
+            </a>
+          </dd>
         </div>
-      </header>
+      </dl>
 
-      <main className="max-w-4xl mx-auto px-4 py-10">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 space-y-6">
-          <div className="flex items-center gap-3">
-            <LifeBuoy className="w-7 h-7 text-emerald-700" />
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              {tr('Support FinMate', 'FinMate support')}
-            </h1>
-          </div>
-
-          <p className="text-slate-700">
-            {tr(
-              'Besoin d aide sur le compte, la facturation, la securite ou les donnees personnelles ?',
-              'Need help with account, billing, security, or personal data?'
-            )}
-          </p>
-
-          <div className="rounded-xl border border-slate-200 p-4">
-            <p className="font-semibold text-slate-900">{tr('Contact principal', 'Primary contact')}</p>
-            <p className="text-slate-700">bankquest.pro@gmail.com</p>
-          </div>
-
-          <div className="rounded-xl border border-slate-200 p-4">
-            <p className="font-semibold text-slate-900">{tr('Liens utiles', 'Useful links')}</p>
-            <ul className="mt-2 space-y-1 text-emerald-700">
-              <li>
-                <Link to="/privacy" className="hover:underline">
-                  {tr('Politique de confidentialite', 'Privacy Policy')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="hover:underline">
-                  {tr("Conditions d'utilisation", 'Terms of Service')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/account-deletion" className="hover:underline">
-                  {tr('Suppression de compte', 'Account deletion')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </main>
-    </div>
+      <h2 className="mt-10 text-2xl font-black">{tr('Pages utiles', 'Useful pages')}</h2>
+      <ul className="mt-2">
+        <li>
+          <Link to="/privacy" className={linkClass}>
+            {tr('Politique de confidentialité', 'Privacy policy')}
+          </Link>
+        </li>
+        <li>
+          <Link to="/terms" className={linkClass}>
+            {tr('Conditions d’utilisation', 'Terms of use')}
+          </Link>
+        </li>
+        <li>
+          <Link to="/account-deletion" className={linkClass}>
+            {tr('Suppression de compte', 'Account deletion')}
+          </Link>
+        </li>
+      </ul>
+    </ReadingPage>
   )
 }

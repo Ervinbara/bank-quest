@@ -172,13 +172,13 @@
   .finance-animate-delay-2 { animation-delay: 110ms; }
   .finance-animate-delay-3 { animation-delay: 160ms; }
 
-  /* Item FAB avec scale + pop */
+  /* Item FAB : apparition douce */
   .fm-fab-item {
-    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.42, 0.64, 1);
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
   }
   /* Bouton FAB rotation */
   .fm-fab-btn {
-    transition: transform 0.3s cubic-bezier(0.34, 1.32, 0.64, 1), box-shadow 0.2s ease;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s ease;
   }
   /* Nav tab press feedback */
   .fm-tab {

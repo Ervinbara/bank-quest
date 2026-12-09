@@ -425,7 +425,7 @@ export const getQuestionBankByTheme = async (advisorId) => {
 export const createAdvisorQuestionBankTheme = async ({ advisorId, name, description }) => {
   if (!advisorId) throw new Error('Conseiller introuvable')
   const cleanName = String(name || '').trim()
-  if (!cleanName) throw new Error('Le nom du theme est requis')
+  if (!cleanName) throw new Error('Le nom du thème est requis')
 
   const code = cleanName
     .toLowerCase()
@@ -452,10 +452,10 @@ export const createAdvisorQuestionBankTheme = async ({ advisorId, name, descript
 }
 
 export const updateAdvisorQuestionBankTheme = async ({ advisorId, themeId, name, description }) => {
-  if (!advisorId || !themeId) throw new Error('Theme introuvable')
+  if (!advisorId || !themeId) throw new Error('Thème introuvable')
 
   const cleanName = String(name || '').trim()
-  if (!cleanName) throw new Error('Le nom du theme est requis')
+  if (!cleanName) throw new Error('Le nom du thème est requis')
 
   const { data, error } = await supabase
     .from('advisor_question_bank_themes')
@@ -473,7 +473,7 @@ export const updateAdvisorQuestionBankTheme = async ({ advisorId, themeId, name,
 }
 
 export const deleteAdvisorQuestionBankTheme = async ({ advisorId, themeId }) => {
-  if (!advisorId || !themeId) throw new Error('Theme introuvable')
+  if (!advisorId || !themeId) throw new Error('Thème introuvable')
 
   const { data: allThemes, error: listError } = await supabase
     .from('advisor_question_bank_themes')
@@ -482,7 +482,7 @@ export const deleteAdvisorQuestionBankTheme = async ({ advisorId, themeId }) => 
 
   if (listError) throw listError
   if (!allThemes || allThemes.length <= 1) {
-    throw new Error('Au moins un theme doit rester disponible')
+    throw new Error('Au moins un thème doit rester disponible')
   }
 
   const { error } = await supabase
@@ -504,7 +504,7 @@ export const createAdvisorQuestionBankQuestion = async ({
   promptTranslations,
   options
 }) => {
-  if (!advisorId || !themeId) throw new Error('Theme introuvable')
+  if (!advisorId || !themeId) throw new Error('Thème introuvable')
   const cleanConcept = String(concept || '').trim()
   const cleanPrompt = String(prompt || '').trim()
 
@@ -519,7 +519,7 @@ export const createAdvisorQuestionBankQuestion = async ({
     .maybeSingle()
 
   if (themeError) throw themeError
-  if (!theme) throw new Error('Theme introuvable')
+  if (!theme) throw new Error('Thème introuvable')
 
   const { data, error } = await supabase
     .from('advisor_question_bank_questions')
@@ -736,7 +736,7 @@ export const deleteAdvisorQuestionnaireTemplate = async ({ advisorId, templateKe
     throw targetError
   }
   if (!target) throw new Error('Template introuvable')
-  if (target.is_system) throw new Error('Ce template systeme ne peut pas etre supprime')
+  if (target.is_system) throw new Error('Ce template système ne peut pas être supprimé')
 
   const { error } = await supabase
     .from('advisor_questionnaire_templates')

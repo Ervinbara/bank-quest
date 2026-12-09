@@ -167,7 +167,7 @@ export default function InviteClientModal({
         await sendEmailNow(invitation, true)
       }
     } catch (err) {
-      setError(err.message || "Impossible de creer l'invitation")
+      setError(err.message || "Impossible de créer l'invitation")
     } finally {
       setLoading(false)
     }
@@ -274,7 +274,7 @@ export default function InviteClientModal({
                   Clients restants sur votre plan: {remainingClientSlots}/{planAccess.maxClients}
                 </p>
               ) : (
-                <p className="text-xs text-gray-600">Clients illimites sur votre plan.</p>
+                <p className="text-xs text-gray-600">Clients illimités sur votre plan.</p>
               )}
 
               <div>
@@ -288,13 +288,13 @@ export default function InviteClientModal({
                   {questionnaires.map((questionnaire) => (
                     <option key={questionnaire.id} value={questionnaire.id}>
                       {questionnaire.name}
-                      {questionnaire.is_default ? ' (Par defaut)' : ''}
+                      {questionnaire.is_default ? ' (Par défaut)' : ''}
                     </option>
                   ))}
                 </select>
                 <p className="text-xs text-gray-500 mt-2">
-                  Conseil: choisissez un questionnaire "Par defaut" dans l'onglet Questionnaires.
-                  Sans defaut, l'application prend automatiquement le premier questionnaire cree.
+                  Conseil: choisissez un questionnaire "Par défaut" dans l'onglet Questionnaires.
+                  Sans questionnaire par défaut, l’application prend automatiquement le premier créé.
                 </p>
               </div>
 
@@ -331,7 +331,7 @@ export default function InviteClientModal({
                   <CheckCircle2 className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">Invitation creee</h3>
+                  <h3 className="text-xl font-bold text-gray-900">Invitation créée</h3>
                   <p className="text-sm text-gray-600">
                     Lien genere. Vous pouvez copier le lien et/ou envoyer un email.
                   </p>
@@ -347,7 +347,7 @@ export default function InviteClientModal({
             </div>
 
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-4">
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Lien invitation</p>
+              <p className="text-xs text-gray-500 mb-2">Lien invitation</p>
               <p className="text-sm text-gray-800 break-all">{createdInvitation.inviteUrl}</p>
               <p className="text-sm text-gray-600 mt-2">
                 Questionnaire: {createdInvitation.questionnaireName || 'Questionnaire standard'}
@@ -361,7 +361,7 @@ export default function InviteClientModal({
 
             {emailSent ? (
               <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800 mb-4">
-                Email d'invitation envoye avec succes.
+                E-mail d’invitation envoyé.
               </div>
             ) : null}
 

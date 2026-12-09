@@ -1,15 +1,24 @@
 import { Link } from 'react-router-dom'
+import { useLanguage } from '@/contexts/LanguageContext'
+import ReadingPage from '@/components/Layout/ReadingPage'
 
 export default function NotFound() {
-    return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-            <div className="text-center">
-                <h1 className="text-6xl font-bold text-gray-800 mb-4">404</h1>
-                <p className="text-xl text-gray-600 mb-8">Page non trouvée</p>
-                <Link to="/" className="btn-primary">
-                    Retour à l'accueil
-                </Link>
-            </div>
-        </div>
-    )
+  const { tr } = useLanguage()
+
+  return (
+    <ReadingPage title={tr('Cette page n’existe pas.', 'This page does not exist.')}>
+      <p>{tr('Le lien est peut-être ancien ou mal recopié.', 'The link may be old or mistyped.')}</p>
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+        <Link
+          to="/"
+          className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-carnet-ink px-6 text-lg font-bold text-carnet-page transition-colors hover:bg-[#0f2440]"
+        >
+          {tr('Retour à l’accueil', 'Back to home')}
+        </Link>
+        <Link to="/demo" className="inline-flex min-h-11 items-center self-start text-lg font-bold underline decoration-2 underline-offset-4 sm:self-auto">
+          {tr('Voir la fiche exemple', 'See the sample record')}
+        </Link>
+      </div>
+    </ReadingPage>
+  )
 }

@@ -125,7 +125,7 @@ export const sendInvitationEmail = async ({
       } = await supabase.auth.getSession()
 
       if (!session?.access_token) {
-        throw new Error('Session utilisateur invalide. Reconnectez-vous puis reessayez.')
+        throw new Error('Session utilisateur invalide. Reconnectez-vous puis réessayez.')
       }
 
       const {
@@ -133,7 +133,7 @@ export const sendInvitationEmail = async ({
       } = await supabase.auth.getUser()
       const email = String(user?.email || '').toLowerCase()
       if (!email) {
-        throw new Error('Session utilisateur invalide. Reconnectez-vous puis reessayez.')
+        throw new Error('Session utilisateur invalide. Reconnectez-vous puis réessayez.')
       }
 
       const { data: advisor, error: advisorError } = await supabase
@@ -146,7 +146,7 @@ export const sendInvitationEmail = async ({
 
       const planAccess = getPlanAccess(advisor?.plan || 'none')
       if (!planAccess.canSendInvitationEmails) {
-        throw new Error("L'envoi d'email d'invitation est reserve aux plans payants.")
+        throw new Error("L'envoi d'email d'invitation est réservé aux plans payants.")
       }
 
       let data
@@ -202,12 +202,12 @@ export const sendInvitationEmail = async ({
       }
 
       if (error) {
-        const details = await extractFunctionErrorMessage(error, "Echec de l'envoi email")
+        const details = await extractFunctionErrorMessage(error, "Échec de l'envoi email")
         throw new Error(details)
       }
 
       if (!data?.success) {
-        throw new Error(data?.error || "Echec de l'envoi email")
+        throw new Error(data?.error || "Échec de l'envoi email")
       }
 
       return data
