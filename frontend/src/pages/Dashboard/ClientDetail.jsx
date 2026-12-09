@@ -1,3 +1,4 @@
+import { conceptLabel } from '@/lib/conceptLabels'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
@@ -38,7 +39,7 @@ import {
 } from 'lucide-react'
 
 const FOLLOWUP_OPTIONS = [
-  { key: 'a_contacter', label: 'A contacter' },
+  { key: 'a_contacter', label: 'À contacter' },
   { key: 'rdv_planifie', label: 'RDV planifié' },
   { key: 'en_cours', label: 'En cours' },
   { key: 'clos', label: 'Clos' }
@@ -53,12 +54,12 @@ const FOLLOWUP_LABELS = {
 
 const THEME_LABELS = {
   budget: 'Budget',
-  fiscalite: 'Fiscalite',
-  epargne: 'Epargne',
+  fiscalite: 'Fiscalité',
+  epargne: 'Épargne',
   investissement: 'Investissement',
   retraite: 'Retraite',
   protection: 'Protection',
-  general: 'General'
+  general: 'Général'
 }
 
 const canonicalThemeKey = (value) => {
@@ -248,7 +249,7 @@ export default function ClientDetail() {
     () =>
       (latestSession?.question_answers || [])
         .filter((answer) => answer.points === 1)
-        .map((answer) => answer.concept || answer.prompt)
+        .map((answer) => conceptLabel(answer.concept) || answer.prompt)
         .filter(Boolean),
     [latestSession]
   )
@@ -667,7 +668,7 @@ export default function ClientDetail() {
             </div>
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button onClick={() => void handleSaveFollowup(false)} disabled={updatingFollowup || !followupDirty} className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border font-semibold text-blue-800 disabled:opacity-50"><Save className="w-4 h-4" />Sauvegarder suivi</button>
-              <button onClick={() => void handleSaveFollowup(true)} disabled={updatingFollowup} className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-blue-600 text-white font-semibold disabled:opacity-60"><PhoneCall className="w-4 h-4" />Marquer comme contacte</button>
+              <button onClick={() => void handleSaveFollowup(true)} disabled={updatingFollowup} className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-blue-600 text-white font-semibold disabled:opacity-60"><PhoneCall className="w-4 h-4" />Marquer comme contacté</button>
             </div>
           </div>
 
@@ -910,8 +911,8 @@ export default function ClientDetail() {
                   <div className="space-y-2">
                     {selectedSession.question_answers.map((answer, index) => (
                       <div key={`${selectedSession.id}-${index}`} className="rounded-lg border bg-gray-50 p-3">
-                        <p className="font-semibold text-sm">{index + 1}. {answer.prompt || answer.concept || 'Question'}</p>
-                        <p className="text-xs text-gray-600 mt-1">{answer.concept || 'General'}</p>
+                        <p className="font-semibold text-sm">{index + 1}. {answer.prompt || conceptLabel(answer.concept) || 'Question'}</p>
+                        <p className="text-xs text-gray-600 mt-1">{conceptLabel(answer.concept) || 'Général'}</p>
                         <div className="mt-2 flex items-center justify-between text-sm">
                           <span>{answer.answerLabel || 'Réponse non disponible'}</span>
                           <span className="font-semibold text-indigo-700">{typeof answer.points === 'number' ? `${answer.points}/5` : 'N/A'}</span>

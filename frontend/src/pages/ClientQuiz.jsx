@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react'
 import { clientQuizQuestions } from '@/data/clientQuizQuestions'
 import { getQuizClient, getQuizClientByToken, submitClientQuizResult } from '@/services/clientService'
 import { buildInsights } from '@/lib/quizInsights'
+import { conceptLabel } from '@/lib/conceptLabels'
 
 const getScoreLabel = (score) => {
   if (score >= 75) return 'Excellent niveau'
@@ -11,14 +12,6 @@ const getScoreLabel = (score) => {
   return 'Priorité d’accompagnement'
 }
 
-// Les thèmes sont stockés sans accents : on les affiche correctement au client.
-const CONCEPT_LABELS = {
-  'Epargne de precaution': 'Épargne de précaution',
-  'Bases de l investissement': 'Bases de l’investissement',
-  'Preparation retraite': 'Préparation de la retraite',
-  Fiscalite: 'Fiscalité'
-}
-const conceptLabel = (concept) => CONCEPT_LABELS[concept] || concept
 
 function QuizFrame({ children, wide = false }) {
   return (

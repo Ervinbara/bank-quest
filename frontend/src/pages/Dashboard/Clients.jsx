@@ -26,7 +26,7 @@ export default function Clients() {
 
   const FOLLOWUP_FILTERS = [
     { key: 'all', label: tr('Tous suivis', 'All follow-ups') },
-    { key: 'a_contacter', label: tr('A contacter', 'To contact') },
+    { key: 'a_contacter', label: tr('À contacter', 'To contact') },
     { key: 'rdv_planifie', label: tr('RDV planifié', 'Meeting scheduled') },
     { key: 'en_cours', label: tr('En cours', 'In progress') },
     { key: 'clos', label: tr('Clos', 'Closed') }

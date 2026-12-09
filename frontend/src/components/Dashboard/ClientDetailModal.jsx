@@ -1,3 +1,4 @@
+import { conceptLabel } from '@/lib/conceptLabels'
 import { useEffect } from 'react'
 import { X, Award, AlertCircle, Mail, Calendar, TrendingUp } from 'lucide-react'
 
@@ -120,7 +121,7 @@ export default function ClientDetailModal({ client, onClose }) {
                     key={strength.id}
                     className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium"
                   >
-                    {strength.concept}
+                    {conceptLabel(strength.concept)}
                   </span>
                 ))}
               </div>
@@ -142,7 +143,7 @@ export default function ClientDetailModal({ client, onClose }) {
                     key={weakness.id}
                     className="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-medium"
                   >
-                    {weakness.concept}
+                    {conceptLabel(weakness.concept)}
                   </span>
                 ))}
               </div>
@@ -158,7 +159,7 @@ export default function ClientDetailModal({ client, onClose }) {
               <ul className="text-sm text-blue-800 space-y-1">
                 {weaknesses.slice(0, 3).map((weakness) => (
                   <li key={weakness.id}>
-                    • Préparer des exemples concrets sur : <strong>{weakness.concept}</strong>
+                    • Préparer des exemples concrets sur : <strong>{conceptLabel(weakness.concept)}</strong>
                   </li>
                 ))}
               </ul>
