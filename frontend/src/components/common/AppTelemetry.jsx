@@ -4,7 +4,7 @@ import { logAdvisorEvent } from '@/services/auditService'
 const MAX_EVENTS_PER_MINUTE = 10
 
 export default function AppTelemetry() {
-  const telemetryWindow = useRef({ count: 0, startedAt: Date.now() })
+  const telemetryWindow = useRef({ count: 0, startedAt: 0 })
 
   useEffect(() => {
     const canSend = () => {

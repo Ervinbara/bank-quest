@@ -16,8 +16,6 @@ export default function DashboardGuide({ guide }) {
   const slides = useMemo(() => guide?.slides || [], [guide])
   const current = slides[index] || null
 
-  if (!guide || slides.length === 0) return null
-
   useEffect(() => {
     if (!open) return
     if (typeof window === 'undefined') return
@@ -34,6 +32,8 @@ export default function DashboardGuide({ guide }) {
     }
     return () => document.body.classList.remove('fm-modal-open')
   }, [open])
+
+  if (!guide || slides.length === 0) return null
 
   const openGuide = () => {
     setIndex(0)

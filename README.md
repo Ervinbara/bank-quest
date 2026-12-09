@@ -1,269 +1,97 @@
-# FinMate (ex Bank Quest)
+# FinMate
 
-Application SaaS pour conseillers financiers:
-- qualification client via quiz
-- gestion clients/invitations
-- analytics de suivi commercial
-- abonnement Stripe
-- traduction FR/EN
-- distribution web + PWA + TWA Android
+[![Frontend CI](https://github.com/Ervinbara/bank-quest/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/Ervinbara/bank-quest/actions/workflows/frontend-ci.yml)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%7C%20Edge%20Functions-3FCF8E?logo=supabase&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-Billing-635BFF?logo=stripe&logoColor=white)
 
-## 1) Stack technique
-- Frontend: React 19, Vite 7, React Router 7, Tailwind CSS
-- Backend: Supabase (Postgres, Auth, Realtime, Edge Functions)
-- Paiements: Stripe (test/live)
-- Traduction: Edge Function avec fallback providers
-- Mobile: PWA + TWA (Bubblewrap)
+**SaaS de qualification client pour conseillers financiers.** Le conseiller envoie un questionnaire à son client avant le rendez-vous ; FinMate calcule un score, fait ressortir les priorités et prépare la relance.
 
-## 2) Arborescence
-```txt
+🔗 **Démo en ligne : [finmate-advisor.vercel.app](https://finmate-advisor.vercel.app)** · [parcours démo en 60 s](https://finmate-advisor.vercel.app/demo)
+
+![Page d'accueil FinMate](docs/screenshots/home.png)
+
+## Fonctionnalités
+
+- **Questionnaires clients** envoyés par lien d'invitation sécurisé (token), avec banque de questions et modèles personnalisables
+- **Scoring et fiche client** : historique des réponses, timeline de suivi, alertes de relance
+- **Tableau de bord analytique** du suivi commercial
+- **Abonnements Stripe** (offre gratuite + 3 offres payantes) : checkout, portail client, webhooks et quotas par plan (clients, emails)
+- **Interface bilingue FR / EN**, avec traduction automatique des questions (DeepL / LibreTranslate / Google, avec repli et plafond mensuel)
+- **Conformité RGPD** : consentements horodatés, journal d'audit, export JSON des données, suppression de compte
+- **PWA installable** et application Android packagée en TWA pour le Play Store
+
+![Démo du parcours conseiller](docs/screenshots/demo.png)
+
+## Stack technique
+
+| Couche | Technologies |
+|---|---|
+| Frontend | React 19, Vite 7, React Router 7, Tailwind CSS |
+| Backend | Supabase : PostgreSQL, Auth (email + Google OAuth), Row Level Security, Edge Functions (Deno / TypeScript) |
+| Paiement | Stripe Checkout, Customer Portal, webhooks |
+| Email | Mailjet / Brevo (fournisseurs interchangeables) |
+| Mobile | PWA (vite-plugin-pwa) + Trusted Web Activity (Bubblewrap) |
+| CI | GitHub Actions : lint + build, audit RLS et tests de flux critiques planifiés |
+
+## Points d'architecture
+
+- **Sécurité au niveau de la base** : chaque table métier est protégée par des politiques RLS Postgres. Un script d'audit (`supabase/sql/rls_audit_ci.sql`) bloque la CI si une table est exposée.
+- **Logique sensible côté serveur** : paiement, envoi d'emails, soumission publique du quiz et suppression de compte passent par des Edge Functions, jamais par le client.
+- **Schéma versionné** : 28 migrations SQL incrémentales (`supabase/migrations`).
+- **Découpage du bundle** : les pages sont chargées à la demande (`React.lazy`), seule la page d'accueil est dans le bundle initial.
+
+```
 bank-quest/
-  README.md
-  frontend/
-    package.json
-    vite.config.js
-    public/
-      .well-known/assetlinks.json
-    scripts/
-      update-assetlinks.mjs
-    src/
-      App.jsx
-      main.jsx
-      lib/supabase.js
-      contexts/
-        AuthContext.jsx
-        LanguageContext.jsx
-      services/
-        authService.js
-        billingService.js
-        clientService.js
-        invitationEmailService.js
-        privacyService.js
-        questionnaireService.js
-        translationService.js
-      pages/
-        Home.jsx
-        Demo.jsx
-        ClientQuiz.jsx
-        Privacy.jsx
-        Terms.jsx
-        Support.jsx
-        AccountDeletion.jsx
-        Auth/
-          Login.jsx
-          Register.jsx
-          ForgotPassword.jsx
-        Dashboard/
-          Overview.jsx
-          Clients.jsx
-          ClientDetail.jsx
-          Invitations.jsx
-          Questionnaires.jsx
-          QuestionBank.jsx
-          Analytics.jsx
-          Settings.jsx
-      components/
-        ProtectedRoute.jsx
-        LanguageSwitcher.jsx
-        common/AppTelemetry.jsx
-        common/CookieConsentBanner.jsx
-        common/PaginationControls.jsx
-        Dashboard/
-          DashboardLayout.jsx
-          Sidebar.jsx
-          DashboardGuide.jsx
-          StatsCard.jsx
-          ClientCard.jsx
-          ClientDetailModal.jsx
-          InviteClientModal.jsx
-          ImportClientsModal.jsx
-          SettingsTabs.jsx
-      data/
-        dashboardGuides.js
-        clientQuizQuestions.js
-        scenarios.js
-        themes.js
-  supabase/
-    migrations/
-      001_...sql -> 013_...sql
-    functions/
-      delete-account/
-      send-invitation-email/
-      stripe-checkout/
-      stripe-customer-portal/
-      stripe-sync-subscription/
-      stripe-webhook/
-      submit-quiz-result/
-      translate-text/
+├── frontend/              # Application React (Vite)
+│   ├── src/
+│   │   ├── pages/         # Pages publiques, auth et dashboard
+│   │   ├── components/    # Composants UI
+│   │   ├── services/      # Accès Supabase et Edge Functions
+│   │   ├── contexts/      # Auth et langue
+│   │   └── data/          # Questionnaires, scénarios, guides
+│   ├── android-twa/       # Projet Android (Trusted Web Activity)
+│   └── scripts/           # Tests de flux critiques, assetlinks
+├── supabase/
+│   ├── migrations/        # Schéma SQL + politiques RLS
+│   ├── functions/         # Edge Functions (Stripe, email, quiz, traduction…)
+│   └── sql/               # Requêtes d'audit RLS
+└── docs/                  # Documentation technique et CI
 ```
 
-## 3) Blocs principaux
-### Frontend
-- `contexts/AuthContext.jsx`: session, profil advisor, login/register/logout, OAuth Google.
-- `contexts/LanguageContext.jsx`: i18n FR/EN, helper `tr(fr, en)`.
-- `services/authService.js`: auth Supabase + creation profil advisor + consentement legal.
-- `services/auditService.js`: journalisation des evenements sensibles (audit trail).
-- `services/clientService.js`: CRUD clients, invitations, analytics, quiz public.
-- `services/privacyService.js`: export RGPD JSON et suppression de compte.
-- `pages/Dashboard/Settings.jsx`: profil, securite, abonnement, actions RGPD.
-- `components/common/CookieConsentBanner.jsx`: banner cookies necessaires/analytiques avec sync profil.
-- `components/common/AppTelemetry.jsx`: capture erreurs frontend (`error`, `unhandledrejection`) vers audit logs.
+## Lancer le projet en local
 
-### Supabase
-- `migrations`: schema SQL versionne + politiques RLS.
-- `migrations/013_audit_and_consent_hardening.sql`:
-  - table `advisor_consent_events`
-  - table `advisor_audit_logs`
-  - RPC `log_advisor_event(...)`
-  - champs advisor `analytics_cookies_enabled`, `analytics_cookies_updated_at`, `marketing_opt_in_updated_at`
-- `functions/stripe-*`: checkout, portail client, webhook, sync abonnement.
-- `functions/send-invitation-email`: envoi email transactionnel.
-- `functions/translate-text`: traduction automatique avec guardrails.
-- `functions/submit-quiz-result`: soumission quiz publique securisee par token invitation.
-- `functions/delete-account`: suppression compte auth + donnees metier.
+Prérequis : Node.js 20+ et un projet [Supabase](https://supabase.com).
 
-## 4) Variables d'environnement
-### Frontend (`frontend/.env.local`)
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+```bash
+git clone https://github.com/Ervinbara/bank-quest.git
+cd bank-quest
 
-### Supabase Edge Function secrets
-#### Stripe
-- `STRIPE_MODE=test|live`
-- `STRIPE_SECRET_KEY_TEST`
-- `STRIPE_SECRET_KEY_LIVE`
-- `STRIPE_PRICE_SOLO_MONTHLY_TEST`
-- `STRIPE_PRICE_PRO_MONTHLY_TEST`
-- `STRIPE_PRICE_CABINET_MONTHLY_TEST`
-- `STRIPE_PRICE_TEST_MONTHLY_TEST` (optionnel)
-- `STRIPE_PRICE_SOLO_MONTHLY_LIVE`
-- `STRIPE_PRICE_PRO_MONTHLY_LIVE`
-- `STRIPE_PRICE_CABINET_MONTHLY_LIVE`
-- `STRIPE_PRICE_TEST_MONTHLY_LIVE` (optionnel)
-- `STRIPE_WEBHOOK_SECRET_TEST`
-- `STRIPE_WEBHOOK_SECRET_LIVE`
-- `APP_URL`
+# Base de données
+npx supabase link --project-ref <project_ref>
+npx supabase db push
 
-#### Email
-- `EMAIL_PROVIDER_ORDER`
-- `EMAIL_FROM_ADDRESS`
-- `MAILJET_API_KEY`
-- `MAILJET_SECRET_KEY`
-- `BREVO_API_KEY`
+# Frontend
+cd frontend
+cp .env.example .env.local   # renseigner VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY
+npm install
+npm run dev
+```
 
-#### Traduction
-- `TRANSLATION_MODE=enabled|disabled`
-- `TRANSLATION_PROVIDER_ORDER`
-- `TRANSLATION_MAX_CHARS_PER_REQUEST`
-- `TRANSLATION_HARD_MONTHLY_LIMIT`
-- `DEEPL_API_KEY`
-- `LIBRETRANSLATE_URL`
-- `LIBRETRANSLATE_API_KEY` (optionnel)
-- `GOOGLE_TRANSLATE_API_KEY`
-- `GOOGLE_TRANSLATE_ALLOW_BILLING`
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run lint` | ESLint |
+| `npm run test:critical` | Tests des flux critiques contre un projet Supabase de test |
 
-## 5) Commandes
-### Frontend
-Depuis `frontend/`:
-- `npm run dev`
-- `npm run build`
-- `npm run lint`
-- `npm run preview`
+## Documentation
 
-### Supabase
-Depuis la racine:
-- `npx supabase link --project-ref <project_ref>`
-- `npx supabase db push`
-- `npx supabase functions deploy send-invitation-email`
-- `npx supabase functions deploy stripe-checkout --no-verify-jwt`
-- `npx supabase functions deploy stripe-customer-portal --no-verify-jwt`
-- `npx supabase functions deploy stripe-sync-subscription --no-verify-jwt`
-- `npx supabase functions deploy stripe-webhook --no-verify-jwt`
-- `npx supabase functions deploy translate-text --no-verify-jwt`
-- `npx supabase functions deploy submit-quiz-result --no-verify-jwt`
-- `npx supabase functions deploy delete-account`
+- [Documentation technique](docs/TECHNICAL.md) : variables d'environnement, déploiement des Edge Functions, routes, plans, RGPD, TWA
+- [Configuration de la CI](docs/CI_SETUP.md)
+- [Mise en place de Stripe](supabase/STRIPE_SETUP.md) · [Traduction](supabase/TRANSLATION_SETUP.md) · [Audit RLS](supabase/RLS_AUDIT.md)
+- [Publication Play Store (TWA)](frontend/TWA_PLAYSTORE.md)
 
-## 6) Routes
-### Publiques
-- `/`
-- `/demo`
-- `/quiz/:token` (nouveau lien invitation)
-- `/quiz/:clientId?token=...` (compat legacy)
-- `/privacy`
-- `/terms`
-- `/support`
-- `/account-deletion`
+## Auteur
 
-### Auth
-- `/auth/login`
-- `/auth/register`
-- `/auth/forgot-password`
-
-### Dashboard (protege)
-- `/dashboard`
-- `/dashboard/clients`
-- `/dashboard/clients/:clientId`
-- `/dashboard/invitations`
-- `/dashboard/questionnaires`
-- `/dashboard/question-bank`
-- `/dashboard/analytics`
-- `/dashboard/settings`
-
-## 7) RGPD (etat actuel)
-- Consentement explicite obligatoire en inscription:
-  - CGU acceptees
-  - Politique de confidentialite acceptee
-- Horodatage des consentements stocke en base:
-  - `terms_accepted_at`
-  - `privacy_accepted_at`
-  - `terms_version`
-  - `privacy_policy_version`
-  - `marketing_opt_in`
-  - `marketing_opt_in_updated_at`
-  - `analytics_cookies_enabled`
-  - `analytics_cookies_updated_at`
-- Journal des consentements:
-  - `advisor_consent_events` (type, statut, version legale, metadata)
-- Journal d'audit:
-  - `advisor_audit_logs` (action, categorie, severite, metadata, horodatage)
-- RLS activee sur tables metier principales (migration `012_rgpd_foundation.sql`).
-- Export des donnees utilisateur en JSON depuis `Parametres > Securite`.
-- Suppression definitive de compte depuis `Parametres > Securite`.
-- Politique de confidentialite detaillee exposee sur `/privacy`.
-- Page support publique exposee sur `/support`.
-- Procedure publique de suppression de compte exposee sur `/account-deletion`.
-
-## 7.1) Plans & droits
-- `none` (gratuit): jusqu'a 5 clients, generation de liens invitation, pas d'envoi email invitation depuis la plateforme.
-- `solo`: 19.99 EUR/mois, jusqu'a 50 clients, 100 emails invitation / mois.
-- `pro`: 49.99 EUR/mois, jusqu'a 200 clients, 500 emails invitation / mois.
-- `cabinet`: 99.99 EUR/mois, clients illimites, 2000 emails invitation / mois.
-- `test`: plan interne pour compte(s) autorise(s), clients et emails invitation illimites.
-
-## 8) Google OAuth (production)
-1. Creer un client OAuth 2.0 Web dans Google Cloud.
-2. Ajouter callback Supabase:
-   - `https://<project-ref>.supabase.co/auth/v1/callback`
-3. Dans Supabase > Auth > Sign In / Providers > Google:
-   - activer
-   - renseigner Client ID + Client Secret
-4. Verifier `Site URL` + `Redirect URLs` dans Supabase Auth.
-
-## 9) PWA / TWA / Play Store
-- PWA: config dans `frontend/vite.config.js`.
-- TWA manifest: `frontend/android-twa/twa-manifest.json`.
-- AAB attendu:
-  - `frontend/android-twa/app/build/outputs/bundle/release/app-release.aab`
-
-Scripts utiles:
-- `npm run twa:doctor`
-- `npm run twa:init`
-- `npm run twa:build`
-- `npm run twa:assetlinks`
-
-## 10) Maintenance repo
-- Ne jamais committer de secrets.
-- `supabase/.temp/` doit rester ignore.
-- Garder les migrations idempotentes et incrementales.
-- Verifier `npm run build` avant push.
-- Mettre a jour ce README a chaque feature.
+**Ervin Bara** — [GitHub](https://github.com/Ervinbara)

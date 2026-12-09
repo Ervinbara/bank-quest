@@ -7,16 +7,24 @@ on:
 
 jobs:
   rls-audit:
-    if: ${{ secrets.SUPABASE_DB_URL != '' }}
     runs-on: ubuntu-latest
+    env:
+      HAS_DB_SECRET: ${{ secrets.SUPABASE_DB_URL != '' }}
     steps:
+      - name: Skip notice
+        if: env.HAS_DB_SECRET != 'true'
+        run: echo "SUPABASE_DB_URL secret not configured, RLS audit skipped."
+
       - name: Checkout
+        if: env.HAS_DB_SECRET == 'true'
         uses: actions/checkout@v4
 
       - name: Install psql client
+        if: env.HAS_DB_SECRET == 'true'
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
 
       - name: Run blocking RLS audit
+        if: env.HAS_DB_SECRET == 'true'
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
@@ -28,6 +36,7 @@ jobs:
           fi
 
       - name: Upload full RLS audit artifact
+        if: env.HAS_DB_SECRET == 'true'
         env:
           DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
@@ -35,22 +44,30 @@ jobs:
           psql "$DATABASE_URL" -f supabase/sql/rls_audit_report.sql > artifacts/rls_audit_report.txt
 
       - name: Publish audit artifact
+        if: env.HAS_DB_SECRET == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: rls-audit-report
           path: artifacts/rls_audit_report.txt
 
   critical-flows-smoke:
-    if: ${{ secrets.VITE_SUPABASE_URL != '' && secrets.VITE_SUPABASE_ANON_KEY != '' && secrets.TEST_ADVISOR_EMAIL != '' && secrets.TEST_ADVISOR_PASSWORD != '' }}
     runs-on: ubuntu-latest
+    env:
+      HAS_TEST_SECRETS: ${{ secrets.VITE_SUPABASE_URL != '' && secrets.VITE_SUPABASE_ANON_KEY != '' && secrets.TEST_ADVISOR_EMAIL != '' && secrets.TEST_ADVISOR_PASSWORD != '' }}
     defaults:
       run:
         working-directory: frontend
     steps:
+      - name: Skip notice
+        if: env.HAS_TEST_SECRETS != 'true'
+        run: echo "Test secrets not configured, smoke tests skipped."
+
       - name: Checkout
+        if: env.HAS_TEST_SECRETS == 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node
+        if: env.HAS_TEST_SECRETS == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -58,9 +75,11 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
+        if: env.HAS_TEST_SECRETS == 'true'
         run: npm ci
 
       - name: Run critical flow smoke tests
+        if: env.HAS_TEST_SECRETS == 'true'
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}

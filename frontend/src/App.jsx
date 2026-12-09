@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from '@/contexts/AuthContext'
 import { LanguageProvider } from '@/contexts/LanguageContext'
@@ -7,33 +8,41 @@ import PublicOnlyRoute from '@/components/PublicOnlyRoute'
 
 // Pages publiques
 import Home from './pages/Home'
-import Demo from './pages/Demo'
-import NotFound from './pages/NotFound'
-import ClientQuiz from './pages/ClientQuiz'
-import Privacy from './pages/Privacy'
-import Terms from './pages/Terms'
-import Support from './pages/Support'
-import AccountDeletion from './pages/AccountDeletion'
+const Demo = lazy(() => import('./pages/Demo'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const ClientQuiz = lazy(() => import('./pages/ClientQuiz'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+const Terms = lazy(() => import('./pages/Terms'))
+const Support = lazy(() => import('./pages/Support'))
+const AccountDeletion = lazy(() => import('./pages/AccountDeletion'))
 import CookieConsentBanner from '@/components/common/CookieConsentBanner'
 import AppTelemetry from '@/components/common/AppTelemetry'
 
 // Pages d'authentification
-import Login from './pages/Auth/Login'
-import Register from './pages/Auth/Register'
-import ForgotPassword from './pages/Auth/ForgotPassword'
-import AuthCallback from './pages/Auth/AuthCallback'
+const Login = lazy(() => import('./pages/Auth/Login'))
+const Register = lazy(() => import('./pages/Auth/Register'))
+const ForgotPassword = lazy(() => import('./pages/Auth/ForgotPassword'))
+const AuthCallback = lazy(() => import('./pages/Auth/AuthCallback'))
 
 // Dashboard
-import DashboardLayout from './components/Dashboard/DashboardLayout'
-import Overview from './pages/Dashboard/Overview'
-import Clients from './pages/Dashboard/Clients'
-import ClientDetail from './pages/Dashboard/ClientDetail'
-import Invitations from './pages/Dashboard/Invitations'
-import Analytics from './pages/Dashboard/Analytics'
-import Questionnaires from './pages/Dashboard/Questionnaires'
-import QuestionBank from './pages/Dashboard/QuestionBank'
-import Settings from './pages/Dashboard/Settings'
-import Admin from './pages/Dashboard/Admin'
+const DashboardLayout = lazy(() => import('./components/Dashboard/DashboardLayout'))
+const Overview = lazy(() => import('./pages/Dashboard/Overview'))
+const Clients = lazy(() => import('./pages/Dashboard/Clients'))
+const ClientDetail = lazy(() => import('./pages/Dashboard/ClientDetail'))
+const Invitations = lazy(() => import('./pages/Dashboard/Invitations'))
+const Analytics = lazy(() => import('./pages/Dashboard/Analytics'))
+const Questionnaires = lazy(() => import('./pages/Dashboard/Questionnaires'))
+const QuestionBank = lazy(() => import('./pages/Dashboard/QuestionBank'))
+const Settings = lazy(() => import('./pages/Dashboard/Settings'))
+const Admin = lazy(() => import('./pages/Dashboard/Admin'))
+
+function PageLoader() {
+  return (
+    <div className="flex min-h-screen items-center justify-center text-gray-500" role="status">
+      Chargement…
+    </div>
+  )
+}
 
 function App() {
   return (
@@ -41,6 +50,7 @@ function App() {
       <AuthProvider>
         <Router>
           <AppTelemetry />
+          <Suspense fallback={<PageLoader />}>
           <Routes>
           {/* Routes publiques */}
           <Route path="/" element={<Home />} />
@@ -112,6 +122,7 @@ function App() {
           {/* 404 — uniquement pour les routes hors /dashboard */}
           <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <CookieConsentBanner />
         </Router>
       </AuthProvider>

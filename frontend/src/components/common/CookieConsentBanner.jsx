@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { logAdvisorEvent } from '@/services/auditService'
@@ -29,18 +29,11 @@ const persistConsent = (consent) => {
 export default function CookieConsentBanner() {
   const { advisor, updateProfile } = useAuth()
   const { tr } = useLanguage()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(() => readStoredConsent() === null)
   const [showCustomize, setShowCustomize] = useState(false)
-  const [analyticsChecked, setAnalyticsChecked] = useState(false)
-
-  useEffect(() => {
-    const stored = readStoredConsent()
-    if (!stored) {
-      setOpen(true)
-      return
-    }
-    setAnalyticsChecked(Boolean(stored.analytics))
-  }, [])
+  const [analyticsChecked, setAnalyticsChecked] = useState(
+    () => Boolean(readStoredConsent()?.analytics)
+  )
 
   const saveConsent = async (analyticsEnabled, source) => {
     const next = {
