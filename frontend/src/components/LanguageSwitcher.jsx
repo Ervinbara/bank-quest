@@ -13,7 +13,7 @@ export default function LanguageSwitcher({ compact = false }) {
         type="button"
         onClick={() => setLanguage('fr')}
         className={`${compact ? 'px-1.5 py-0.5 text-[11px]' : 'px-2 py-1 text-xs'} font-semibold rounded ${
-          language === 'fr' ? 'bg-emerald-600 text-white' : 'text-gray-600 hover:bg-gray-100'
+          language === 'fr' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'
         }`}
       >
         {t('language.fr', 'FR')}
@@ -22,7 +22,7 @@ export default function LanguageSwitcher({ compact = false }) {
         type="button"
         onClick={() => setLanguage('en')}
         className={`${compact ? 'px-1.5 py-0.5 text-[11px]' : 'px-2 py-1 text-xs'} font-semibold rounded ${
-          language === 'en' ? 'bg-emerald-600 text-white' : 'text-gray-600 hover:bg-gray-100'
+          language === 'en' ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'
         }`}
       >
         {t('language.en', 'EN')}

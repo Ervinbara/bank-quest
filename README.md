@@ -7,7 +7,7 @@
 
 **SaaS de qualification client pour conseillers financiers.** Le conseiller envoie un questionnaire à son client avant le rendez-vous ; FinMate calcule un score, fait ressortir les priorités et prépare la relance.
 
-🔗 **Démo en ligne : [finmate-advisor.vercel.app](https://finmate-advisor.vercel.app)** · [parcours démo en 60 s](https://finmate-advisor.vercel.app/demo)
+🔗 **Démo en ligne : [finmate-advisor.vercel.app](https://finmate-advisor.vercel.app)** · [fiche exemple et questionnaire client](https://finmate-advisor.vercel.app/demo)
 
 ![Page d'accueil FinMate](docs/screenshots/home.png)
 
@@ -21,13 +21,13 @@
 - **Conformité RGPD** : consentements horodatés, journal d'audit, export JSON des données, suppression de compte
 - **PWA installable** et application Android packagée en TWA pour le Play Store
 
-![Démo du parcours conseiller](docs/screenshots/demo.png)
+![Fiche exemple : score, priorités et suivi sur trois rendez-vous](docs/screenshots/demo.png)
 
 ## Stack technique
 
 | Couche | Technologies |
 |---|---|
-| Frontend | React 19, Vite 7, React Router 7, Tailwind CSS |
+| Frontend | React 19, Vite 7, React Router 7, Tailwind CSS, Alegreya Sans auto-hébergée |
 | Backend | Supabase : PostgreSQL, Auth (email + Google OAuth), Row Level Security, Edge Functions (Deno / TypeScript) |
 | Paiement | Stripe Checkout, Customer Portal, webhooks |
 | Email | Mailjet / Brevo (fournisseurs interchangeables) |

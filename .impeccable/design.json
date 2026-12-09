@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T16:34:19.142815+00:00",
+  "title": "Design System: FinMate",
+  "extensions": {
+    "colorMeta": {
+      "cover-deep": {
+        "role": "neutral",
+        "displayName": "Vert couverture profond",
+        "canonical": "oklch(44.1% 0.056 173.2)",
+        "tonalRamp": [
+          "#010f0a",
+          "#122a23",
+          "#2a4940",
+          "#436a5f",
+          "#5f8d7f",
+          "#87afa2",
+          "#afd2c7",
+          "#d9f6ec"
+        ]
+      },
+      "cover": {
+        "role": "neutral",
+        "displayName": "Céladon couverture",
+        "canonical": "oklch(89.8% 0.025 167.0)",
+        "tonalRamp": [
+          "#070d0a",
+          "#1e2723",
+          "#394540",
+          "#56655f",
+          "#75877f",
+          "#99a9a2",
+          "#bfcdc7",
+          "#e6f2ec"
+        ]
+      },
+      "cover-line": {
+        "role": "neutral",
+        "displayName": "Filet de couverture",
+        "canonical": "oklch(83.2% 0.033 166.1)",
+        "tonalRamp": [
+          "#050d0a",
+          "#1c2823",
+          "#36463f",
+          "#52675d",
+          "#71897e",
+          "#95aba1",
+          "#bccec6",
+          "#e3f3eb"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "oklch(97.6% 0.005 165.0)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242525",
+          "#404341",
+          "#5f6260",
+          "#808381",
+          "#a3a6a4",
+          "#c7cac8",
+          "#edefee"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Encre marine",
+        "canonical": "oklch(31.1% 0.063 251.2)",
+        "tonalRamp": [
+          "#030c17",
+          "#172637",
+          "#2f445a",
+          "#4a6480",
+          "#6785a7",
+          "#8da8c6",
+          "#b4cce6",
+          "#ddf1ff"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Encre nuit",
+        "canonical": "oklch(25.9% 0.059 256.3)",
+        "tonalRamp": [
+          "#040b17",
+          "#192637",
+          "#334359",
+          "#4e637f",
+          "#6b84a6",
+          "#91a7c5",
+          "#b7cbe6",
+          "#e0f0ff"
+        ]
+      },
+      "ink-soft": {
+        "role": "primary",
+        "displayName": "Encre adoucie",
+        "canonical": "oklch(38.8% 0.059 248.8)",
+        "tonalRamp": [
+          "#030c16",
+          "#172636",
+          "#2f4459",
+          "#4a647e",
+          "#6786a5",
+          "#8da8c4",
+          "#b4cce5",
+          "#ddf1ff"
+        ]
+      },
+      "band": {
+        "role": "neutral",
+        "displayName": "Bande",
+        "canonical": "oklch(83.6% 0.054 167.4)",
+        "tonalRamp": [
+          "#020f09",
+          "#142a22",
+          "#2c493e",
+          "#466a5c",
+          "#638d7c",
+          "#8aaf9f",
+          "#b2d2c4",
+          "#dbf6ea"
+        ]
+      },
+      "band-soft": {
+        "role": "neutral",
+        "displayName": "Bande pâle",
+        "canonical": "oklch(92.9% 0.020 164.6)",
+        "tonalRamp": [
+          "#080c0a",
+          "#202723",
+          "#3b4540",
+          "#58655f",
+          "#78867f",
+          "#9ca9a2",
+          "#c1ccc7",
+          "#e8f1ec"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Quadrillage",
+        "canonical": "oklch(92.2% 0.018 164.6)",
+        "tonalRamp": [
+          "#080c0a",
+          "#202724",
+          "#3c4440",
+          "#5a645f",
+          "#798680",
+          "#9da8a3",
+          "#c2ccc7",
+          "#e8f1ed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filet pointillé",
+        "canonical": "oklch(76.8% 0.039 166.2)",
+        "tonalRamp": [
+          "#040e09",
+          "#1a2922",
+          "#33473e",
+          "#4f685d",
+          "#6d8a7d",
+          "#92aca0",
+          "#b9cfc5",
+          "#e1f4eb"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Vert feuille",
+        "canonical": "oklch(52.6% 0.083 169.8)",
+        "tonalRamp": [
+          "#001009",
+          "#022d21",
+          "#184c3d",
+          "#306f5b",
+          "#4a927b",
+          "#77b49e",
+          "#a3d6c3",
+          "#cffae9"
+        ]
+      },
+      "tab": {
+        "role": "secondary",
+        "displayName": "Ocre d'intercalaire",
+        "canonical": "oklch(84.3% 0.118 81.9)",
+        "tonalRamp": [
+          "#160700",
+          "#362000",
+          "#593c00",
+          "#7e5a00",
+          "#a57a1b",
+          "#c59f57",
+          "#e5c489",
+          "#ffebba"
+        ]
+      },
+      "tab-deep": {
+        "role": "secondary",
+        "displayName": "Ocre foncé",
+        "canonical": "oklch(79.9% 0.132 79.7)",
+        "tonalRamp": [
+          "#180600",
+          "#391e00",
+          "#5d3a00",
+          "#835800",
+          "#ab7700",
+          "#ca9d4b",
+          "#eac380",
+          "#ffe9b3"
+        ]
+      },
+      "tab-soft": {
+        "role": "secondary",
+        "displayName": "Ocre pâle",
+        "canonical": "oklch(94.5% 0.052 89.0)",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2b2412",
+          "#4a412a",
+          "#6c6043",
+          "#8f815f",
+          "#b0a486",
+          "#d3c8ae",
+          "#f7eed8"
+        ]
+      },
+      "stamp": {
+        "role": "tertiary",
+        "displayName": "Brique de tampon",
+        "canonical": "oklch(54.4% 0.156 38.1)",
+        "tonalRamp": [
+          "#220000",
+          "#480b00",
+          "#722408",
+          "#9f3e1e",
+          "#cd5a35",
+          "#ec8565",
+          "#ffaf93",
+          "#ffdac2"
+        ]
+      },
+      "on-deep-soft": {
+        "role": "neutral",
+        "displayName": "Céladon clair",
+        "canonical": "oklch(91.4% 0.020 164.6)",
+        "tonalRamp": [
+          "#080c0a",
+          "#202723",
+          "#3b4540",
+          "#58655f",
+          "#78867f",
+          "#9ca9a2",
+          "#c1ccc7",
+          "#e8f1ec"
+        ]
+      },
+      "on-deep-rule": {
+        "role": "neutral",
+        "displayName": "Sapin moyen",
+        "canonical": "oklch(58.2% 0.051 171.7)",
+        "tonalRamp": [
+          "#020e0a",
+          "#142a23",
+          "#2c493f",
+          "#466a5e",
+          "#638d7f",
+          "#8aaea2",
+          "#b2d1c6",
+          "#dbf6ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 de l'accueil (44 → 58 → 66 px) ; 38 → 52 px sur la démo."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titres de section et de quatrième de couverture (36 → 46 px, jusqu'à 50 px)."
+      },
+      "figure": {
+        "displayName": "Chiffre",
+        "purpose": "Score de la fiche (64 px) ; prix en 34 px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Intitulés de registre, noms d'offre, sous-titres de fiche."
+      },
+      "lede": {
+        "displayName": "Chapeau",
+        "purpose": "Ledes en encre adoucie, 20-22 px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rangées de registre, tableaux, définitions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pastilles, légendes, compteur du questionnaire."
+      },
+      "stamp": {
+        "displayName": "Tampon",
+        "purpose": "Uniquement le tampon VIGILANCE, en capitales."
+      }
+    },
+    "shadows": [
+      {
+        "name": "page-edge",
+        "value": "0 1px 0 #9dbcae",
+        "purpose": "Tranche sous la double page d'ouverture."
+      },
+      {
+        "name": "tab-lift",
+        "value": "2px 2px 6px -3px rgba(22,50,79,0.4)",
+        "purpose": "Onglet intercalaire vertical sur la tranche."
+      },
+      {
+        "name": "floating",
+        "value": "0 12px 30px -18px rgba(22,50,79,0.45)",
+        "purpose": "Menu mobile déplié."
+      },
+      {
+        "name": "floating-banner",
+        "value": "0 18px 40px -20px rgba(22,50,79,0.5)",
+        "purpose": "Bannière cookies."
+      },
+      {
+        "name": "object",
+        "value": "0 24px 40px -24px rgba(22,50,79,0.6)",
+        "purpose": "Cadre téléphone de la démo."
+      },
+      {
+        "name": "door-tab-active",
+        "value": "inset 0 3px 0 #16324f",
+        "purpose": "Filet encre en haut de l'onglet de porte sélectionné."
+      }
+    ],
+    "motion": [
+      {
+        "name": "carnet-settle",
+        "value": "900ms cubic-bezier(0.16, 1, 0.3, 1) both; rotateY(-7deg) → 0, perspective 1600px, transform-origin left center",
+        "purpose": "Seul mouvement : la page de droite se pose à l'ouverture. Contenu visible dès la première image. Neutralisé sous prefers-reduced-motion."
+      },
+      {
+        "name": "color-transition",
+        "value": "150ms (transition-colors)",
+        "purpose": "Survol des boutons, segments et onglets : couleur seule."
+      },
+      {
+        "name": "quiz-progress",
+        "value": "width 300ms",
+        "purpose": "Barre de progression du questionnaire de démonstration."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "curve-wide",
+        "value": "520px (largeur du conteneur)"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale sur une page du carnet (Voir la fiche exemple).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Voir la fiche exemple <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:10px;background:#16324f;color:#f4f8f6;font-size:21px;font-weight:700;text-decoration:none;transition:background-color .15s;}.ds-btn-primary:hover{background:#0f2440;}.ds-btn-primary:focus-visible{outline:2px solid #16324f;outline-offset:3px;}"
+    },
+    {
+      "name": "Bouton sur fond profond",
+      "kind": "button",
+      "refersTo": "button-on-deep",
+      "description": "Appel en quatrième de couverture, sur le vert profond.",
+      "html": "<div class=\"ds-deep\"><a class=\"ds-btn-deep\" href=\"#\">Créer un compte gratuit</a></div>",
+      "css": ".ds-deep{background:#2f5d50;padding:24px;}.ds-btn-deep{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:10px;background:#f2c46d;color:#16324f;font-size:21px;font-weight:700;text-decoration:none;transition:background-color .15s;}.ds-btn-deep:hover{background:#eab34f;}.ds-btn-deep:focus-visible{outline:2px solid #f2c46d;outline-offset:3px;}"
+    },
+    {
+      "name": "Bouton contour",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Action secondaire en bouton (offres payantes, cookies).",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Choisir Solo</a>",
+      "css": ".ds-btn-outline{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid #16324f;border-radius:10px;color:#16324f;font-size:18px;font-weight:700;text-decoration:none;transition:background-color .15s;}.ds-btn-outline:hover{background:#cfe3da;}.ds-btn-outline:focus-visible{outline:2px solid #16324f;outline-offset:3px;}"
+    },
+    {
+      "name": "Lien texte",
+      "kind": "button",
+      "refersTo": "link-text",
+      "description": "Action secondaire à côté d'un bouton principal.",
+      "html": "<a class=\"ds-link\" href=\"#\">Créer un compte gratuit</a>",
+      "css": ".ds-link{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:44px;color:#16324f;font-size:20px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;}.ds-link:hover{text-decoration-color:#2f7a63;}.ds-link:focus-visible{outline:2px solid #16324f;outline-offset:3px;}"
+    },
+    {
+      "name": "Segments de rendez-vous",
+      "kind": "chip",
+      "refersTo": "segment",
+      "description": "Choix de la date affichée sur la fiche ; le segment pressé est en encre pleine.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-b\">18 janv.</button><button class=\"ds-seg-b\">3 avril</button><button class=\"ds-seg-b\" aria-pressed=\"true\">12 sept.</button></div>",
+      "css": ".ds-seg{display:flex;gap:8px;flex-wrap:wrap;}.ds-seg-b{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid #9dbcae;border-radius:8px;background:transparent;color:#16324f;font-size:18px;font-weight:700;cursor:pointer;transition:border-color .15s,background-color .15s;}.ds-seg-b:hover{border-color:#16324f;}.ds-seg-b[aria-pressed=true]{background:#16324f;border-color:#16324f;color:#f4f8f6;}.ds-seg-b:focus-visible{outline:2px solid #16324f;outline-offset:3px;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "En-tête posé sur la couverture céladon.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">FinMate</a><a class=\"ds-nav-a\" href=\"#\">Comment ça marche</a><a class=\"ds-nav-a\" href=\"#\">Tarifs</a><span class=\"ds-nav-lang\" aria-pressed=\"true\">FR</span><a class=\"ds-nav-cta\" href=\"#\">Créer un compte</a></nav>",
+      "css": ".ds-nav{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:12px;padding:16px 24px;background:#cfe3da;color:#16324f;}.ds-nav-logo{margin-right:auto;font-size:28px;font-weight:900;letter-spacing:-0.02em;color:#16324f;text-decoration:none;}.ds-nav-a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:18px;color:#16324f;text-decoration:none;}.ds-nav-a:hover{text-decoration:underline;text-underline-offset:4px;}.ds-nav-lang{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;}.ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#16324f;color:#f4f8f6;font-size:18px;font-weight:700;text-decoration:none;}.ds-nav-cta:hover{background:#0f2440;}.ds-nav-a:focus-visible{outline:2px solid #16324f;outline-offset:3px;}.ds-nav-cta:focus-visible{outline:2px solid #16324f;outline-offset:3px;}"
+    },
+    {
+      "name": "Registre avec tampon",
+      "kind": "card",
+      "refersTo": "ledger",
+      "description": "Liste datée ouverte par un filet encre de 2 px, rangées en tirets, tampon VIGILANCE en brique.",
+      "html": "<div class=\"ds-page\"><ol class=\"ds-led\"><li><b>12 sept.</b><span><b>60/100</b> · Épargne de précaution</span><span></span></li><li><b>18 janv.</b><span><b>43/100</b> · Budget</span><span class=\"ds-stamp\">Vigilance</span></li></ol></div>",
+      "css": ".ds-page{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;background:#f4f8f6;color:#16324f;padding:24px;border-radius:6px;}.ds-led{list-style:none;margin:0;padding:0;border-top:2px solid #16324f;}.ds-led li{display:grid;grid-template-columns:6rem 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dashed #9dbcae;font-size:18px;}.ds-stamp{display:inline-flex;padding:6px 12px;border:2.5px solid #b8461f;border-radius:50%;color:#b8461f;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-6deg);}"
+    },
+    {
+      "name": "Onglet intercalaire",
+      "kind": "custom",
+      "refersTo": "index-tab",
+      "description": "Onglet ocre sur la tranche de la page, lien vers la fiche exemple.",
+      "html": "<div class=\"ds-tabwrap\"><div class=\"ds-tabpage\"></div><a class=\"ds-tab\" href=\"#\">Fiche exemple</a></div>",
+      "css": ".ds-tabwrap{display:flex;align-items:flex-start;background:#cfe3da;padding:16px;}.ds-tabpage{width:200px;height:220px;background:#f4f8f6;border-radius:6px;}.ds-tab{font-family:'Alegreya Sans',ui-sans-serif,system-ui,sans-serif;margin-top:32px;display:flex;align-items:center;justify-content:center;width:48px;height:160px;writing-mode:vertical-rl;background:#f2c46d;color:#16324f;font-size:16px;font-weight:700;text-decoration:none;border-radius:0 8px 8px 0;box-shadow:2px 2px 6px -3px rgba(22,50,79,.4);}.ds-tab:hover{background:#eab34f;}.ds-tab:focus-visible{outline:2px solid #16324f;outline-offset:3px;}"
+    },
+    {
+      "name": "Point de courbe",
+      "kind": "custom",
+      "refersTo": "curve-point",
+      "description": "Bandes de qualification, seuils en tirets, point actif encre cerclé d'ocre.",
+      "html": "<svg class=\"ds-curve\" width=\"280\" height=\"160\" viewBox=\"0 0 280 160\" role=\"img\" aria-label=\"Courbe\"><rect x=\"20\" y=\"10\" width=\"240\" height=\"37\" fill=\"#a8d5c2\"/><rect x=\"20\" y=\"47\" width=\"240\" height=\"38\" fill=\"#dcece4\"/><rect x=\"20\" y=\"85\" width=\"240\" height=\"65\" fill=\"#f4f8f6\"/><g stroke=\"#2f7a63\" stroke-dasharray=\"5 5\" stroke-width=\"1.25\"><line x1=\"20\" x2=\"260\" y1=\"47\" y2=\"47\"/><line x1=\"20\" x2=\"260\" y1=\"85\" y2=\"85\"/></g><polyline points=\"50,110 140,72 230,60\" fill=\"none\" stroke=\"#16324f\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"110\" r=\"6.5\" fill=\"#16324f\" stroke=\"#f4f8f6\" stroke-width=\"3\"/><circle cx=\"140\" cy=\"72\" r=\"6.5\" fill=\"#16324f\" stroke=\"#f4f8f6\" stroke-width=\"3\"/><circle cx=\"230\" cy=\"60\" r=\"9\" fill=\"#16324f\" stroke=\"#f2c46d\" stroke-width=\"4\"/></svg>",
+      "css": ".ds-curve{display:block;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le carnet de suivi",
+    "overview": "Chaque client de l'adhérent a son carnet : une couverture en carton céladon, des pages intérieures blanc cassé froid, des courbes de référence avec leur zone normale, un point par rendez-vous, des lignes de registre pointillées et un tampon encreur quand il faut être vigilant. C'est la transposition adulte du carnet de santé : on n'y lit pas une promesse, on y lit la fiche elle-même, datée et suivie dans le temps.\n\nLe système est plat, imprimé, sobre. La profondeur vient de l'emboîtement des matières (fond vert profond, couverture céladon, pages claires), pas des ombres. La densité est celle d'un document de travail lisible : corps de texte à 18-22 px, filets encre de 2 px pour ouvrir chaque registre, rangées séparées par des tirets. Les couleurs vives sont rares et chacune a un seul emploi : l'ocre signale l'onglet et le point actif, la brique signale la vigilance et rien d'autre.\n\nPérimètre actuel : les pages publiques (accueil `/`, démonstration `/demo`, bannière cookies). Le tableau de bord conseiller, les pages d'authentification et le questionnaire client utilisent encore l'ancien style émeraude (`index.css` : `.btn-primary` en dégradé, `.surface-glass`, `--fm-*`) ; ils sont prévus pour une refonte ultérieure dans ce système et ne doivent pas servir de référence.",
+    "keyCharacteristics": [
+      "Trois matières emboîtées : fond vert profond, couverture céladon arrondie, pages claires presque carrées.",
+      "Encre marine unique pour le texte, les filets, les boutons pleins et la courbe.",
+      "Registres : filet encre de 2 px en tête, rangées séparées par des tirets.",
+      "Une seule famille, Alegreya Sans, Black pour les titres.",
+      "Brique réservée à la vigilance ; ocre réservé à l'onglet, au point actif et à l'appel sur fond profond.",
+      "Un seul mouvement : la page de droite se pose à l'ouverture."
+    ],
+    "rules": [
+      {
+        "name": "La règle du tampon",
+        "body": "La brique (#b8461f) ne sert qu'à la vigilance : le tampon et la cellule d'une réponse notée 1/5. Jamais pour un bouton, un lien, une erreur de formulaire ni une décoration.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle de l'intercalaire",
+        "body": "L'ocre marque ce qui est actif ou à saisir : l'onglet, le point du rendez-vous affiché, l'appel sur fond profond. Un seul élément ocre par zone.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle de la famille unique",
+        "body": "Alegreya Sans partout sur les pages carnet, y compris dans le SVG de la courbe. Pas de seconde famille, pas de police système en titre.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle des graisses chargées",
+        "body": "N'utiliser que 400, 500, 700 et 900. Une autre graisse (600 notamment) est synthétisée par le navigateur.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle du papier posé",
+        "body": "Rien ne flotte dans le carnet. Une ombre n'existe que pour un élément qui le recouvre (menu, bannière) ou qui en dépasse (onglet, téléphone), et elle reste diffuse et teintée d'encre.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** poser chaque écran public dans l'enveloppe fond profond → couverture céladon (20 px) → pages (#f4f8f6, 6 px).",
+      "**Do** ouvrir chaque liste par un filet encre de 2 px et séparer les rangées par des tirets #9dbcae.",
+      "**Do** réserver la brique (#b8461f) au tampon VIGILANCE et aux réponses 1/5.",
+      "**Do** marquer le point de rendez-vous actif par un disque encre cerné d'ocre.",
+      "**Do** reprendre exactement les libellés du produit : Excellent niveau (≥ 75), Bon potentiel (≥ 50), Priorité d'accompagnement.",
+      "**Do** garder toutes les cibles tactiles à 44 px minimum.",
+      "**Do** étiqueter « Client fictif » toute donnée de démonstration.",
+      "**Do** utiliser les tokens `carnet-*` plutôt que des hex en dur."
+    ],
+    "donts": [
+      "**Don't** utiliser de dégradés, de verre dépoli (`backdrop-filter`), de blobs ni d'ombres décoratives sur les pages.",
+      "**Don't** utiliser de bordure latérale colorée comme accent de carte ; l'onglet intercalaire ocre est un objet du carnet, pas un liseré.",
+      "**Don't** utiliser d'emoji, d'icônes décoratives ni de surtitres (« kickers ») au-dessus des titres.",
+      "**Don't** passer la page en crème ni ajouter des pastels hors palette.",
+      "**Don't** ajouter un second mouvement d'entrée ; la page qui se pose reste le seul.",
+      "**Don't** utiliser l'ancien style émeraude (`.btn-primary` en dégradé, `.surface-glass`, `--fm-*`) sur une surface carnet.",
+      "**Don't** charger ou appeler une graisse d'Alegreya Sans autre que 400, 500, 700, 900."
+    ]
+  }
+}

@@ -11,3 +11,10 @@ frontend/android-twa/local.properties
 frontend/android-twa/key.properties
 frontend/android-twa/*.keystore
 frontend/android-twa/*.jks
+
+# Impeccable : fichiers de travail (captures, esquisses, cache)
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/sketches/

@@ -67,38 +67,38 @@ export default function CookieConsentBanner() {
     () =>
       analyticsChecked
         ? tr('Cookies analytiques actifs', 'Analytics cookies enabled')
-        : tr('Cookies analytiques desactives', 'Analytics cookies disabled'),
+        : tr('Cookies analytiques désactivés', 'Analytics cookies disabled'),
     [analyticsChecked, tr]
   )
 
   if (!open) return null
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[70] p-3 sm:p-4">
-      <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white shadow-2xl p-4 sm:p-5">
+    <div className="fixed inset-x-0 bottom-0 z-[70] p-3 font-carnet selection:bg-carnet-tab sm:p-4">
+      <div className="mx-auto max-w-3xl rounded-xl border border-carnet-rule bg-carnet-page p-4 text-carnet-ink shadow-[0_18px_40px_-20px_rgba(22,50,79,0.5)] sm:p-5">
         <div className="flex flex-col gap-3">
           <div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+            <h3 className="text-base font-bold sm:text-lg">
               {tr('Gestion des cookies', 'Cookie settings')}
             </h3>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="mt-1 text-sm text-carnet-ink-soft sm:text-base">
               {tr(
-                'Nous utilisons des cookies strictement necessaires et, avec votre accord, des cookies analytiques pour ameliorer FinMate.',
+                'Nous utilisons des cookies strictement nécessaires et, avec votre accord, des cookies analytiques pour améliorer FinMate.',
                 'We use strictly necessary cookies and, with your consent, analytics cookies to improve FinMate.'
               )}
             </p>
-            <p className="text-xs text-slate-500 mt-2">{consentSummary}</p>
+            <p className="mt-2 text-sm text-carnet-ink-soft">{consentSummary}</p>
           </div>
 
           {showCustomize ? (
-            <label className="flex items-start gap-3 rounded-lg border border-slate-200 px-3 py-2">
+            <label className="flex items-start gap-3 rounded-lg border border-carnet-rule bg-white px-3 py-2">
               <input
                 type="checkbox"
                 checked={analyticsChecked}
                 onChange={(event) => setAnalyticsChecked(event.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-1 h-4 w-4 rounded border-carnet-rule accent-carnet-ink"
               />
-              <span className="text-sm text-slate-700">
+              <span className="text-sm text-carnet-ink">
                 {tr(
                   "Autoriser les cookies analytiques (mesure d'utilisation)",
                   'Allow analytics cookies (usage measurement)'
@@ -111,14 +111,14 @@ export default function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => saveConsent(false, 'essential_only')}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="min-h-11 rounded-lg border-2 border-carnet-ink px-4 text-sm font-bold hover:bg-carnet-cover"
             >
-              {tr('Uniquement necessaires', 'Necessary only')}
+              {tr('Uniquement nécessaires', 'Necessary only')}
             </button>
             <button
               type="button"
               onClick={() => saveConsent(true, 'accept_all')}
-              className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="min-h-11 rounded-lg border-2 border-carnet-ink bg-carnet-ink px-4 text-sm font-bold text-carnet-page hover:bg-[#0f2440]"
             >
               {tr('Tout accepter', 'Accept all')}
             </button>
@@ -131,7 +131,7 @@ export default function CookieConsentBanner() {
                 }
                 void saveConsent(analyticsChecked, 'customize')
               }}
-              className="rounded-lg border border-emerald-300 px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+              className="min-h-11 rounded-lg px-4 text-sm font-bold underline underline-offset-4 hover:bg-carnet-cover"
             >
               {showCustomize ? tr('Enregistrer mes choix', 'Save my choices') : tr('Personnaliser', 'Customize')}
             </button>

@@ -3,40 +3,12 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import { Loader2, CheckCircle2, AlertTriangle } from 'lucide-react'
 import { clientQuizQuestions } from '@/data/clientQuizQuestions'
 import { getQuizClient, getQuizClientByToken, submitClientQuizResult } from '@/services/clientService'
+import { buildInsights } from '@/lib/quizInsights'
 
 const getScoreTheme = (score) => {
   if (score >= 75) return { color: 'text-green-600', label: 'Excellent niveau' }
   if (score >= 50) return { color: 'text-amber-600', label: 'Bon potentiel' }
   return { color: 'text-red-600', label: 'Priorite d accompagnement' }
-}
-
-const buildInsights = (questions, answersByQuestionId) => {
-  const conceptAverages = questions.map((question) => {
-    const points = answersByQuestionId[question.id] || 0
-    return { concept: question.concept, points }
-  })
-
-  const strengths = conceptAverages
-    .filter((item) => item.points >= 4)
-    .sort((a, b) => b.points - a.points)
-    .map((item) => item.concept)
-
-  const weaknesses = conceptAverages
-    .filter((item) => item.points <= 2)
-    .sort((a, b) => a.points - b.points)
-    .map((item) => item.concept)
-
-  const fallbackSorted = [...conceptAverages].sort((a, b) => b.points - a.points)
-  const finalStrengths = strengths.length > 0 ? strengths.slice(0, 3) : fallbackSorted.slice(0, 2).map((item) => item.concept)
-  const finalWeaknesses =
-    weaknesses.length > 0
-      ? weaknesses.slice(0, 3)
-      : [...fallbackSorted].reverse().slice(0, 2).map((item) => item.concept)
-
-  return {
-    strengths: Array.from(new Set(finalStrengths)),
-    weaknesses: Array.from(new Set(finalWeaknesses))
-  }
 }
 
 const getProgressStorageKey = (clientId, token) => `finmate-quiz-progress:${clientId}:${token}`

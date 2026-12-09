@@ -1,195 +1,272 @@
-import { useEffect, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import BankQuestGame from '@/components/Game/BankQuestGame'
+import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
+import Header from '@/components/Layout/Header'
+import CarnetCurve from '@/components/Carnet/CarnetCurve'
+import Stamp from '@/components/Carnet/Stamp'
+import useDemoMeetings, { resultForAnswers } from '@/components/Carnet/useDemoMeetings'
 import { useLanguage } from '@/contexts/LanguageContext'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
-import { CheckCircle2, ClipboardList, Target, TrendingUp, ArrowRight } from 'lucide-react'
+import { demoClient, demoQuestions, qualificationFor, recommendationsFor } from '@/data/demoCarnet'
 
-export default function Demo() {
-  const { t, tr } = useLanguage()
-  const [demoResult, setDemoResult] = useState(null)
-  const resultRef = useRef(null)
+const DOORS = ['record', 'client']
 
-  useEffect(() => {
-    if (demoResult && resultRef.current) {
-      resultRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }, [demoResult])
+function DoorTabs({ door, onChange, tr }) {
+  const labels = {
+    record: tr('Ce que vous recevez', 'What you receive'),
+    client: tr('Ce que vit votre client', 'What your client sees')
+  }
+  const onKeyDown = (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    const next = DOORS[(DOORS.indexOf(door) + 1) % DOORS.length]
+    onChange(next)
+    document.getElementById(`porte-${next}`)?.focus()
+  }
+  return (
+    <div role="tablist" aria-label={tr('Deux façons de voir la démo', 'Two ways to see the demo')} className="flex gap-2 px-3 sm:px-6 lg:px-10" onKeyDown={onKeyDown}>
+      {DOORS.map((id) => {
+        const active = door === id
+        return (
+          <button
+            key={id}
+            id={`porte-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            aria-controls={active ? `panneau-${id}` : undefined}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(id)}
+            className={`min-h-12 rounded-t-lg px-5 text-lg font-bold transition-colors sm:px-7 sm:text-xl ${
+              active ? 'bg-carnet-page text-carnet-ink shadow-[inset_0_3px_0_#16324f]' : 'bg-[#b5cfc3] text-carnet-ink-soft hover:bg-carnet-tab hover:text-carnet-ink'
+            }`}
+          >
+            {labels[id]}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
-  const normalizedScore = typeof demoResult?.score === 'number' ? Math.max(0, Math.min(100, demoResult.score)) : null
-  const profileLabel =
-    normalizedScore === null
-      ? null
-      : normalizedScore >= 75
-        ? tr('Prioritaire: client prêt à avancer', 'Priority: client ready to move forward')
-        : normalizedScore >= 50
-          ? tr('Potentiel: à structurer en rendez-vous', 'Potential: to structure during the meeting')
-          : tr('À accompagner: besoins fondamentaux à cadrer', 'To support: foundational needs to frame')
-  const nextActions =
-    normalizedScore === null
-      ? []
-      : normalizedScore >= 75
-        ? [
-            tr('Proposer une stratégie patrimoniale et plan d’exécution.', 'Propose a wealth strategy and execution plan.'),
-            tr('Planifier un second rendez-vous de concrétisation.', 'Schedule a second execution-focused meeting.')
-          ]
-        : normalizedScore >= 50
-          ? [
-              tr('Concentrer le RDV sur 2 priorités concrètes.', 'Focus the meeting on 2 concrete priorities.'),
-              tr('Envoyer un questionnaire de suivi sous 15 jours.', 'Send a follow-up questionnaire within 15 days.')
-            ]
-          : [
-              tr('Reprendre les bases budget/épargne avec plan simple.', 'Review budget/savings fundamentals with a simple plan.'),
-              tr('Mettre en place une relance pédagogique à 30 jours.', 'Set a 30-day educational follow-up.')
-            ]
+function ClientRecord({ client, meetings, selectedIndex, onSelect, tr, pick }) {
+  const meeting = meetings[selectedIndex]
+  const { result } = meeting
+  const recommendations = recommendationsFor(result.score, result.weaknesses)
+  const bandLabels = {
+    ready: tr('Excellent niveau', 'Excellent level'),
+    potential: tr('Bon potentiel', 'Good potential'),
+    foundations: tr('Priorité d’accompagnement', 'Support priority')
+  }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm sticky top-0 z-50">
-        <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
-          <div className="flex justify-between items-center gap-2 min-w-0">
-            <Link to="/" className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-              <span className="text-2xl sm:text-3xl max-[420px]:hidden">FM</span>
-              <span className="text-xl sm:text-2xl font-bold gradient-text truncate">FinMate</span>
-            </Link>
-            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-              <LanguageSwitcher compact />
-              <Link to="/" className="text-sm sm:text-base text-gray-600 hover:text-emerald-700 font-medium whitespace-nowrap max-[520px]:hidden">
-                {t('header.backHome', 'Back to home')}
-              </Link>
-            </div>
+    <div className="grid lg:grid-cols-2">
+      <div className="px-6 pb-10 pt-8 sm:px-10 lg:px-14 lg:pb-14">
+        <fieldset>
+          <legend className="text-lg text-carnet-ink-soft">{tr('Rendez-vous', 'Meeting')}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {meetings.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={index === selectedIndex}
+                onClick={() => onSelect(index)}
+                className={`min-h-11 rounded-lg border-2 px-4 text-lg font-bold transition-colors ${
+                  index === selectedIndex ? 'border-carnet-ink bg-carnet-ink text-carnet-page' : 'border-carnet-rule hover:border-carnet-ink'
+                }`}
+              >
+                {pick(item.date)}
+              </button>
+            ))}
           </div>
-        </nav>
-      </header>
+        </fieldset>
 
-      <div className="py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="mb-8">
-            <div className="bg-white border border-emerald-100 rounded-2xl shadow-sm p-5 sm:p-6 mb-6">
-              <div className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 mb-3">
-                {tr('Démo conseiller financier', 'Financial advisor demo')}
-              </div>
-              <h1 className="text-2xl sm:text-4xl font-bold gradient-text mb-3">
-                {tr('En 60 secondes: de la réponse client au plan de rendez-vous', 'In 60 seconds: from client answers to a meeting plan')}
-              </h1>
-              <p className="text-sm sm:text-lg text-gray-600">
-                {tr(
-                  'Cette démo montre exactement ce que vous obtenez: qualification automatique, priorités d’entretien et actions de relance.',
-                  'This demo shows exactly what you get: automatic qualification, meeting priorities, and follow-up actions.'
-                )}
-              </p>
-            </div>
+        <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-2 border-t-2 border-carnet-ink pt-6" aria-live="polite">
+          <p className="text-[64px] font-black leading-none tabular-nums tracking-[-0.02em]">
+            {result.score}
+            <span className="text-[28px] font-bold text-carnet-ink-soft">/100</span>
+          </p>
+          <p className="pb-2 text-2xl font-bold">{pick(qualificationFor(result.score))}</p>
+        </div>
 
-            <div className="grid md:grid-cols-3 gap-3 sm:gap-4 mb-6">
-              <div className="bg-white rounded-xl border border-slate-200 p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <ClipboardList className="w-4 h-4 text-emerald-600" />
-                  <p className="text-sm font-bold text-slate-900">{tr('Étape 1', 'Step 1')}</p>
-                </div>
-                <p className="text-sm text-slate-700">
-                  {tr('Le client répond à quelques questions ciblées avant le RDV.', 'The client answers focused questions before the meeting.')}
-                </p>
-              </div>
-              <div className="bg-white rounded-xl border border-slate-200 p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Target className="w-4 h-4 text-emerald-600" />
-                  <p className="text-sm font-bold text-slate-900">{tr('Étape 2', 'Step 2')}</p>
-                </div>
-                <p className="text-sm text-slate-700">
-                  {tr('FinMate calcule un score et identifie les priorités commerciales.', 'FinMate calculates a score and identifies sales priorities.')}
-                </p>
-              </div>
-              <div className="bg-white rounded-xl border border-slate-200 p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <TrendingUp className="w-4 h-4 text-emerald-600" />
-                  <p className="text-sm font-bold text-slate-900">{tr('Étape 3', 'Step 3')}</p>
-                </div>
-                <p className="text-sm text-slate-700">
-                  {tr('Vous repartez avec un plan d’action clair et une relance planifiée.', 'You leave with a clear action plan and a scheduled follow-up.')}
-                </p>
-              </div>
-            </div>
-          </div>
+        <h3 className="mt-8 text-xl font-black">{tr('Priorités du rendez-vous', 'Meeting priorities')}</h3>
+        <ol className="mt-3 space-y-2">
+          {result.weaknessLabels.map((label, index) => (
+            <li key={label.fr} className="flex items-baseline gap-3 text-xl">
+              <span className="font-black text-carnet-leaf">{index + 1}</span>
+              <span className="font-bold">{pick(label)}</span>
+            </li>
+          ))}
+        </ol>
 
-          <div className="bg-gradient-to-r from-emerald-600 to-teal-500 rounded-2xl p-4 sm:p-5 mb-6 text-white">
-            <p className="font-bold mb-1">{tr('Contexte client simulé', 'Simulated client context')}</p>
-            <p className="text-sm text-emerald-50">
-              {tr(
-                'Profil: actif 30-45 ans, revenus stables, questions sur épargne, fiscalité et préparation long terme.',
-                'Profile: 30-45 active client, stable income, questions about savings, taxation, and long-term planning.'
-              )}
+        <h3 className="mt-7 text-xl font-black">{tr('Points d’appui', 'Strengths')}</h3>
+        <p className="mt-2 text-xl text-carnet-ink-soft">{result.strengthLabels.map(pick).join(', ')}</p>
+
+        {result.vigilance.length > 0 ? (
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Stamp>{tr('Vigilance', 'Watch')}</Stamp>
+            <p className="text-xl">
+              {tr('Réponse la plus basse sur', 'Lowest answer on')} <span className="font-bold">{result.vigilanceLabels.map(pick).join(', ')}</span>
             </p>
           </div>
+        ) : null}
 
-          <BankQuestGame
-            theme="blue"
-            onComplete={(data) => {
-              const score = Number.isFinite(data?.score) ? data.score : 0
-              const concepts = Array.isArray(data?.concepts) ? data.concepts : []
-              setDemoResult({ score, concepts })
-            }}
-          />
+        <h3 className="mt-8 text-xl font-black">{tr('Recommandations', 'Recommendations')}</h3>
+        <ul className="mt-2 border-t border-carnet-rule">
+          {recommendations.map((item) => (
+            <li key={item.fr} className="border-b border-dashed border-carnet-rule py-3 text-lg leading-snug">
+              {pick(item)}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-          {demoResult && (
-            <section ref={resultRef} className="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4 flex-wrap mb-4">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-emerald-600 font-bold">
-                    {tr('Restitution conseiller', 'Advisor recap')}
-                  </p>
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                    {tr('Ce que vous obtenez immédiatement après le questionnaire', 'What you get immediately after the questionnaire')}
-                  </h2>
-                </div>
-                <div className="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-100">
-                  <p className="text-xs text-emerald-700 font-semibold">{tr('Score client', 'Client score')}</p>
-                  <p className="text-xl font-extrabold text-emerald-700">{normalizedScore}/100</p>
-                </div>
+      <div className="border-t-2 border-carnet-cover-line px-6 pb-10 pt-8 sm:px-10 lg:border-l-2 lg:border-t-0 lg:px-12 lg:pb-14">
+        <h3 className="text-xl font-black">{tr('Progression', 'Progress')}</h3>
+        <CarnetCurve
+          className="mt-2"
+          title={tr(`Progression du score de ${client.name}`, `${client.name} score progress`)}
+          points={meetings.map((item) => ({ label: pick(item.date), score: item.result.score }))}
+          activeIndex={selectedIndex}
+          bandLabels={bandLabels}
+        />
+        <h3 className="mt-6 text-xl font-black">
+          {meeting.id === 'today' ? tr('Vos réponses du jour', 'Your answers today') : `${tr('Réponses du', 'Answers on')} ${pick(meeting.date)}`}
+        </h3>
+        <table className="mt-3 w-full border-t-2 border-carnet-ink text-left text-lg">
+          <caption className="sr-only">{tr('Réponses détaillées, notées de 1 à 5', 'Detailed answers, scored 1 to 5')}</caption>
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">{tr('Thème', 'Topic')}</th>
+              <th scope="col">{tr('Réponse', 'Answer')}</th>
+              <th scope="col">{tr('Points', 'Points')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {demoQuestions.map((question) => {
+              const points = meeting.answers[question.id]
+              const weak = points <= 2
+              return (
+                <tr key={question.id} className="border-b border-dashed border-carnet-rule align-baseline">
+                  <th scope="row" className={`py-2.5 pr-3 font-normal ${weak ? 'font-bold' : ''}`}>
+                    {pick(question.concept)}
+                  </th>
+                  <td className="py-2.5 pr-3 text-carnet-ink-soft">{pick(question.options[points - 1])}</td>
+                  <td className={`whitespace-nowrap py-2.5 text-right font-bold tabular-nums ${points === 1 ? 'text-carnet-stamp' : ''}`}>{points}/5</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
+function ClientQuestionnaire({ onDone, tr, pick }) {
+  const [index, setIndex] = useState(0)
+  const [answers, setAnswers] = useState({})
+  const question = demoQuestions[index]
+  const finished = index >= demoQuestions.length
+  const clientResult = useMemo(() => (finished ? resultForAnswers(answers) : null), [finished, answers])
+
+  const choose = (points) => {
+    setAnswers((current) => ({ ...current, [question.id]: points }))
+    setIndex((current) => current + 1)
+  }
+
+  return (
+    <div className="grid gap-10 px-6 pb-12 pt-8 sm:px-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:px-14 lg:pb-16">
+      <div className="max-w-[36rem]">
+        <h3 className="text-[30px] font-black leading-tight tracking-[-0.01em]">
+          {tr('Votre client reçoit un lien et répond depuis son téléphone.', 'Your client gets a link and answers from their phone.')}
+        </h3>
+        <p className="mt-4 text-xl leading-relaxed text-carnet-ink-soft">
+          {tr(
+            'Ce sont les huit questions du questionnaire par défaut, notées de 1 à 5. Répondez comme le ferait un client : à la fin, FinMate calcule sa fiche avec le même calcul que dans le produit.',
+            'These are the eight questions of the default questionnaire, scored 1 to 5. Answer as a client would: at the end, FinMate builds the record with the same calculation as the product.'
+          )}
+        </p>
+        <p className="mt-4 text-lg text-carnet-ink-soft">{tr('Rien n’est enregistré : vos réponses restent dans cette page.', 'Nothing is saved: your answers stay on this page.')}</p>
+        <p className="mt-4 text-lg text-carnet-ink-soft">{tr('Aperçu simplifié du parcours client : l’écran réel suit la charte de FinMate.', 'Simplified preview of the client flow: the real screen uses FinMate’s own styling.')}</p>
+      </div>
+
+      <div className="mx-auto w-full max-w-[360px] rounded-[38px] bg-carnet-ink p-3 shadow-[0_24px_40px_-24px_rgba(22,50,79,0.6)]">
+        <div className="flex min-h-[600px] flex-col rounded-[28px] bg-white px-5 pb-6 pt-7">
+          <p className="text-center text-base font-bold">FinMate</p>
+          {finished ? (
+            <div className="mt-6 flex flex-1 flex-col">
+              <p className="text-xl font-black leading-snug">{tr('Merci, vos résultats ont été enregistrés.', 'Thank you, your results have been saved.')}</p>
+              <p className="mt-4 text-base text-carnet-ink-soft">{tr('Score global', 'Overall score')}</p>
+              <p className="text-[40px] font-black leading-none tabular-nums">
+                {clientResult.score}
+                <span className="text-xl font-bold text-carnet-ink-soft">/100</span>
+              </p>
+              <p className="mt-1 text-lg font-bold">{pick(qualificationFor(clientResult.score))}</p>
+              <p className="mt-4 text-base text-carnet-ink-soft">{tr('Points forts', 'Strengths')}</p>
+              <p className="text-base">{clientResult.strengthLabels.map(pick).join(', ') || '—'}</p>
+              <p className="mt-3 text-base text-carnet-ink-soft">{tr('Points à renforcer', 'Areas to improve')}</p>
+              <p className="text-base">{clientResult.weaknessLabels.map(pick).join(', ') || '—'}</p>
+              <div className="mt-auto space-y-2 pt-5">
+                <button
+                  type="button"
+                  onClick={() => onDone(answers)}
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-carnet-ink px-4 text-lg font-bold text-carnet-page hover:bg-[#0f2440]"
+                >
+                  {tr('Fiche du conseiller', 'Advisor’s record')}
+                  <ArrowRight className="h-5 w-5" aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAnswers({})
+                    setIndex(0)
+                  }}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 text-lg font-bold"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden />
+                  {tr('Recommencer', 'Start over')}
+                </button>
               </div>
-
-              <div className="grid md:grid-cols-3 gap-4 mb-5">
-                <div className="rounded-xl border border-slate-200 p-4">
-                  <p className="text-xs uppercase text-slate-500 font-semibold mb-1">{tr('Qualification', 'Qualification')}</p>
-                  <p className="text-sm font-bold text-slate-900">{profileLabel}</p>
-                </div>
-                <div className="rounded-xl border border-slate-200 p-4">
-                  <p className="text-xs uppercase text-slate-500 font-semibold mb-1">{tr('Priorités de RDV', 'Meeting priorities')}</p>
-                  <p className="text-sm text-slate-800">
-                    {demoResult.concepts?.length > 0
-                      ? demoResult.concepts.slice(0, 3).join(' • ')
-                      : tr('Priorités automatiquement extraites des réponses.', 'Priorities automatically extracted from answers.')}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-slate-200 p-4">
-                  <p className="text-xs uppercase text-slate-500 font-semibold mb-1">{tr('Relance intelligente', 'Smart follow-up')}</p>
-                  <p className="text-sm text-slate-800">
-                    {tr('Suivi déclenché selon score et évolution au prochain questionnaire.', 'Follow-up triggered based on score and progress on next questionnaire.')}
-                  </p>
-                </div>
+            </div>
+          ) : (
+            <div className="mt-6 flex flex-1 flex-col">
+              <div className="flex items-center justify-between text-base text-carnet-ink-soft">
+                <span>
+                  {tr('Question', 'Question')} {index + 1} {tr('sur', 'of')} {demoQuestions.length}
+                </span>
+                {index > 0 ? (
+                  <button type="button" onClick={() => setIndex((current) => current - 1)} className="inline-flex min-h-11 items-center gap-1 font-bold text-carnet-ink">
+                    <ArrowLeft className="h-4 w-4" aria-hidden />
+                    {tr('Retour', 'Back')}
+                  </button>
+                ) : null}
               </div>
-
-              <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4 mb-5">
-                <p className="text-sm font-bold text-emerald-900 mb-2">{tr('Actions recommandées', 'Recommended actions')}</p>
-                <ul className="space-y-2">
-                  {nextActions.map((action) => (
-                    <li key={action} className="text-sm text-emerald-900 flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
-                      <span>{action}</span>
+              <div className="mt-1 h-1.5 rounded-full bg-carnet-band-soft" aria-hidden>
+                <div className="h-full rounded-full bg-carnet-leaf transition-[width] duration-300" style={{ width: `${(index / demoQuestions.length) * 100}%` }} />
+              </div>
+              <p className="mt-6 text-[22px] font-bold leading-snug" id="question-courante">
+                {pick(question.prompt)}
+              </p>
+              <ul className="mt-5 space-y-2" aria-labelledby="question-courante">
+                {question.options.map((option, optionIndex) => {
+                  const points = optionIndex + 1
+                  const selected = answers[question.id] === points
+                  return (
+                    <li key={option.fr}>
+                      <button
+                        type="button"
+                        onClick={() => choose(points)}
+                        className={`min-h-12 w-full rounded-xl border-2 px-4 text-left text-lg transition-colors ${
+                          selected ? 'border-carnet-ink bg-carnet-cover font-bold' : 'border-carnet-grid hover:border-carnet-ink'
+                        }`}
+                      >
+                        {pick(option)}
+                      </button>
                     </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link to="/auth/register" className="btn-primary px-5 py-2.5 inline-flex items-center justify-center gap-2">
-                  {tr('Créer mon compte et lancer un vrai client', 'Create my account and launch a real client')}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link to="/auth/login" className="btn-secondary px-5 py-2.5 inline-flex items-center justify-center">
-                  {tr('Ouvrir mon tableau de bord', 'Open my dashboard')}
-                </Link>
-              </div>
-            </section>
+                  )
+                })}
+              </ul>
+            </div>
           )}
         </div>
       </div>
@@ -197,3 +274,113 @@ export default function Demo() {
   )
 }
 
+export default function Demo() {
+  const { language, tr } = useLanguage()
+  const pick = (value) => value?.[language] || value?.fr || ''
+  const [door, setDoor] = useState('record')
+  const [visitorAnswers, setVisitorAnswers] = useState(null)
+  const [clientId, setClientId] = useState('julie')
+  const [selectedIndex, setSelectedIndex] = useState(demoClient.meetings.length - 1)
+  const panelRef = useRef(null)
+
+  const visitorClient = useMemo(
+    () =>
+      visitorAnswers
+        ? {
+            name: tr('Votre test', 'Your test'),
+            meetings: [{ id: 'today', date: { fr: 'Aujourd’hui', en: 'Today' }, answers: visitorAnswers }]
+          }
+        : null,
+    [visitorAnswers, tr]
+  )
+  const client = clientId === 'visitor' && visitorClient ? visitorClient : demoClient
+  const meetings = useDemoMeetings(client.meetings)
+  const safeIndex = Math.min(selectedIndex, meetings.length - 1)
+
+  const showVisitorRecord = (answers) => {
+    setVisitorAnswers(answers)
+    setClientId('visitor')
+    setSelectedIndex(0)
+    setDoor('record')
+    panelRef.current?.scrollIntoView({ block: 'start' })
+  }
+
+  return (
+    <div className="carnet min-h-screen bg-carnet-deep p-2 font-carnet text-carnet-ink sm:p-5">
+      <div className="mx-auto max-w-[1400px] rounded-[20px] bg-carnet-cover pb-3 sm:pb-6">
+        <Header />
+        <main>
+          <section className="mx-3 rounded-md bg-carnet-page px-6 py-10 sm:mx-6 sm:px-10 lg:mx-10 lg:px-14 lg:py-12" aria-labelledby="titre-demo">
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-3">
+              <h1 id="titre-demo" className="text-balance text-[38px] font-black leading-[1.05] tracking-[-0.02em] sm:text-[52px]">
+                {clientId === 'visitor' && visitorClient
+                  ? tr('La fiche générée à partir de vos réponses.', 'The record generated from your answers.')
+                  : tr(`La fiche de ${demoClient.name}, ${demoClient.age} ans.`, `${demoClient.name}'s record, ${demoClient.age}.`)}
+              </h1>
+              {clientId === 'julie' ? <span className="rounded-full bg-carnet-tab-soft px-3 py-0.5 text-lg font-medium">{tr('Client fictif', 'Fictional client')}</span> : null}
+            </div>
+            <p className="mt-4 max-w-[46rem] text-xl leading-relaxed text-carnet-ink-soft">
+              {clientId === 'visitor' && visitorClient
+                ? tr('Même calcul que dans FinMate : score sur 100, priorités à partir des réponses les plus basses, recommandations.', 'Same calculation as in FinMate: score out of 100, priorities from the lowest answers, recommendations.')
+                : pick(demoClient.context) +
+                  ' ' +
+                  tr('Trois rendez-vous en neuf mois : choisissez une date pour revoir la fiche de ce jour-là.', 'Three meetings in nine months: pick a date to see that day’s record.')}
+            </p>
+            {visitorClient ? (
+              <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={tr('Fiche affichée', 'Record shown')}>
+                {[
+                  { id: 'julie', label: `${demoClient.name} (${tr('fictive', 'fictional')})` },
+                  { id: 'visitor', label: tr('Vos réponses', 'Your answers') }
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={clientId === item.id}
+                    onClick={() => {
+                      setClientId(item.id)
+                      setSelectedIndex(item.id === 'julie' ? demoClient.meetings.length - 1 : 0)
+                    }}
+                    className={`min-h-11 rounded-lg border-2 px-4 text-lg font-bold ${clientId === item.id ? 'border-carnet-ink bg-carnet-ink text-carnet-page' : 'border-carnet-rule hover:border-carnet-ink'}`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </section>
+
+          <div ref={panelRef} className="mt-6 scroll-mt-4">
+            <DoorTabs door={door} onChange={setDoor} tr={tr} />
+            <section
+              id={`panneau-${door}`}
+              role="tabpanel"
+              aria-labelledby={`porte-${door}`}
+              className="mx-3 rounded-b-md rounded-tr-md bg-carnet-page sm:mx-6 lg:mx-10"
+            >
+              {door === 'record' ? (
+                <ClientRecord client={client} meetings={meetings} selectedIndex={safeIndex} onSelect={setSelectedIndex} tr={tr} pick={pick} />
+              ) : (
+                <ClientQuestionnaire onDone={showVisitorRecord} tr={tr} pick={pick} />
+              )}
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <footer className="carnet-on-deep mx-auto max-w-[1400px] px-6 pb-12 pt-14 text-carnet-page sm:px-12 lg:px-16">
+        <h2 className="max-w-[20ch] text-balance text-[34px] font-black leading-[1.05] tracking-[-0.015em] sm:text-[44px]">
+          {tr('Le même calcul, pour vos vrais clients.', 'The same calculation, for your real clients.')}
+        </h2>
+        <p className="mt-4 text-xl text-[#d7e7df]">{tr('Gratuit jusqu’à 5 clients, sans engagement.', 'Free for up to 5 clients, no commitment.')}</p>
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+          <Link to="/auth/register" className="inline-flex min-h-14 items-center justify-center rounded-[10px] bg-carnet-tab px-7 text-[21px] font-bold text-carnet-ink transition-colors hover:bg-[#eab34f]">
+            {tr('Créer un compte gratuit', 'Create a free account')}
+          </Link>
+          <Link to="/#tarifs" className="inline-flex min-h-11 items-center self-start text-xl font-bold underline decoration-2 underline-offset-[6px] sm:self-auto">
+            {tr('Voir les tarifs', 'See pricing')}
+          </Link>
+        </div>
+      </footer>
+    </div>
+  )
+}
